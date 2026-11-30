@@ -1,0 +1,1892 @@
+{
+  "script": "scripts/phase_a_review.py",
+  "git_commit": "e029936fb82f8307494d21aca8283cbf91604964",
+  "sources": [
+    {
+      "exp": "E0_floor",
+      "methods": [
+        "native-1.7B"
+      ],
+      "commit_prefix": "db85c90",
+      "label": "native",
+      "rows": 4087
+    },
+    {
+      "exp": "E3o_oracle",
+      "methods": [
+        "m3-oracle-tight-1.7B"
+      ],
+      "commit_prefix": "ff31198",
+      "label": "tight-oracle",
+      "rows": 4200
+    },
+    {
+      "exp": "E3o_oracle",
+      "methods": [
+        "m3-oracle-1.7B"
+      ],
+      "commit_prefix": "ff31198",
+      "label": "oracle-28K",
+      "rows": 2800
+    },
+    {
+      "exp": "E2_dense",
+      "methods": [
+        "m1-yarn-1.7B"
+      ],
+      "commit_prefix": "ff31198",
+      "label": "dense-yarn",
+      "rows": 560
+    },
+    {
+      "exp": "E6_kv",
+      "methods": [
+        "pcm-text"
+      ],
+      "commit_prefix": "40712b2",
+      "label": "pcm-T-8K",
+      "rows": 2800
+    },
+    {
+      "exp": "E4_pages",
+      "methods": [
+        "pcm-p512-b16384",
+        "pcm-p128-b16384"
+      ],
+      "commit_prefix": "68fdc99",
+      "label": "pcm-16K",
+      "rows": 2360
+    },
+    {
+      "exp": "E3_retrieval",
+      "methods": [
+        "m2-hybrid-1.7B"
+      ],
+      "commit_prefix": "ff31198",
+      "label": "hybrid-28K",
+      "rows": 2800
+    }
+  ],
+  "cells": [
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "native",
+      "length": "0k",
+      "n": 500,
+      "accuracy": 60.0,
+      "prompt_tokens": 341.196,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 94.0,
+          "prompt_tokens": 239.33,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 54.0,
+          "prompt_tokens": 325.31,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 36.0,
+          "prompt_tokens": 617.96,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 40.0,
+          "prompt_tokens": 179.0,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 76.0,
+          "prompt_tokens": 344.38,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "native",
+      "length": "1k",
+      "n": 500,
+      "accuracy": 60.4,
+      "prompt_tokens": 897.0039999999999,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 88.0,
+          "prompt_tokens": 874.23,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 49.0,
+          "prompt_tokens": 899.36,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 42.0,
+          "prompt_tokens": 968.62,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 50.0,
+          "prompt_tokens": 839.39,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 73.0,
+          "prompt_tokens": 903.42,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "native",
+      "length": "2k",
+      "n": 500,
+      "accuracy": 57.8,
+      "prompt_tokens": 1858.5639999999999,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 76.0,
+          "prompt_tokens": 1837.94,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 53.0,
+          "prompt_tokens": 1874.42,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 31.0,
+          "prompt_tokens": 1918.53,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 56.0,
+          "prompt_tokens": 1798.62,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 73.0,
+          "prompt_tokens": 1863.31,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "native",
+      "length": "4k",
+      "n": 500,
+      "accuracy": 57.6,
+      "prompt_tokens": 3786.096,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 83.0,
+          "prompt_tokens": 3767.64,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 49.0,
+          "prompt_tokens": 3772.47,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 32.0,
+          "prompt_tokens": 3870.52,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 49.0,
+          "prompt_tokens": 3696.06,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 75.0,
+          "prompt_tokens": 3823.79,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 190,
+      "accuracy": 82.10526315789474,
+      "prompt_tokens": 8257.415789473684,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "native",
+      "length": "8k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 95,
+          "accuracy": 86.3157894736842,
+          "prompt_tokens": 8255.894736842105,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 95,
+          "accuracy": 77.89473684210526,
+          "prompt_tokens": 8258.936842105262,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "native",
+      "length": "8k",
+      "n": 500,
+      "accuracy": 57.2,
+      "prompt_tokens": 7631.960000000001,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 79.0,
+          "prompt_tokens": 7631.65,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 48.0,
+          "prompt_tokens": 7593.46,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 31.0,
+          "prompt_tokens": 7738.11,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 50.0,
+          "prompt_tokens": 7542.61,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 78.0,
+          "prompt_tokens": 7653.97,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 78.5,
+      "prompt_tokens": 16433.23,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "native",
+      "length": "16k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 85.0,
+          "prompt_tokens": 16431.72,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 72.0,
+          "prompt_tokens": 16434.74,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "native",
+      "length": "16k",
+      "n": 500,
+      "accuracy": 42.6,
+      "prompt_tokens": 15395.136000000002,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 69.0,
+          "prompt_tokens": 15411.68,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 38.0,
+          "prompt_tokens": 15431.94,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 33.0,
+          "prompt_tokens": 15495.28,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 13.0,
+          "prompt_tokens": 15328.7,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 60.0,
+          "prompt_tokens": 15308.08,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 64.5,
+      "prompt_tokens": 32624.065,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "native",
+      "length": "32k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 70.0,
+          "prompt_tokens": 32622.58,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 59.0,
+          "prompt_tokens": 32625.55,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "native",
+      "length": "32k",
+      "n": 497,
+      "accuracy": 43.85656565656566,
+      "prompt_tokens": 30934.364929292933,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 99,
+          "accuracy": 70.70707070707071,
+          "prompt_tokens": 30947.909090909092,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 99,
+          "accuracy": 28.282828282828284,
+          "prompt_tokens": 30944.757575757576,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 99,
+          "accuracy": 29.292929292929294,
+          "prompt_tokens": 30974.79797979798,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 27.0,
+          "prompt_tokens": 30891.66,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 64.0,
+          "prompt_tokens": 30912.7,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 95.0,
+      "prompt_tokens": 991.885,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "tight-oracle",
+      "length": "8k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 100.0,
+          "prompt_tokens": 463.93,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 90.0,
+          "prompt_tokens": 1519.84,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "tight-oracle",
+      "length": "8k",
+      "n": 500,
+      "accuracy": 58.4,
+      "prompt_tokens": 3575.478,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 80.0,
+          "prompt_tokens": 2051.94,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 52.0,
+          "prompt_tokens": 4129.32,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 30.0,
+          "prompt_tokens": 6471.9,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 55.0,
+          "prompt_tokens": 910.39,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 75.0,
+          "prompt_tokens": 4313.84,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 94.5,
+      "prompt_tokens": 1024.86,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "tight-oracle",
+      "length": "16k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 100.0,
+          "prompt_tokens": 460.06,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 89.0,
+          "prompt_tokens": 1589.66,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "tight-oracle",
+      "length": "16k",
+      "n": 500,
+      "accuracy": 57.2,
+      "prompt_tokens": 4754.817999999999,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 81.0,
+          "prompt_tokens": 2220.79,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 47.0,
+          "prompt_tokens": 5105.99,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 35.0,
+          "prompt_tokens": 10094.41,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 55.0,
+          "prompt_tokens": 928.01,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 68.0,
+          "prompt_tokens": 5424.89,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 95.0,
+      "prompt_tokens": 1032.315,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "tight-oracle",
+      "length": "32k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 100.0,
+          "prompt_tokens": 461.04,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 90.0,
+          "prompt_tokens": 1603.59,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "tight-oracle",
+      "length": "32k",
+      "n": 500,
+      "accuracy": 56.0,
+      "prompt_tokens": 5805.592,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 82.0,
+          "prompt_tokens": 2337.13,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 44.0,
+          "prompt_tokens": 5678.67,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 33.0,
+          "prompt_tokens": 13753.04,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 54.0,
+          "prompt_tokens": 931.68,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 67.0,
+          "prompt_tokens": 6327.44,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 98.0,
+      "prompt_tokens": 1042.935,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "tight-oracle",
+      "length": "64k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 100.0,
+          "prompt_tokens": 464.14,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 96.0,
+          "prompt_tokens": 1621.73,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "tight-oracle",
+      "length": "64k",
+      "n": 500,
+      "accuracy": 57.6,
+      "prompt_tokens": 6481.204,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 82.0,
+          "prompt_tokens": 2376.07,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 48.0,
+          "prompt_tokens": 6064.52,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 35.0,
+          "prompt_tokens": 16231.68,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 53.0,
+          "prompt_tokens": 936.73,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 70.0,
+          "prompt_tokens": 6797.02,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 97.0,
+      "prompt_tokens": 1046.165,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "tight-oracle",
+      "length": "128k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 100.0,
+          "prompt_tokens": 462.48,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 94.0,
+          "prompt_tokens": 1629.85,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "tight-oracle",
+      "length": "128k",
+      "n": 500,
+      "accuracy": 56.2,
+      "prompt_tokens": 6793.43,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 79.0,
+          "prompt_tokens": 2405.58,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 46.0,
+          "prompt_tokens": 6245.09,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 34.0,
+          "prompt_tokens": 17299.33,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 55.0,
+          "prompt_tokens": 936.32,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 67.0,
+          "prompt_tokens": 7080.83,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 97.5,
+      "prompt_tokens": 1040.63,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "tight-oracle",
+      "length": "256k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 100.0,
+          "prompt_tokens": 464.84,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 95.0,
+          "prompt_tokens": 1616.42,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "tight-oracle",
+      "length": "256k",
+      "n": 500,
+      "accuracy": 55.8,
+      "prompt_tokens": 6950.681999999999,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 81.0,
+          "prompt_tokens": 2433.39,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 44.0,
+          "prompt_tokens": 6363.91,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 31.0,
+          "prompt_tokens": 17804.14,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 54.0,
+          "prompt_tokens": 933.19,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 69.0,
+          "prompt_tokens": 7218.78,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 69.5,
+      "prompt_tokens": 28680.69,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "oracle-28K",
+      "length": "32k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 84.0,
+          "prompt_tokens": 28681.88,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 55.0,
+          "prompt_tokens": 28679.5,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "oracle-28K",
+      "length": "32k",
+      "n": 500,
+      "accuracy": 42.0,
+      "prompt_tokens": 28762.738,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 66.0,
+          "prompt_tokens": 28744.7,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 28.0,
+          "prompt_tokens": 28778.28,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 31.0,
+          "prompt_tokens": 28838.46,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 23.0,
+          "prompt_tokens": 28716.88,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 62.0,
+          "prompt_tokens": 28735.37,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 73.5,
+      "prompt_tokens": 28690.265,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "oracle-28K",
+      "length": "64k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 94.0,
+          "prompt_tokens": 28689.43,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 53.0,
+          "prompt_tokens": 28691.1,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "oracle-28K",
+      "length": "64k",
+      "n": 500,
+      "accuracy": 45.4,
+      "prompt_tokens": 28864.032,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 66.0,
+          "prompt_tokens": 28828.45,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 31.0,
+          "prompt_tokens": 28860.5,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 35.0,
+          "prompt_tokens": 28990.76,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 32.0,
+          "prompt_tokens": 28771.36,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 63.0,
+          "prompt_tokens": 28869.09,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 79.0,
+      "prompt_tokens": 28687.48,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "oracle-28K",
+      "length": "128k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 94.0,
+          "prompt_tokens": 28686.02,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 64.0,
+          "prompt_tokens": 28688.94,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "oracle-28K",
+      "length": "128k",
+      "n": 500,
+      "accuracy": 45.0,
+      "prompt_tokens": 28882.118,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 59.0,
+          "prompt_tokens": 28825.17,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 39.0,
+          "prompt_tokens": 28878.48,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 36.0,
+          "prompt_tokens": 29051.55,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 30.0,
+          "prompt_tokens": 28770.9,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 61.0,
+          "prompt_tokens": 28884.49,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 80.0,
+      "prompt_tokens": 28693.965,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "oracle-28K",
+      "length": "256k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 98.0,
+          "prompt_tokens": 28692.33,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 62.0,
+          "prompt_tokens": 28695.6,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "oracle-28K",
+      "length": "256k",
+      "n": 500,
+      "accuracy": 44.8,
+      "prompt_tokens": 28890.778000000002,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 62.0,
+          "prompt_tokens": 28826.93,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 33.0,
+          "prompt_tokens": 28888.7,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 34.0,
+          "prompt_tokens": 29065.69,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 31.0,
+          "prompt_tokens": 28781.5,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 64.0,
+          "prompt_tokens": 28891.07,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 80,
+      "accuracy": 62.5,
+      "prompt_tokens": 65485.5125,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "dense-yarn",
+      "length": "64k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 40,
+          "accuracy": 52.5,
+          "prompt_tokens": 65483.925,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 40,
+          "accuracy": 72.5,
+          "prompt_tokens": 65487.1,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "dense-yarn",
+      "length": "64k",
+      "n": 200,
+      "accuracy": 44.0,
+      "prompt_tokens": 62283.8,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 40,
+          "accuracy": 55.0,
+          "prompt_tokens": 62456.225,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 40,
+          "accuracy": 27.5,
+          "prompt_tokens": 62480.95,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 40,
+          "accuracy": 40.0,
+          "prompt_tokens": 62348.2,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 40,
+          "accuracy": 30.0,
+          "prompt_tokens": 62123.125,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 40,
+          "accuracy": 67.5,
+          "prompt_tokens": 62010.5,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 80,
+      "accuracy": 31.25,
+      "prompt_tokens": 130889.4875,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "dense-yarn",
+      "length": "128k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 40,
+          "accuracy": 35.0,
+          "prompt_tokens": 130887.875,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 40,
+          "accuracy": 27.5,
+          "prompt_tokens": 130891.1,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "dense-yarn",
+      "length": "128k",
+      "n": 200,
+      "accuracy": 26.0,
+      "prompt_tokens": 124590.67,
+      "complete_recall_share": 1.0,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 40,
+          "accuracy": 17.5,
+          "prompt_tokens": 124458.3,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa2": {
+          "n": 40,
+          "accuracy": 17.5,
+          "prompt_tokens": 124601.075,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa3": {
+          "n": 40,
+          "accuracy": 27.5,
+          "prompt_tokens": 124506.25,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa4": {
+          "n": 40,
+          "accuracy": 20.0,
+          "prompt_tokens": 124769.9,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 40,
+          "accuracy": 47.5,
+          "prompt_tokens": 124617.825,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 82.0,
+      "prompt_tokens": 8298.17,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "pcm-T-8K",
+      "length": "32k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 88.0,
+          "prompt_tokens": 8292.33,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 76.0,
+          "prompt_tokens": 8304.01,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "pcm-T-8K",
+      "length": "32k",
+      "n": 500,
+      "accuracy": 50.4,
+      "prompt_tokens": 8419.442,
+      "complete_recall_share": 0.23000000000000004,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 69.0,
+          "prompt_tokens": 8383.78,
+          "complete_recall_share": 0.14
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 28.0,
+          "prompt_tokens": 8429.17,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 37.0,
+          "prompt_tokens": 8493.3,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 44.0,
+          "prompt_tokens": 8379.15,
+          "complete_recall_share": 0.96
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 74.0,
+          "prompt_tokens": 8411.81,
+          "complete_recall_share": 0.05
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 87.0,
+      "prompt_tokens": 8316.605,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "pcm-T-8K",
+      "length": "64k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 87.0,
+          "prompt_tokens": 8314.04,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 87.0,
+          "prompt_tokens": 8319.17,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "pcm-T-8K",
+      "length": "64k",
+      "n": 500,
+      "accuracy": 47.4,
+      "prompt_tokens": 8445.916000000001,
+      "complete_recall_share": 0.19,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 74.0,
+          "prompt_tokens": 8418.72,
+          "complete_recall_share": 0.09
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 16.0,
+          "prompt_tokens": 8444.28,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 23.0,
+          "prompt_tokens": 8515.05,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 47.0,
+          "prompt_tokens": 8391.03,
+          "complete_recall_share": 0.85
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 77.0,
+          "prompt_tokens": 8460.5,
+          "complete_recall_share": 0.01
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 84.0,
+      "prompt_tokens": 8322.09,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "pcm-T-8K",
+      "length": "128k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 87.0,
+          "prompt_tokens": 8329.44,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 81.0,
+          "prompt_tokens": 8314.74,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "pcm-T-8K",
+      "length": "128k",
+      "n": 500,
+      "accuracy": 40.4,
+      "prompt_tokens": 8456.547999999999,
+      "complete_recall_share": 0.182,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 56.0,
+          "prompt_tokens": 8439.81,
+          "complete_recall_share": 0.06
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 11.0,
+          "prompt_tokens": 8472.08,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 26.0,
+          "prompt_tokens": 8519.08,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 41.0,
+          "prompt_tokens": 8403.28,
+          "complete_recall_share": 0.83
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 68.0,
+          "prompt_tokens": 8448.49,
+          "complete_recall_share": 0.02
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 87.0,
+      "prompt_tokens": 8328.835,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "pcm-T-8K",
+      "length": "256k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 89.0,
+          "prompt_tokens": 8322.69,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 85.0,
+          "prompt_tokens": 8334.98,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "pcm-T-8K",
+      "length": "256k",
+      "n": 500,
+      "accuracy": 43.2,
+      "prompt_tokens": 8461.544,
+      "complete_recall_share": 0.162,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 63.0,
+          "prompt_tokens": 8438.53,
+          "complete_recall_share": 0.07
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 9.0,
+          "prompt_tokens": 8474.82,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 29.0,
+          "prompt_tokens": 8517.1,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 44.0,
+          "prompt_tokens": 8407.0,
+          "complete_recall_share": 0.72
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 71.0,
+          "prompt_tokens": 8470.27,
+          "complete_recall_share": 0.02
+        }
+      }
+    },
+    {
+      "n": 330,
+      "accuracy": 78.78787878787878,
+      "prompt_tokens": 16851.22121212121,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "pcm-16K",
+      "length": "128k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 140,
+          "accuracy": 84.28571428571429,
+          "prompt_tokens": 16833.785714285714,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 190,
+          "accuracy": 74.73684210526316,
+          "prompt_tokens": 16864.06842105263,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "pcm-16K",
+      "length": "128k",
+      "n": 850,
+      "accuracy": 33.86466165413534,
+      "prompt_tokens": 16856.564586466164,
+      "complete_recall_share": 0.22105263157894733,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 190,
+          "accuracy": 53.68421052631579,
+          "prompt_tokens": 16801.889473684212,
+          "complete_recall_share": 0.1
+        },
+        "babilong:qa2": {
+          "n": 140,
+          "accuracy": 10.714285714285714,
+          "prompt_tokens": 16859.378571428573,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa3": {
+          "n": 140,
+          "accuracy": 20.714285714285715,
+          "prompt_tokens": 16929.52857142857,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa4": {
+          "n": 190,
+          "accuracy": 19.473684210526315,
+          "prompt_tokens": 16836.473684210527,
+          "complete_recall_share": 0.968421052631579
+        },
+        "babilong:qa5": {
+          "n": 190,
+          "accuracy": 64.73684210526316,
+          "prompt_tokens": 16855.552631578947,
+          "complete_recall_share": 0.03684210526315789
+        }
+      }
+    },
+    {
+      "n": 330,
+      "accuracy": 76.36363636363636,
+      "prompt_tokens": 16882.830303030303,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "pcm-16K",
+      "length": "256k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 140,
+          "accuracy": 83.57142857142857,
+          "prompt_tokens": 16864.3,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 190,
+          "accuracy": 71.05263157894737,
+          "prompt_tokens": 16896.484210526316,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "pcm-16K",
+      "length": "256k",
+      "n": 850,
+      "accuracy": 33.691729323308266,
+      "prompt_tokens": 16870.575187969927,
+      "complete_recall_share": 0.19263157894736843,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 190,
+          "accuracy": 55.78947368421053,
+          "prompt_tokens": 16794.94210526316,
+          "complete_recall_share": 0.08421052631578947
+        },
+        "babilong:qa2": {
+          "n": 140,
+          "accuracy": 7.857142857142857,
+          "prompt_tokens": 16857.65,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa3": {
+          "n": 140,
+          "accuracy": 24.285714285714285,
+          "prompt_tokens": 16944.47857142857,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa4": {
+          "n": 190,
+          "accuracy": 17.36842105263158,
+          "prompt_tokens": 16845.15263157895,
+          "complete_recall_share": 0.8578947368421053
+        },
+        "babilong:qa5": {
+          "n": 190,
+          "accuracy": 63.1578947368421,
+          "prompt_tokens": 16910.65263157895,
+          "complete_recall_share": 0.021052631578947368
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 63.5,
+      "prompt_tokens": 28795.99,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "hybrid-28K",
+      "length": "32k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 75.0,
+          "prompt_tokens": 28793.48,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 52.0,
+          "prompt_tokens": 28798.5,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "hybrid-28K",
+      "length": "32k",
+      "n": 500,
+      "accuracy": 42.0,
+      "prompt_tokens": 28810.845999999998,
+      "complete_recall_share": 0.744,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 65.0,
+          "prompt_tokens": 28788.76,
+          "complete_recall_share": 0.92
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 30.0,
+          "prompt_tokens": 28824.39,
+          "complete_recall_share": 0.65
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 34.0,
+          "prompt_tokens": 28884.69,
+          "complete_recall_share": 0.36
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 20.0,
+          "prompt_tokens": 28771.36,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 61.0,
+          "prompt_tokens": 28785.03,
+          "complete_recall_share": 0.79
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 76.0,
+      "prompt_tokens": 29134.21,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "hybrid-28K",
+      "length": "64k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 86.0,
+          "prompt_tokens": 29131.08,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 66.0,
+          "prompt_tokens": 29137.34,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "hybrid-28K",
+      "length": "64k",
+      "n": 500,
+      "accuracy": 39.6,
+      "prompt_tokens": 29224.856,
+      "complete_recall_share": 0.29200000000000004,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 57.0,
+          "prompt_tokens": 29204.86,
+          "complete_recall_share": 0.35
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 31.0,
+          "prompt_tokens": 29224.62,
+          "complete_recall_share": 0.02
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 29.0,
+          "prompt_tokens": 29293.1,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 16.0,
+          "prompt_tokens": 29174.55,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 65.0,
+          "prompt_tokens": 29227.15,
+          "complete_recall_share": 0.09
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 70.0,
+      "prompt_tokens": 29308.915,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "hybrid-28K",
+      "length": "128k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 76.0,
+          "prompt_tokens": 29303.78,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 64.0,
+          "prompt_tokens": 29314.05,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "hybrid-28K",
+      "length": "128k",
+      "n": 500,
+      "accuracy": 33.6,
+      "prompt_tokens": 29409.932,
+      "complete_recall_share": 0.246,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 43.0,
+          "prompt_tokens": 29398.87,
+          "complete_recall_share": 0.14
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 14.0,
+          "prompt_tokens": 29411.1,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 23.0,
+          "prompt_tokens": 29472.57,
+          "complete_recall_share": 0.01
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 18.0,
+          "prompt_tokens": 29364.92,
+          "complete_recall_share": 1.0
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 70.0,
+          "prompt_tokens": 29402.2,
+          "complete_recall_share": 0.08
+        }
+      }
+    },
+    {
+      "n": 200,
+      "accuracy": 77.5,
+      "prompt_tokens": 29393.61,
+      "complete_recall_share": 1.0,
+      "group": "S2",
+      "label": "hybrid-28K",
+      "length": "256k",
+      "per_task": {
+        "synth:S2_multikey": {
+          "n": 100,
+          "accuracy": 84.0,
+          "prompt_tokens": 29389.08,
+          "complete_recall_share": 1.0
+        },
+        "synth:S2_multivalue": {
+          "n": 100,
+          "accuracy": 71.0,
+          "prompt_tokens": 29398.14,
+          "complete_recall_share": 1.0
+        }
+      }
+    },
+    {
+      "group": "BABILong qa1-qa5",
+      "label": "hybrid-28K",
+      "length": "256k",
+      "n": 500,
+      "accuracy": 33.0,
+      "prompt_tokens": 29513.566000000003,
+      "complete_recall_share": 0.21000000000000002,
+      "per_task": {
+        "babilong:qa1": {
+          "n": 100,
+          "accuracy": 48.0,
+          "prompt_tokens": 29510.19,
+          "complete_recall_share": 0.11
+        },
+        "babilong:qa2": {
+          "n": 100,
+          "accuracy": 14.0,
+          "prompt_tokens": 29513.65,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa3": {
+          "n": 100,
+          "accuracy": 24.0,
+          "prompt_tokens": 29573.5,
+          "complete_recall_share": 0.0
+        },
+        "babilong:qa4": {
+          "n": 100,
+          "accuracy": 16.0,
+          "prompt_tokens": 29464.82,
+          "complete_recall_share": 0.92
+        },
+        "babilong:qa5": {
+          "n": 100,
+          "accuracy": 63.0,
+          "prompt_tokens": 29505.67,
+          "complete_recall_share": 0.02
+        }
+      }
+    }
+  ],
+  "slopes": {
+    "BABILong qa1-qa5": {
+      "slope_points_per_doubling": -3.148929172933121,
+      "intercept": 92.94378841590778,
+      "n_cells": 17,
+      "cells": [
+        "native@0k",
+        "native@1k",
+        "native@2k",
+        "native@4k",
+        "native@8k",
+        "native@16k",
+        "native@32k",
+        "tight-oracle@8k",
+        "tight-oracle@16k",
+        "tight-oracle@32k",
+        "tight-oracle@64k",
+        "tight-oracle@128k",
+        "tight-oracle@256k",
+        "oracle-28K@32k",
+        "oracle-28K@64k",
+        "oracle-28K@128k",
+        "oracle-28K@256k"
+      ]
+    },
+    "S2": {
+      "slope_points_per_doubling": -4.851052474844312,
+      "intercept": 145.4651346572844,
+      "n_cells": 23,
+      "cells": [
+        "native@8k",
+        "native@16k",
+        "native@32k",
+        "tight-oracle@8k",
+        "tight-oracle@16k",
+        "tight-oracle@32k",
+        "tight-oracle@64k",
+        "tight-oracle@128k",
+        "tight-oracle@256k",
+        "oracle-28K@32k",
+        "oracle-28K@64k",
+        "oracle-28K@128k",
+        "oracle-28K@256k",
+        "pcm-T-8K@32k",
+        "pcm-T-8K@64k",
+        "pcm-T-8K@128k",
+        "pcm-T-8K@256k",
+        "pcm-16K@128k",
+        "pcm-16K@256k",
+        "hybrid-28K@32k",
+        "hybrid-28K@64k",
+        "hybrid-28K@128k",
+        "hybrid-28K@256k"
+      ]
+    }
+  }
+}
