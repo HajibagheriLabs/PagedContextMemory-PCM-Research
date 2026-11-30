@@ -134,6 +134,7 @@ def gpu(request):
 
     if request.config.getoption("--no-gpu"):
         pytest.skip("GPU tests skipped on request (--no-gpu)")
+    _stamp()  # the code under test is the tree as it is when the GPU tests start, not when the first record is written
     status = gpu_status()
     if not status["ok"]:
         pytest.exit(f"no usable GPU: {status['reason']}", returncode=EXIT_GPU_LOST)
