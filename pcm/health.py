@@ -89,6 +89,9 @@ def classify_failure(exc: BaseException) -> str:
 
     if isinstance(exc, GpuLost):
         return "gpu_lost"
+    # A llama-server failure arrives already classified (pcm/readers/server.py checked the driver first).
+    if getattr(exc, "kind", None) in ("oom", "error") and type(exc).__name__ == "ServerError":
+        return exc.kind
     if isinstance(exc, torch.OutOfMemoryError) or "out of memory" in str(exc).lower():
         return "oom"
     text = f"{type(exc).__name__}: {exc}".lower()

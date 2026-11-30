@@ -35,3 +35,19 @@ def test_untied_head_adds_one_embedding_matrix():
     tied = qwen3_param_count(1000, 64, 128, 2, 4, 2, 16)
     untied = qwen3_param_count(1000, 64, 128, 2, 4, 2, 16, tie_word_embeddings=False)
     assert untied["total"] - tied["total"] == 1000 * 64
+
+
+def test_llamacpp_kv_types_section_4_4():
+    from pcm.memory import kv_bytes_per_token_types
+
+    f16 = kv_bytes_per_token_types(36, 8, 128, "f16")
+    assert f16 == 147_456 and f16 / KIB == 144
+    assert kv_bytes_per_token_types(40, 8, 128, "f16") / KIB == 160
+    assert kv_bytes_per_token_types(36, 8, 128, "q8_0") == 78_336
+    assert kv_bytes_per_token_types(36, 8, 128, "q4_0") == 41_472
+    assert kv_bytes_per_token_types(36, 8, 128, "q8_0", "q4_0") == 59_904
+    # rows of the table in section 4.4 (GiB, one decimal)
+    assert round(kv_bytes(131_072, f16) / GIB, 1) == 18.0
+    assert round(kv_bytes(262_144, kv_bytes_per_token_types(36, 8, 128, "q8_0")) / GIB, 1) == 19.1
+    assert round(kv_bytes(1_048_576, kv_bytes_per_token_types(36, 8, 128, "q4_0")) / GIB, 1) == 40.5
+    assert round(kv_bytes(262_144, kv_bytes_per_token_types(36, 8, 128, "q8_0", "q4_0")) / GIB, 1) == 14.6

@@ -7,7 +7,16 @@ models:
   reader_dev: Qwen/Qwen3-0.6B        # development reader and smaller scale point (H6)
   embedder: Qwen/Qwen3-Embedding-0.6B
   reranker: Qwen/Qwen3-Reranker-0.6B # optional, stronger retrieval baseline
-  # Phase B only (not fetched on the local machine): Qwen/Qwen3-4B
+
+# Phase D readers (llama.cpp, GGUF). Keys used by code; GGUF files, sha256, HF config and tokenizer
+# directories, quantization, windows and YaRN recipes are in configs/readers.yaml.
+readers_config: configs/readers.yaml
+readers:
+  reader_1p7b_gguf: Qwen/Qwen3-1.7B           # BF16 GGUF converted from the Phase A snapshot
+  reader_4b: Qwen/Qwen3-4B                    # Q8_0
+  reader_8b: Qwen/Qwen3-8B                    # Q8_0, primary reader of Phase D
+  reader_14b: Qwen/Qwen3-14B                  # Q4_K_M
+  reader_4b_2507: Qwen/Qwen3-4B-Instruct-2507 # Q8_0, trained to 262,144 tokens
 
 # Files a model snapshot must contain to count as complete.
 model_required_files:

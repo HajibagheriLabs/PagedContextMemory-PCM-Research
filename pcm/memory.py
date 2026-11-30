@@ -55,3 +55,37 @@ def qwen3_param_count(
         "lm_head_untied": lm_head,
         "total": embedding + non_embedding + lm_head,
     }
+
+
+# ---- llama.cpp KV cache types (specification v2, section 4.4) ----
+# Bytes per element of each cache type: ggml block size and block bytes (32 values per block;
+# q8_0 = 32 int8 + one f16 scale = 34 bytes; q4_0 = 16 bytes of nibbles + one f16 scale = 18 bytes).
+KV_TYPE_BYTES = {
+    "f32": 4.0,
+    "f16": 2.0,
+    "bf16": 2.0,
+    "q8_0": 34 / 32,
+    "q5_1": 24 / 32,
+    "q5_0": 22 / 32,
+    "q4_1": 20 / 32,
+    "q4_0": 18 / 32,
+}
+
+
+def kv_bytes_per_token_types(
+    num_hidden_layers: int,
+    num_key_value_heads: int,
+    head_dim: int,
+    k_type: str = "f16",
+    v_type: str | None = None,
+) -> float:
+    """KV bytes per token with key cache type k_type and value cache type v_type (default: k_type)."""
+    v_type = v_type or k_type
+    per_head_layer = num_hidden_layers * num_key_value_heads * head_dim
+    return per_head_layer * (KV_TYPE_BYTES[k_type] + KV_TYPE_BYTES[v_type])
+
+
+def vram_estimate_gib(weights_gib: float, kv_gib: float, embedder: bool = False,
+                      compute_gib: float = 1.5, embedder_gib: float = 1.6) -> float:
+    """VRAM of one run as section 4.4 counts it: weights + KV + compute buffers (+ embedder)."""
+    return weights_gib + kv_gib + compute_gib + (embedder_gib if embedder else 0.0)

@@ -24,6 +24,13 @@ and precision, the rank of each evidence item) and a "prompt_sha". When such a
 method builds a prompt that is token-for-token identical to one already answered
 in the same experiment with the same reader settings, the stored answer is reused
 and the row names its source in "reused_from".
+
+Engines (specification v2, section 5.2): a method configuration may carry a `backend`
+block (pcm/readers). Without one, the reader runs on the Hugging Face stack exactly as in
+Phase A, and the method hash is the hash of the configuration as before. With
+`backend: {type: llamacpp, ...}` the answer comes from llama-server (prompts as token ids),
+and the method hash covers the block's resolved identity (llama.cpp tag and commit, GGUF
+sha256, quant, every server argument, sampling): method_hash().
 """
 from __future__ import annotations
 
@@ -42,6 +49,20 @@ from pcm.tasks.common import REPO_ROOT, config_hash, get_tokenizer, iter_jsonl, 
 
 ROW_SCHEMA = 1
 GIB = 1024**3
+
+
+def method_hash(method_config: dict) -> str:
+    """Hash of a method configuration; a backend block enters through its resolved identity.
+
+    Configurations without a backend block hash exactly as in Phase A.
+    """
+    from pcm.readers import method_identity
+
+    return config_hash(method_identity(method_config))
+
+
+def uses_server(config: dict) -> bool:
+    return (config.get("backend") or {}).get("type") == "llamacpp"
 
 
 class Skip(Exception):
@@ -180,6 +201,10 @@ def release_readers(keep_index_models: bool = False) -> None:
     """Drop every loaded reader (and, unless told otherwise, embedder and reranker) and return the memory to the driver."""
     import gc
 
+    for value in list(_READERS.values()):
+        engine = value[0] if isinstance(value, tuple) else None
+        if engine is not None and hasattr(engine, "close") and getattr(engine, "backend", "") == "llamacpp":
+            engine.close()
     _READERS.clear()
     if not keep_index_models:
         _INDEX_MODELS.clear()
@@ -207,14 +232,54 @@ class Native(Method):
     needs_gpu = True
 
     def reader_key(self) -> tuple:
+        if uses_server(self.config):
+            from pcm.readers import backend_identity
+
+            ident = backend_identity(self.config["backend"])
+            digest = hashlib.sha256(json.dumps(ident, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+            return ("llamacpp", ident["reader"], digest)
         factor = self.config.get("yarn_factor")
         return (self.config["reader"], self.config.get("dtype", "bfloat16"), None if factor is None else float(factor))
+
+    def tokenizer_dir(self):
+        """Directory of the reader's HF tokenizer and config (llama.cpp readers: from configs/readers.yaml)."""
+        if uses_server(self.config):
+            from pcm.readers import resolve_backend
+
+            return resolve_backend(self.config["backend"])["hf_dir"]
+        from pcm.hub import model_path
+
+        return model_path(self.config["reader"])
+
+    def _setup_server(self) -> None:
+        """The llama.cpp reader: one server per backend identity, shared by methods on the same settings."""
+        from transformers import AutoTokenizer
+
+        from pcm.models import stop_ids
+        from pcm.readers.llamacpp import LlamaCppReader
+
+        if self.config.get("sampling"):
+            raise ValueError("the llama.cpp backend decodes greedily only")
+        key = self.reader_key()
+        if key not in _READERS:
+            tok = AutoTokenizer.from_pretrained(self.tokenizer_dir())
+            prep_tok = AutoTokenizer.from_pretrained(self.tokenizer_dir())
+            for t in (tok, prep_tok):
+                t.model_max_length = 10**12
+            engine = LlamaCppReader(self.config["backend"], log_dir=REPO_ROOT / "logs" / "llama_server", tokenizer=tok)
+            _READERS[key] = (engine, tok, prep_tok)
+        self.engine, self.tokenizer, self.prep_tokenizer = _READERS[key]
+        self.model = None
+        self.stops = stop_ids(self.tokenizer)
 
     def setup(self):
         import torch
 
         from pcm.models import load_reader, stop_ids
 
+        if uses_server(self.config):
+            self._setup_server()
+            return
         key = self.reader_key()
         if key not in _READERS:
             from transformers import AutoTokenizer
@@ -280,6 +345,9 @@ class Native(Method):
         from pcm.prefill import generate_greedy, generate_sampled
 
         max_new = self.max_new(example)
+        if uses_server(self.config):
+            g = self.engine.generate(ids, max_new, self.stops)
+            return g.text, {**g.timings, "stop": g.stop, "engine": "llamacpp"}
         block = int(self.config.get("block", 2048))
         timings: dict = {}
         sp = self.config.get("sampling")
@@ -632,10 +700,9 @@ class PCMText(Retrieve):
     def _setup_tokenizer_only(self) -> None:
         from transformers import AutoTokenizer
 
-        from pcm.hub import model_path
         from pcm.models import stop_ids
 
-        path = model_path(self.config["reader"])
+        path = self.tokenizer_dir()
         self.model = None
         self.tokenizer = AutoTokenizer.from_pretrained(path)
         self.prep_tokenizer = AutoTokenizer.from_pretrained(path)
@@ -1027,7 +1094,7 @@ def run(
     atomic_write_json(exp_dir / "env.json", env)
     JsonlLog(exp_dir / "env_history.jsonl", id_field="timestamp_utc").append({**env, "task": task, "length": length})
 
-    mhash = config_hash(method_config)
+    mhash = method_hash(method_config)
     atomic_write_json(exp_dir / "methods" / f"{mhash}.json", method_config)
     if examples is None:
         examples = load_examples(task, length, (max(indices) + 1 if indices else n), seed, cfg)

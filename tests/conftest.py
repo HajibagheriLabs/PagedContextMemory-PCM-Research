@@ -99,7 +99,11 @@ def pytest_runtest_call(item):
     if classify_failure(exc) != "gpu_lost":
         return
     reader = resolve_reader(item.config.getoption("--reader")).split("/")[-1]
-    atomic_write_json(results_dir() / f"interrupted_{reader}.json", interruption_record(exc, last_done=item.nodeid))
+    # A test module may name its own experiment folder (RESULTS_EXP), so Phase A's folders stay untouched.
+    exp = getattr(item.module, "RESULTS_EXP", None)
+    target = (REPO_ROOT / "results" / exp) if exp else results_dir()
+    name = getattr(item.module, "RESULTS_NAME", reader)
+    atomic_write_json(target / f"interrupted_{name}.json", interruption_record(exc, last_done=item.nodeid))
     _STATE["gpu_lost"] = True
     item.session.shouldstop = "GPU lost; rerun with --resume once it is back"
 

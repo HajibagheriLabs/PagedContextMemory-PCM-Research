@@ -1,0 +1,147 @@
+# Readers of Phase D (specification v2, sections 4.1 and 4.6). Code uses the keys.
+# Paths are "root:relative" with the roots below (machine-specific; a server sets its own),
+# or "hub:<repo id>" for a snapshot in the Hugging Face cache.
+#
+# sha256: verified on this machine (prompt D0) and equal to the hash the hub records for the file.
+# yarn: the vendor recipe (Qwen3 model cards): --rope-scaling yarn --rope-scale F --yarn-orig-ctx 32768,
+#   F = (longest prompt + answer of the cell) / 32,768 rounded up to one decimal; factors above 4
+#   are beyond Qwen's validated range (131,072 tokens) and are labelled so (section 6.4, M1).
+
+roots:
+  gguf_c: C:/Users/Hadi/hf/gguf      # the primary reader's file (most often loaded)
+  gguf_d: D:/hf/gguf                 # every other GGUF file
+  hf_d: D:/hf/tokenizers             # config, tokenizer and generation config of the new readers
+
+llamacpp:
+  tag: b11681
+  commit: 5e03a1ff450cae37a774684de55d14fb48b1f90b
+  version: "0.7.0-dev (build 11681, commit 5e03a1ff4)"
+  build: prebuilt Windows x64, CUDA 12.4 (release assets llama-b11681-bin-win-cuda-12.4-x64.zip + cudart 12.4)
+  dir: third_party/llama.cpp/b11681          # binaries (git-ignored)
+  source_dir: third_party/llama.cpp/b11681-src/llama.cpp-b11681   # converter and gguf-py of the same tag
+  all_quants: null      # no all-quants build: no CUDA toolkit on this machine; mixed K/V cache types unavailable
+
+yarn_rule: &yarn_qwen3
+  original: 32768
+  factor_rule: ceil(10 * (longest prompt + answer) / 32768) / 10
+  validated_max_tokens: 131072
+
+readers:
+  reader_8b:
+    role: primary
+    hf_id: Qwen/Qwen3-8B
+    hf_revision: b968826d9c46dd6066d109eabc6255188de91218
+    hf_dir: hf_d:Qwen3-8B
+    gguf: gguf_c:Qwen3-8B/Qwen3-8B-Q8_0.gguf
+    sha256: 408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6
+    bytes: 8709518112
+    source: {repo: Qwen/Qwen3-8B-GGUF, revision: 7c41481f57cb95916b40956ab2f0b139b296d974, file: Qwen3-8B-Q8_0.gguf}
+    quant: Q8_0
+    native_window: 32768
+    geometry: {num_hidden_layers: 36, num_key_value_heads: 8, head_dim: 128}
+    yarn: *yarn_qwen3
+
+  reader_1p7b_gguf:
+    role: scale (Phase A's reader; bridge between engines)
+    hf_id: Qwen/Qwen3-1.7B
+    hf_revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+    hf_dir: hub:Qwen/Qwen3-1.7B
+    gguf: gguf_d:Qwen3-1.7B/Qwen3-1.7B-BF16.gguf
+    sha256: d5aa00916758513c1a3f4808c640e52c96422a219c871391ee23779cc8635ccd
+    bytes: 4069679520
+    source: {converted: true, from: "hub:Qwen/Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+             converter: "convert_hf_to_gguf.py of llama.cpp b11681, --outtype bf16"}
+    quant: BF16
+    native_window: 32768
+    geometry: {num_hidden_layers: 28, num_key_value_heads: 8, head_dim: 128}
+    yarn: *yarn_qwen3
+
+  reader_1p7b_q8:
+    role: scale (Q8_0 of the converted file; E15 runs it beside BF16)
+    hf_id: Qwen/Qwen3-1.7B
+    hf_revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+    hf_dir: hub:Qwen/Qwen3-1.7B
+    gguf: gguf_d:Qwen3-1.7B/Qwen3-1.7B-Q8_0.gguf
+    sha256: 057a7c30d799d95c6bacfa47ac669e3f067bf865641183e732724b8b0911c901
+    bytes: 2165039520
+    source: {converted: true, from: "reader_1p7b_gguf", converter: "llama-quantize of llama.cpp b11681, Q8_0"}
+    quant: Q8_0
+    native_window: 32768
+    geometry: {num_hidden_layers: 28, num_key_value_heads: 8, head_dim: 128}
+    yarn: *yarn_qwen3
+
+  reader_4b:
+    role: scale
+    hf_id: Qwen/Qwen3-4B
+    hf_revision: 1cfa9a7208912126459214e8b04321603b3df60c
+    hf_dir: hf_d:Qwen3-4B
+    gguf: gguf_d:Qwen3-4B/Qwen3-4B-Q8_0.gguf
+    sha256: 8c2f07f26af9747e41988551106f149b03eb9b5cb6df636027b6bf6278473300
+    bytes: 4280404704
+    source: {repo: Qwen/Qwen3-4B-GGUF, revision: bc640142c66e1fdd12af0bd68f40445458f3869b, file: Qwen3-4B-Q8_0.gguf}
+    quant: Q8_0
+    native_window: 32768
+    geometry: {num_hidden_layers: 36, num_key_value_heads: 8, head_dim: 128}
+    yarn: *yarn_qwen3
+
+  reader_14b:
+    role: scale (4 bits forced by VRAM; stated in every table)
+    hf_id: Qwen/Qwen3-14B
+    hf_revision: 40c069824f4251a91eefaf281ebe4c544efd3e18
+    hf_dir: hf_d:Qwen3-14B
+    gguf: gguf_d:Qwen3-14B/Qwen3-14B-Q4_K_M.gguf
+    sha256: 500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0
+    bytes: 9001752960
+    source: {repo: Qwen/Qwen3-14B-GGUF, revision: 530227a7d994db8eca5ab5ced2fb692b614357fd, file: Qwen3-14B-Q4_K_M.gguf}
+    quant: Q4_K_M
+    native_window: 32768
+    geometry: {num_hidden_layers: 40, num_key_value_heads: 8, head_dim: 128}
+    yarn: *yarn_qwen3
+
+  reader_4b_2507:
+    role: comparator trained to 262,144 tokens; non-thinking only
+    hf_id: Qwen/Qwen3-4B-Instruct-2507
+    hf_revision: cdbee75f17c01a7cc42f958dc650907174af0554
+    hf_dir: hf_d:Qwen3-4B-Instruct-2507
+    gguf: gguf_d:Qwen3-4B-Instruct-2507/qwen3-4b-instruct-2507-q8_0.gguf
+    sha256: ae916ede1c010a26955ee8ae2e908bf8815a3f135ec860439ab924701c69d5f1
+    bytes: 4280403520
+    source: {repo: ggml-org/Qwen3-4B-Instruct-2507-Q8_0-GGUF, revision: e6f794d44f9395d0184a966c27b5ae99ea356fcb,
+             file: qwen3-4b-instruct-2507-q8_0.gguf, note: "no GGUF of this model under the Qwen organisation (checked 2026-11-30); ggml-org is the llama.cpp project's organisation"}
+    quant: Q8_0
+    native_window: 262144
+    geometry: {num_hidden_layers: 36, num_key_value_heads: 8, head_dim: 128}
+    yarn: null          # none up to 262,144 tokens
+
+# Weights control of the 8B (E17, prompt D3). Already on disk; registered here, run only from D3.
+variants_8b:
+  reader_8b_bf16:
+    gguf: gguf_d:Qwen3-8B/Qwen_Qwen3-8B-bf16.gguf
+    sha256: 3eaf8da180bdfef9b16b22c4a9460872e8dcaaf315ee7e29413c9f8baa5fe6b8
+    bytes: 16388044064
+    source: {repo: bartowski/Qwen_Qwen3-8B-GGUF, revision: 0b69f75b7472688e6808490aa2b85efdb81b5ce7, file: Qwen_Qwen3-8B-bf16.gguf}
+    quant: BF16
+  reader_8b_q6k:
+    gguf: gguf_d:Qwen3-8B/Qwen3-8B-Q6_K.gguf
+    sha256: cb042ccd76795a8830d6be6bd4165245847cc68e41797b13bd61aed4c2cfbce6
+    bytes: 6725899040
+    source: {repo: Qwen/Qwen3-8B-GGUF, revision: 7c41481f57cb95916b40956ab2f0b139b296d974, file: Qwen3-8B-Q6_K.gguf}
+    quant: Q6_K
+  reader_8b_q4km:
+    gguf: gguf_d:Qwen3-8B/Qwen3-8B-Q4_K_M.gguf
+    sha256: d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
+    bytes: 5027783488
+    source: {repo: Qwen/Qwen3-8B-GGUF, revision: 7c41481f57cb95916b40956ab2f0b139b296d974, file: Qwen3-8B-Q4_K_M.gguf}
+    quant: Q4_K_M
+  reader_8b_ud_q4kxl:
+    gguf: gguf_d:Qwen3-8B/Qwen3-8B-UD-Q4_K_XL.gguf
+    sha256: 34a514d08f7449cb4a694a707aaa2eedccb7bb68290121bf5e5a569b2abe71c3
+    bytes: 5135722304
+    source: {repo: unsloth/Qwen3-8B-GGUF, revision: a6adef130ffb23ddaf1a62fec9dced968c9bc482, file: Qwen3-8B-UD-Q4_K_XL.gguf}
+    quant: UD-Q4_K_XL
+  reader_8b_iq4xs:
+    gguf: gguf_d:Qwen3-8B/Qwen_Qwen3-8B-IQ4_XS.gguf
+    sha256: 0f69fe02ca9764c93bcc12ac96509bee53488114d6a7fe47764f80990c28751a
+    bytes: 4561839648
+    source: {repo: bartowski/Qwen_Qwen3-8B-GGUF, revision: 0b69f75b7472688e6808490aa2b85efdb81b5ce7, file: Qwen_Qwen3-8B-IQ4_XS.gguf}
+    quant: IQ4_XS
