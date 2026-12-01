@@ -15,7 +15,7 @@ class HFReader(Reader):
     backend = "hf"
 
     def __init__(self, model_key: str, dtype: str = "bfloat16", yarn_factor: float | None = None,
-                 block: int = 2048, device: str = "cuda:0", model=None, tokenizer=None):
+                 block: int = 2048, device: str = "cuda:0", model=None, tokenizer=None, yarn_original: int | None = None):
         import torch
 
         from pcm.models import load_reader
@@ -24,13 +24,15 @@ class HFReader(Reader):
         self.dtype = dtype
         self.yarn_factor = None if yarn_factor is None else float(yarn_factor)
         self.block = int(block)
+        self.yarn_original = None if yarn_original is None else int(yarn_original)
         if model is None or tokenizer is None:
-            model, tokenizer = load_reader(model_key, yarn_factor=self.yarn_factor, dtype=getattr(torch, dtype), device=device)
+            model, tokenizer = load_reader(model_key, yarn_factor=self.yarn_factor, dtype=getattr(torch, dtype), device=device,
+                                           yarn_original=self.yarn_original)
         self.model, self.tokenizer = model, tokenizer
 
     def identity(self) -> dict:
         return {"backend": "hf", "reader": self.model_key, "dtype": self.dtype, "yarn_factor": self.yarn_factor,
-                "block": self.block}
+                "yarn_original": self.yarn_original, "block": self.block}
 
     def generate(self, prompt_ids: Sequence[int], max_new_tokens: int, stop_ids: Sequence[int]) -> Generation:
         import torch

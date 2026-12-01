@@ -239,7 +239,28 @@ class Native(Method):
             digest = hashlib.sha256(json.dumps(ident, sort_keys=True).encode("utf-8")).hexdigest()[:16]
             return ("llamacpp", ident["reader"], digest)
         factor = self.config.get("yarn_factor")
+        key = (self.config["reader"], self.config.get("dtype", "bfloat16"), None if factor is None else float(factor))
+        if self.config.get("yarn_original") is not None:
+            key = key + (int(self.config["yarn_original"]),)
+        return key
+
+    def phase_a_key(self) -> tuple:
+        """The reader key Phase A's HF path would use for this configuration (engine and YaRN original left out)."""
+        factor = self.config.get("yarn_factor")
         return (self.config["reader"], self.config.get("dtype", "bfloat16"), None if factor is None else float(factor))
+
+    def ids_shas(self, example: dict, ids) -> dict:
+        """prompt_ids_sha: hash of the prompt ids alone; hf_prompt_sha: the prompt hash Phase A's HF path computes for
+        the same prompt (reader key, block, answer budget, stop ids, ids), so a row pairs with the Phase A row of the
+        identical prompt whatever engine answered it."""
+        import numpy as np
+
+        raw = np.ascontiguousarray(ids.numpy(), dtype="<i8").tobytes()
+        h = hashlib.sha256()
+        h.update(json.dumps({"reader": list(self.phase_a_key()), "block": int(self.config.get("block", 2048)),
+                             "max_new": self.max_new(example), "stops": list(self.stops)}, sort_keys=True).encode("utf-8"))
+        h.update(raw)
+        return {"prompt_ids_sha": hashlib.sha256(raw).hexdigest()[:24], "hf_prompt_sha": h.hexdigest()[:24]}
 
     def tokenizer_dir(self):
         """Directory of the reader's HF tokenizer and config (llama.cpp readers: from configs/readers.yaml)."""
@@ -286,7 +307,8 @@ class Native(Method):
 
             from pcm.hub import model_path
 
-            model, tok = load_reader(key[0], yarn_factor=key[2], dtype=getattr(torch, key[1]))
+            model, tok = load_reader(key[0], yarn_factor=key[2], dtype=getattr(torch, key[1]),
+                                     yarn_original=self.config.get("yarn_original"))
             tok.model_max_length = 10**12
             # A second tokenizer for prepare(), which runs in a helper thread: one fast tokenizer
             # used from two threads at once can fail ("Already borrowed").
@@ -366,7 +388,7 @@ class Native(Method):
             raise DoesNotFit(prepared["skip"])
         pred, timings = self._generate(prepared["example"], prepared["ids"])
         return {"prediction": pred, "prompt_tokens": int(len(prepared["ids"])), "selected_spans": prepared["spans"],
-                "selected_pages": None, "timings": timings}
+                "selected_pages": None, "timings": timings, **self.ids_shas(prepared["example"], prepared["ids"])}
 
 
 def truncation_spans(n: int, keep: int, mode: str) -> list[list[int]]:
@@ -422,10 +444,16 @@ class DenseYarn(Native):
         rope = rope_summary(self.model)
         if rope["rope_type"] != "yarn" or float(rope["factor"]) != float(self.config["yarn_factor"]):
             raise RuntimeError(f"the loaded reader does not carry YaRN factor {self.config['yarn_factor']}: {rope}")
+        orig = self.config.get("yarn_original")
+        if orig is not None and int(rope["original_max_position_embeddings"]) != int(orig):
+            raise RuntimeError(f"the loaded reader does not carry YaRN original length {orig}: {rope}")
+        self.rope = rope
         self.max_positions = int(self.model.config.max_position_embeddings)
 
     def window_size(self) -> int:
-        return self.max_positions
+        """The extended position range, unless config window says otherwise (E16 keeps Phase A's examples whose
+        prompt and answer pass the vendor-validated range; they are counted in its report)."""
+        return int(self.config["window"]) if self.config.get("window") is not None else self.max_positions
 
 
 def query_text(example: dict) -> str:
@@ -515,7 +543,7 @@ class UnitMethod(Native):
         selection.update(extra or {})
         out = {"prediction": pred, "prompt_tokens": int(len(ids)), "selected_spans": spans, "store_spans": kept is None,
                "selected_pages": None, "timings": timings, "selection": selection, "prompt_sha": sha,
-               "reused_from": hit["id"] if hit is not None else None}
+               "reused_from": hit["id"] if hit is not None else None, **self.ids_shas(ex, ids)}
         if selection_only:
             out["selection_only"] = True
         return out
@@ -1178,7 +1206,7 @@ def run(
                     "evidence_recall": metrics.evidence_item_recall(ex.get("evidence") or [], out.get("selected_spans") or []),
                     "timings": {**out.get("timings", {}), "total_s": total, "prepare_s": prep_s},
                 })
-                for key in ("selection", "prompt_sha", "reused_from", "selection_only"):
+                for key in ("selection", "prompt_sha", "reused_from", "selection_only", "prompt_ids_sha", "hf_prompt_sha"):
                     if key in out:
                         row[key] = out[key]
                 if out.get("prompt_sha") and not out.get("reused_from") and not selection_only:

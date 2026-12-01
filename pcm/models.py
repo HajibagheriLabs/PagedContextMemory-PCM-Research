@@ -86,12 +86,15 @@ def load_reader(
     dtype: torch.dtype = torch.bfloat16,
     device="cuda:0",
     attn_implementation: str = "sdpa",
+    yarn_original: int | None = None,
 ):
     """Load a reader and its tokenizer from the local cache. Returns (model, tokenizer).
 
     model_id is a key of configs/assets.yaml or a repo id. With yarn_factor, RoPE
-    is replaced by YaRN with that factor; rope_theta and the original length come
-    from the shipped config. The model is frozen and in eval mode.
+    is replaced by YaRN with that factor; rope_theta comes from the shipped config, and the
+    original length too unless yarn_original is given (Phase A used the shipped
+    max_position_embeddings, 40,960; the Qwen3 model cards' recipe is 32,768). The model is
+    frozen and in eval mode.
     """
     from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
@@ -99,7 +102,8 @@ def load_reader(
     config = AutoConfig.from_pretrained(path)
     if yarn_factor is not None:
         shipped = shipped_rope(path)
-        apply_yarn(config, yarn_factor, shipped["rope_theta"], shipped["max_position_embeddings"])
+        original = shipped["max_position_embeddings"] if yarn_original is None else int(yarn_original)
+        apply_yarn(config, yarn_factor, shipped["rope_theta"], original)
     tokenizer = AutoTokenizer.from_pretrained(path)
     kwargs = {"config": config, "attn_implementation": attn_implementation}
     try:

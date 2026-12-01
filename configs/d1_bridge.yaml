@@ -1,0 +1,94 @@
+# D1: E15 (engine bridge, Gate G4) and E16 (the vendor YaRN recipe on Phase A's reader). Read by scripts/run_d1.py
+# and scripts/d1_summary.py. How both are read: DEVIATIONS.md, D-061 (written before any row).
+#
+# The Phase A method configurations are copied here verbatim; run_d1.py checks that each still hashes to the hash of
+# the Phase A rows it is paired with, then derives the D1 methods from it (a new name and a backend block for E15;
+# a new name, yarn_original and window for E16).
+
+seed: 0
+pilot_n: 5
+ask_above_hours: 1.0          # owner's rule (2026-12-01): longer runs are started by the owner from a terminal
+
+phase_a:
+  native:                     # E0_floor, native-1.7B: the native 8K rows (the ECL90 reference rows of A3)
+    exp: E0_floor
+    hash: c6b62789d4b7
+    config:
+      dtype: bfloat16
+      block: 2048
+      window: 32768
+      min_free_vram_gib: 12.0
+      min_free_ram_gib: 2.0
+      method: native
+      name: native-1.7B
+      reader: reader
+  pcm_text:                   # E6_kv, pcm-text: P-T at 128K (page 512, budget 8,192, hybrid ranking, document order)
+    exp: E6_kv
+    hash: ca2cfd763dd9
+    config:
+      method: pcm
+      name: pcm-text
+      reader: reader
+      dtype: bfloat16
+      block: 2048
+      window: 32768
+      min_free_ram_gib: 2.0
+      min_free_vram_gib: 10.0
+      max_new_tokens: {"infbench:passkey": 64, "infbench:number_string": 64, "infbench:kv_retrieval": 128,
+                       "synth:S1": 64, "synth:S2_multikey": 64, "synth:S2_multivalue": 128}
+      unit: 128
+      snap: 32
+      ranker: hybrid
+      embedder: embedder
+      embed_batch: 128
+      rrf_k: 60
+      bm25: {k1: 1.5, b: 0.75, epsilon: 0.25}
+      index_cache: data/cache/index
+      page: 512
+      budget: 8192
+      gap_marker: "\n[...]\n"
+  dense_yarn:                 # E2_dense, m1-yarn-1.7B at 128K: YaRN factor 4, original 40,960 (shipped config)
+    exp: E2_dense
+    hash: a435bc8ee970
+    config:
+      reader: reader
+      dtype: bfloat16
+      block: 2048
+      min_free_ram_gib: 2.0
+      max_new_tokens: {"infbench:passkey": 64, "infbench:number_string": 64, "infbench:kv_retrieval": 128,
+                       "synth:S1": 64, "synth:S2_multikey": 64, "synth:S2_multivalue": 128}
+      method: dense_yarn
+      name: m1-yarn-1.7B
+      yarn_factor: 4
+
+tasks: [synth:S2_multikey, synth:S2_multivalue, babilong:qa1, babilong:qa2, babilong:qa3, babilong:qa4, babilong:qa5]
+families: {S2: [synth:S2_multikey, synth:S2_multivalue],
+           BABILong: [babilong:qa1, babilong:qa2, babilong:qa3, babilong:qa4, babilong:qa5]}
+
+e15:
+  exp: E15_bridge
+  n: 100
+  conditions:                 # Phase A method, length
+    native-8k: {phase_a: native, length: 8k}
+    pcm-text-128k: {phase_a: pcm_text, length: 128k}
+  engines:                    # reader key of configs/readers.yaml; bf16 decides Gate G4, q8 is reported beside it
+    bf16: reader_1p7b_gguf
+    q8: reader_1p7b_q8
+  backend:                    # the server for both conditions: Phase A's window, f16 KV, no prompt caching
+    type: llamacpp
+    ctx_size: 32768
+    cache_type_k: f16
+    cache_type_v: f16
+    cache_prompt: false
+    seed: 0
+
+e16:
+  exp: E16_vendor_yarn
+  phase_a: dense_yarn
+  length: 128k
+  n: 40
+  name: m1-yarn-vendor-1.7B
+  yarn_original: 32768        # the Qwen3 model cards' recipe; factor 4 kept (validated to 131,072 tokens)
+  window: 163840              # E2's window (4 x 40,960): no E2 example is dropped; those past 131,072 are counted
+  validated_tokens: 131072
+  min_free_vram_gib: 16.0    # checked after the reader is loaded (A4: 128K peaked at 19.4 GiB allocated)
