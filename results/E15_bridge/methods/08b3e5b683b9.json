@@ -1,0 +1,19 @@
+{
+  "dtype": "bfloat16",
+  "block": 2048,
+  "window": 32768,
+  "min_free_vram_gib": 12.0,
+  "min_free_ram_gib": 2.0,
+  "method": "native",
+  "name": "native-1.7B-llamacpp-q8",
+  "reader": "reader",
+  "backend": {
+    "type": "llamacpp",
+    "ctx_size": 32768,
+    "cache_type_k": "f16",
+    "cache_type_v": "f16",
+    "cache_prompt": false,
+    "seed": 0,
+    "reader": "reader_1p7b_q8"
+  }
+}

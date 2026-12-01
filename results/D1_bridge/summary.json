@@ -1,0 +1,1421 @@
+{
+  "env": {
+    "timestamp_utc": "2026-12-01T03:06:28+00:00",
+    "git_commit": "3b55ffb4804661b8b2016ae70ea02bc3ed5d28e3",
+    "git_dirty": false,
+    "python": "3.11.15",
+    "platform": "Windows-10-10.0.19044-SP0",
+    "packages": {
+      "torch": "2.14.1+cu126",
+      "transformers": "5.19.0",
+      "accelerate": "1.14.0",
+      "datasets": "5.0.0",
+      "huggingface_hub": "1.33.0",
+      "sentence-transformers": "5.6.0",
+      "peft": "0.19.1",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.0.6",
+      "pyarrow": "26.0.0",
+      "spacy": "3.8.18",
+      "en-core-web-sm": "3.8.0"
+    },
+    "cuda_build": "12.6",
+    "ram_total_gib": 15.85,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "vram_total_gib": 24.0
+      }
+    ]
+  },
+  "e15": {
+    "engines": {
+      "bf16": {
+        "reader": "reader_1p7b_gguf",
+        "families": {
+          "S2": {
+            "n": 400,
+            "identical": 381,
+            "identical_rate": 0.9525,
+            "acc_new": 0.83,
+            "acc_ref": 0.8325,
+            "diff": -0.0025,
+            "lo": -0.0175,
+            "hi": 0.0125,
+            "ci_contains_0": true,
+            "unmatched_prompts": 0,
+            "missing": 0,
+            "unmatched_share": 0.0,
+            "by_condition": {
+              "native-8k": {
+                "n": 200,
+                "identical": 193,
+                "identical_rate": 0.965,
+                "acc_new": 0.835,
+                "acc_ref": 0.825,
+                "diff": 0.01,
+                "lo": -0.01,
+                "hi": 0.03,
+                "ci_contains_0": true
+              },
+              "pcm-text-128k": {
+                "n": 200,
+                "identical": 188,
+                "identical_rate": 0.94,
+                "acc_new": 0.825,
+                "acc_ref": 0.84,
+                "diff": -0.015,
+                "lo": -0.04,
+                "hi": 0.005,
+                "ci_contains_0": true
+              }
+            },
+            "disagreements": [
+              {
+                "condition": "native-8k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-8k-s0-0022",
+                "score_ref": 0.0,
+                "score_new": 1.0,
+                "pred_ref": "1346831,3722200,1444204",
+                "pred_new": "1346831,3722200,1444204,1100960"
+              },
+              {
+                "condition": "native-8k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-8k-s0-0047",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "2938625,2662560,4121399,2284692,2284692",
+                "pred_new": "2938625,2662560,4121399,2284692,2857143,2938625"
+              },
+              {
+                "condition": "native-8k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-8k-s0-0057",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "1500840,2780809,1148918,2609165",
+                "pred_new": "1500840,2780809"
+              },
+              {
+                "condition": "native-8k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-8k-s0-0064",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "4383817,3659548,2491774,4523731",
+                "pred_new": "4383817, 3659548, 2491774, 4523731"
+              },
+              {
+                "condition": "native-8k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-8k-s0-0076",
+                "score_ref": 0.0,
+                "score_new": 1.0,
+                "pred_ref": "4331086,1218268,2392463",
+                "pred_new": "4331086,1218268,2392463,3391373"
+              },
+              {
+                "condition": "native-8k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-8k-s0-0078",
+                "score_ref": 0.0,
+                "score_new": 1.0,
+                "pred_ref": "4676589,1833407,4123184",
+                "pred_new": "4676589,1833407,4123184,1992845,4676589,1833407,"
+              },
+              {
+                "condition": "native-8k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-8k-s0-0082",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "4140270,4429210,2029355,3259928",
+                "pred_new": "4140270,4429210,2029355,3259928,2029355,3259928"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multikey",
+                "id": "S2_multikey-128k-s0-0015",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "1357128",
+                "pred_new": "1343716"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0004",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "4719016, 2180667, 4020863, 2337713",
+                "pred_new": "4719016,2180667,4020863,2337713"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0005",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "4754041,4036749,4827273,4248472",
+                "pred_new": "4754041,4036749,4827273"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0014",
+                "score_ref": 0.0,
+                "score_new": 1.0,
+                "pred_ref": "4636229,3425825,3657063",
+                "pred_new": "4636229,3425825,2858309,3657063"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0022",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "4339614,2362091,3101062,4864795,4500000",
+                "pred_new": "4339614,2362091,3101062,4864795,4864795"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0030",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "3971986,4850667,4759635,3947007",
+                "pred_new": "3971986,4850667,3947007"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0035",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "3419341, 3107966, 4131486, 1091174",
+                "pred_new": "3419341, 1091174, 4131486, 3107966, 109, 3419341, 4131486, 1091174, 3107966, 3419341, 1091174, 4131486, 3107966, 109, 3419341, 4"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0065",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "2674931,4237911,1175232",
+                "pred_new": "2674931, 4237911, 1175232"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0092",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "4731839,3217973,4448925",
+                "pred_new": "4731839, 3217973, 4448925"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0095",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "1578316, 1886733, 4494658, 4947445",
+                "pred_new": "4947445,1578316,1886733,4494658"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0098",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "4939733,1645587,1652990,1544914",
+                "pred_new": "4939733,1645587,1544914"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0099",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "3633548,2123009,1385362,4556206,4556206,320,1385362,2123009,1385362,4556206,3633548,320,1385362,4556206,3633548,2123009,1385362,",
+                "pred_new": "3633548,2123009,1385362,4556206,4556206,320,75 cts,1385362,2123009,1385362,4556206,3633548,2123009,1385362,4556206,320,75 cts,138536"
+              }
+            ]
+          },
+          "BABILong": {
+            "n": 1000,
+            "identical": 968,
+            "identical_rate": 0.968,
+            "acc_new": 0.481,
+            "acc_ref": 0.488,
+            "diff": -0.007,
+            "lo": -0.014,
+            "hi": -0.001,
+            "ci_contains_0": false,
+            "unmatched_prompts": 0,
+            "missing": 0,
+            "unmatched_share": 0.0,
+            "by_condition": {
+              "native-8k": {
+                "n": 500,
+                "identical": 485,
+                "identical_rate": 0.97,
+                "acc_new": 0.564,
+                "acc_ref": 0.572,
+                "diff": -0.008,
+                "lo": -0.018,
+                "hi": 0.0,
+                "ci_contains_0": true
+              },
+              "pcm-text-128k": {
+                "n": 500,
+                "identical": 483,
+                "identical_rate": 0.966,
+                "acc_new": 0.398,
+                "acc_ref": 0.404,
+                "diff": -0.006,
+                "lo": -0.016,
+                "hi": 0.002,
+                "ci_contains_0": true
+              }
+            },
+            "disagreements": [
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa1",
+                "id": "babilong-qa1-8k-031",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "The most recent location of Mary is the bathroom.",
+                "pred_new": "The most recent location of Mary is bathroom."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa1",
+                "id": "babilong-qa1-8k-041",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "The most recent location of Sandra is the kitchen.",
+                "pred_new": "The most recent location of Sandra is kitchen."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa1",
+                "id": "babilong-qa1-8k-045",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "The most recent location of Sandra is kitchen.",
+                "pred_new": "The most recent location of Sandra is the kitchen."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa1",
+                "id": "babilong-qa1-8k-053",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "The most recent location of John is the hallway.",
+                "pred_new": "The most recent location of John is hallway."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa2",
+                "id": "babilong-qa2-8k-009",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "The milk is in the kitchen.",
+                "pred_new": "The milk is in the hallway."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa2",
+                "id": "babilong-qa2-8k-018",
+                "score_ref": 0.0,
+                "score_new": 1.0,
+                "pred_ref": "The ’item’ is in the kitchen.",
+                "pred_new": "The ’item’ is in the garden."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa2",
+                "id": "babilong-qa2-8k-033",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "The football is in the kitchen.",
+                "pred_new": "The football is in the office."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa2",
+                "id": "babilong-qa2-8k-073",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "The football is in the hallway.",
+                "pred_new": "The ’football’ is in the hallway."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa2",
+                "id": "babilong-qa2-8k-084",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "The football is in the bathroom.",
+                "pred_new": "The football is in the hallway."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa3",
+                "id": "babilong-qa3-8k-086",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "Before the hallway the milk was in the kitchen.",
+                "pred_new": "Before the hallway the milk was in the garden."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa4",
+                "id": "babilong-qa4-8k-048",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "garden",
+                "pred_new": "kitchen"
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa4",
+                "id": "babilong-qa4-8k-090",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "garden",
+                "pred_new": "bedroom"
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa5",
+                "id": "babilong-qa5-8k-029",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "Mary",
+                "pred_new": "Bill"
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa5",
+                "id": "babilong-qa5-8k-036",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "Jeff",
+                "pred_new": "Fred"
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa5",
+                "id": "babilong-qa5-8k-079",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "football",
+                "pred_new": "apple"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "babilong:qa1",
+                "id": "babilong-qa1-128k-037",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "The most recent location of John is Perth.",
+                "pred_new": "The most recent location of John is the Tay."
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "babilong:qa1",
+                "id": "babilong-qa1-128k-066",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "The most recent location of Daniel is office.",
+                "pred_new": "The most recent location of Daniel is New York."
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "babilong:qa1",
+                "id": "babilong-qa1-128k-079",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "The most recent location of John is bathroom.",
+                "pred_new": "The most recent location of John is the bathroom."
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "babilong:qa1",
+                "id": "babilong-qa1-128k-085",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "The most recent location of Daniel is bathroom.",
+                "pred_new": "The most recent location of Daniel is garden."
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "babilong:qa2",
+                "id": "babilong-qa2-128k-069",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "The apple is in the garden.",
+                "pred_new": "The apple is in the pocket."
+              }
+            ]
+          }
+        },
+        "tasks": {
+          "native-8k|synth:S2_multikey": {
+            "n": 100,
+            "identical": 100,
+            "identical_rate": 1.0,
+            "acc_new": 0.86,
+            "acc_ref": 0.86,
+            "diff": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "ci_contains_0": true
+          },
+          "native-8k|synth:S2_multivalue": {
+            "n": 100,
+            "identical": 93,
+            "identical_rate": 0.93,
+            "acc_new": 0.81,
+            "acc_ref": 0.79,
+            "diff": 0.02,
+            "lo": -0.02,
+            "hi": 0.06,
+            "ci_contains_0": true
+          },
+          "native-8k|babilong:qa1": {
+            "n": 100,
+            "identical": 96,
+            "identical_rate": 0.96,
+            "acc_new": 0.79,
+            "acc_ref": 0.79,
+            "diff": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "ci_contains_0": true
+          },
+          "native-8k|babilong:qa2": {
+            "n": 100,
+            "identical": 95,
+            "identical_rate": 0.95,
+            "acc_new": 0.47,
+            "acc_ref": 0.48,
+            "diff": -0.01,
+            "lo": -0.05,
+            "hi": 0.02,
+            "ci_contains_0": true
+          },
+          "native-8k|babilong:qa3": {
+            "n": 100,
+            "identical": 99,
+            "identical_rate": 0.99,
+            "acc_new": 0.31,
+            "acc_ref": 0.31,
+            "diff": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "ci_contains_0": true
+          },
+          "native-8k|babilong:qa4": {
+            "n": 100,
+            "identical": 98,
+            "identical_rate": 0.98,
+            "acc_new": 0.5,
+            "acc_ref": 0.5,
+            "diff": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "ci_contains_0": true
+          },
+          "native-8k|babilong:qa5": {
+            "n": 100,
+            "identical": 97,
+            "identical_rate": 0.97,
+            "acc_new": 0.75,
+            "acc_ref": 0.78,
+            "diff": -0.03,
+            "lo": -0.07,
+            "hi": 0.0,
+            "ci_contains_0": true
+          },
+          "pcm-text-128k|synth:S2_multikey": {
+            "n": 100,
+            "identical": 99,
+            "identical_rate": 0.99,
+            "acc_new": 0.86,
+            "acc_ref": 0.87,
+            "diff": -0.01,
+            "lo": -0.03,
+            "hi": 0.0,
+            "ci_contains_0": true
+          },
+          "pcm-text-128k|synth:S2_multivalue": {
+            "n": 100,
+            "identical": 89,
+            "identical_rate": 0.89,
+            "acc_new": 0.79,
+            "acc_ref": 0.81,
+            "diff": -0.02,
+            "lo": -0.06,
+            "hi": 0.02,
+            "ci_contains_0": true
+          },
+          "pcm-text-128k|babilong:qa1": {
+            "n": 100,
+            "identical": 96,
+            "identical_rate": 0.96,
+            "acc_new": 0.54,
+            "acc_ref": 0.56,
+            "diff": -0.02,
+            "lo": -0.05,
+            "hi": 0.0,
+            "ci_contains_0": true
+          },
+          "pcm-text-128k|babilong:qa2": {
+            "n": 100,
+            "identical": 97,
+            "identical_rate": 0.97,
+            "acc_new": 0.11,
+            "acc_ref": 0.11,
+            "diff": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "ci_contains_0": true
+          },
+          "pcm-text-128k|babilong:qa3": {
+            "n": 100,
+            "identical": 95,
+            "identical_rate": 0.95,
+            "acc_new": 0.25,
+            "acc_ref": 0.26,
+            "diff": -0.01,
+            "lo": -0.03,
+            "hi": 0.0,
+            "ci_contains_0": true
+          },
+          "pcm-text-128k|babilong:qa4": {
+            "n": 100,
+            "identical": 98,
+            "identical_rate": 0.98,
+            "acc_new": 0.41,
+            "acc_ref": 0.41,
+            "diff": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "ci_contains_0": true
+          },
+          "pcm-text-128k|babilong:qa5": {
+            "n": 100,
+            "identical": 97,
+            "identical_rate": 0.97,
+            "acc_new": 0.68,
+            "acc_ref": 0.68,
+            "diff": 0.0,
+            "lo": -0.03,
+            "hi": 0.03,
+            "ci_contains_0": true
+          }
+        },
+        "failed": 0,
+        "seconds_per_example": 0.861380943785723
+      },
+      "q8": {
+        "reader": "reader_1p7b_q8",
+        "families": {
+          "S2": {
+            "n": 400,
+            "identical": 370,
+            "identical_rate": 0.925,
+            "acc_new": 0.8125,
+            "acc_ref": 0.8325,
+            "diff": -0.02,
+            "lo": -0.04,
+            "hi": -0.0025,
+            "ci_contains_0": false,
+            "unmatched_prompts": 0,
+            "missing": 0,
+            "unmatched_share": 0.0,
+            "by_condition": {
+              "native-8k": {
+                "n": 200,
+                "identical": 192,
+                "identical_rate": 0.96,
+                "acc_new": 0.805,
+                "acc_ref": 0.825,
+                "diff": -0.02,
+                "lo": -0.04,
+                "hi": -0.005,
+                "ci_contains_0": false
+              },
+              "pcm-text-128k": {
+                "n": 200,
+                "identical": 178,
+                "identical_rate": 0.89,
+                "acc_new": 0.82,
+                "acc_ref": 0.84,
+                "diff": -0.02,
+                "lo": -0.05,
+                "hi": 0.01,
+                "ci_contains_0": true
+              }
+            },
+            "disagreements": [
+              {
+                "condition": "native-8k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-8k-s0-0003",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "2866656,1708705,2916594,4634622,2916594",
+                "pred_new": "2866656,1708705,2916594,4634622,2866656,2916594"
+              },
+              {
+                "condition": "native-8k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-8k-s0-0025",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "3704328,1716701,3266531,1236225",
+                "pred_new": "3704328,1716701,3266531,1236225,3266531"
+              },
+              {
+                "condition": "native-8k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-8k-s0-0030",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "2990101,2439729,2327946,4529732,4529732,2327946,",
+                "pred_new": "2990101,2439729,2327946,4529732,4529732,4529732"
+              },
+              {
+                "condition": "native-8k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-8k-s0-0036",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "3981774,1069680,4359811,2313658",
+                "pred_new": "3981774,1069680"
+              },
+              {
+                "condition": "native-8k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-8k-s0-0057",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "1500840,2780809,1148918,2609165",
+                "pred_new": "1500840,2780809"
+              },
+              {
+                "condition": "native-8k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-8k-s0-0064",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "4383817,3659548,2491774,4523731",
+                "pred_new": "4383817, 2491774, 4523731"
+              },
+              {
+                "condition": "native-8k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-8k-s0-0065",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "4044402,3812566,1541644,3734226,1541644,3812566,",
+                "pred_new": "4044402,3812566,1541644"
+              },
+              {
+                "condition": "native-8k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-8k-s0-0082",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "4140270,4429210,2029355,3259928",
+                "pred_new": "4140270,4429210,2029355,3259928,2029355,3259928"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multikey",
+                "id": "S2_multikey-128k-s0-0008",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "4118330",
+                "pred_new": "4689498"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multikey",
+                "id": "S2_multikey-128k-s0-0011",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "2892696",
+                "pred_new": "1747971"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multikey",
+                "id": "S2_multikey-128k-s0-0077",
+                "score_ref": 0.0,
+                "score_new": 1.0,
+                "pred_ref": "3584780",
+                "pred_new": "4915865"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0004",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "4719016, 2180667, 4020863, 2337713",
+                "pred_new": "4719016,2180667,4020863,2337713"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0007",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "4165766, 2078412, 2884106, 3055002",
+                "pred_new": "4165766,2078412,2884106,3055002"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0013",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "2325817,3844224,3203103,1517337",
+                "pred_new": "2325817,3844224,1517337"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0017",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "2565057, 2859307, 1012729, 4078913, 2565057, 2859307, 1012729, 4078913",
+                "pred_new": "2565057, 2859307, 1012729, 4078913"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0022",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "4339614,2362091,3101062,4864795,4500000",
+                "pred_new": "4339614,2362091,3101062,4864795,4864795"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0030",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "3971986,4850667,4759635,3947007",
+                "pred_new": "3971986,4850667,3947007"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0031",
+                "score_ref": 0.0,
+                "score_new": 1.0,
+                "pred_ref": "4240176,1738329,2313149",
+                "pred_new": "4240176,1738329,2313149,1318741"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0033",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "3867300,4418559,4230683,4340100,4230683,4340100,4230683,4340100,4230683,4340100,4230683,4340100,4230683,4340100,4230683,4340100,",
+                "pred_new": "3867300,4418559,4230683,4340100,4230683,4340100,4230683,4340100"
+              },
+              {
+                "condition": "pcm-text-128k",
+                "task": "synth:S2_multivalue",
+                "id": "S2_multivalue-128k-s0-0035",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "3419341, 3107966, 4131486, 1091174",
+                "pred_new": "3419341, 1091174, 4131486"
+              }
+            ]
+          },
+          "BABILong": {
+            "n": 1000,
+            "identical": 942,
+            "identical_rate": 0.942,
+            "acc_new": 0.479,
+            "acc_ref": 0.488,
+            "diff": -0.009,
+            "lo": -0.019,
+            "hi": 0.0,
+            "ci_contains_0": true,
+            "unmatched_prompts": 0,
+            "missing": 0,
+            "unmatched_share": 0.0,
+            "by_condition": {
+              "native-8k": {
+                "n": 500,
+                "identical": 477,
+                "identical_rate": 0.954,
+                "acc_new": 0.568,
+                "acc_ref": 0.572,
+                "diff": -0.004,
+                "lo": -0.016,
+                "hi": 0.008,
+                "ci_contains_0": true
+              },
+              "pcm-text-128k": {
+                "n": 500,
+                "identical": 465,
+                "identical_rate": 0.93,
+                "acc_new": 0.39,
+                "acc_ref": 0.404,
+                "diff": -0.014,
+                "lo": -0.028,
+                "hi": 0.0,
+                "ci_contains_0": true
+              }
+            },
+            "disagreements": [
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa1",
+                "id": "babilong-qa1-8k-006",
+                "score_ref": 0.0,
+                "score_new": 1.0,
+                "pred_ref": "The most recent location of Mary is the kitchen.",
+                "pred_new": "The most recent location of Mary is the garden."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa1",
+                "id": "babilong-qa1-8k-031",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "The most recent location of Mary is the bathroom.",
+                "pred_new": "The most recent location of Mary is bathroom."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa1",
+                "id": "babilong-qa1-8k-041",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "The most recent location of Sandra is the kitchen.",
+                "pred_new": "The most recent location of Sandra is kitchen."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa1",
+                "id": "babilong-qa1-8k-045",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "The most recent location of Sandra is kitchen.",
+                "pred_new": "The most recent location of Sandra is the kitchen."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa1",
+                "id": "babilong-qa1-8k-052",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "The most recent location of John is office.",
+                "pred_new": "The most recent location of John is the office."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa1",
+                "id": "babilong-qa1-8k-053",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "The most recent location of John is the hallway.",
+                "pred_new": "The most recent location of John is hallway."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa1",
+                "id": "babilong-qa1-8k-074",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "The most recent location of Sandra is the bathroom.",
+                "pred_new": "The most recent location of Sandra is the garden."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa2",
+                "id": "babilong-qa2-8k-018",
+                "score_ref": 0.0,
+                "score_new": 1.0,
+                "pred_ref": "The ’item’ is in the kitchen.",
+                "pred_new": "The ’milk’ is in the garden."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa2",
+                "id": "babilong-qa2-8k-033",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "The football is in the kitchen.",
+                "pred_new": "The football is in the office."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa2",
+                "id": "babilong-qa2-8k-038",
+                "score_ref": 1.0,
+                "score_new": 1.0,
+                "pred_ref": "The ’milk’ is in the bathroom.",
+                "pred_new": "The milk is in the bathroom."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa2",
+                "id": "babilong-qa2-8k-091",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "The football is in the garden.",
+                "pred_new": "Sandra left the football."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa3",
+                "id": "babilong-qa3-8k-000",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "Before the garden the football was in the bathroom.",
+                "pred_new": "Before the garden the football was in the office."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa3",
+                "id": "babilong-qa3-8k-086",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "Before the hallway the milk was in the kitchen.",
+                "pred_new": "Before the hallway the milk was in the garden."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa3",
+                "id": "babilong-qa3-8k-099",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "Before the garden the football was in the hallway.",
+                "pred_new": "Before the garden the football was in the kitchen."
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa4",
+                "id": "babilong-qa4-8k-009",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "hallway",
+                "pred_new": "office"
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa4",
+                "id": "babilong-qa4-8k-048",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "garden",
+                "pred_new": "kitchen"
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa4",
+                "id": "babilong-qa4-8k-051",
+                "score_ref": 0.0,
+                "score_new": 1.0,
+                "pred_ref": "kitchen",
+                "pred_new": "bathroom"
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa4",
+                "id": "babilong-qa4-8k-082",
+                "score_ref": 0.0,
+                "score_new": 1.0,
+                "pred_ref": "bedroom",
+                "pred_new": "hallway"
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa4",
+                "id": "babilong-qa4-8k-090",
+                "score_ref": 0.0,
+                "score_new": 0.0,
+                "pred_ref": "garden",
+                "pred_new": "bedroom"
+              },
+              {
+                "condition": "native-8k",
+                "task": "babilong:qa5",
+                "id": "babilong-qa5-8k-029",
+                "score_ref": 1.0,
+                "score_new": 0.0,
+                "pred_ref": "Mary",
+                "pred_new": "Bill"
+              }
+            ]
+          }
+        },
+        "tasks": {
+          "native-8k|synth:S2_multikey": {
+            "n": 100,
+            "identical": 100,
+            "identical_rate": 1.0,
+            "acc_new": 0.86,
+            "acc_ref": 0.86,
+            "diff": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "ci_contains_0": true
+          },
+          "native-8k|synth:S2_multivalue": {
+            "n": 100,
+            "identical": 92,
+            "identical_rate": 0.92,
+            "acc_new": 0.75,
+            "acc_ref": 0.79,
+            "diff": -0.04,
+            "lo": -0.08,
+            "hi": -0.01,
+            "ci_contains_0": false
+          },
+          "native-8k|babilong:qa1": {
+            "n": 100,
+            "identical": 93,
+            "identical_rate": 0.93,
+            "acc_new": 0.79,
+            "acc_ref": 0.79,
+            "diff": 0.0,
+            "lo": -0.03,
+            "hi": 0.03,
+            "ci_contains_0": true
+          },
+          "native-8k|babilong:qa2": {
+            "n": 100,
+            "identical": 96,
+            "identical_rate": 0.96,
+            "acc_new": 0.48,
+            "acc_ref": 0.48,
+            "diff": 0.0,
+            "lo": -0.03,
+            "hi": 0.03,
+            "ci_contains_0": true
+          },
+          "native-8k|babilong:qa3": {
+            "n": 100,
+            "identical": 97,
+            "identical_rate": 0.97,
+            "acc_new": 0.31,
+            "acc_ref": 0.31,
+            "diff": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "ci_contains_0": true
+          },
+          "native-8k|babilong:qa4": {
+            "n": 100,
+            "identical": 95,
+            "identical_rate": 0.95,
+            "acc_new": 0.52,
+            "acc_ref": 0.5,
+            "diff": 0.02,
+            "lo": 0.0,
+            "hi": 0.05,
+            "ci_contains_0": true
+          },
+          "native-8k|babilong:qa5": {
+            "n": 100,
+            "identical": 96,
+            "identical_rate": 0.96,
+            "acc_new": 0.74,
+            "acc_ref": 0.78,
+            "diff": -0.04,
+            "lo": -0.08,
+            "hi": -0.01,
+            "ci_contains_0": false
+          },
+          "pcm-text-128k|synth:S2_multikey": {
+            "n": 100,
+            "identical": 97,
+            "identical_rate": 0.97,
+            "acc_new": 0.86,
+            "acc_ref": 0.87,
+            "diff": -0.01,
+            "lo": -0.05,
+            "hi": 0.02,
+            "ci_contains_0": true
+          },
+          "pcm-text-128k|synth:S2_multivalue": {
+            "n": 100,
+            "identical": 81,
+            "identical_rate": 0.81,
+            "acc_new": 0.78,
+            "acc_ref": 0.81,
+            "diff": -0.03,
+            "lo": -0.08,
+            "hi": 0.02,
+            "ci_contains_0": true
+          },
+          "pcm-text-128k|babilong:qa1": {
+            "n": 100,
+            "identical": 93,
+            "identical_rate": 0.93,
+            "acc_new": 0.53,
+            "acc_ref": 0.56,
+            "diff": -0.03,
+            "lo": -0.07,
+            "hi": 0.0,
+            "ci_contains_0": true
+          },
+          "pcm-text-128k|babilong:qa2": {
+            "n": 100,
+            "identical": 86,
+            "identical_rate": 0.86,
+            "acc_new": 0.11,
+            "acc_ref": 0.11,
+            "diff": 0.0,
+            "lo": -0.03,
+            "hi": 0.03,
+            "ci_contains_0": true
+          },
+          "pcm-text-128k|babilong:qa3": {
+            "n": 100,
+            "identical": 92,
+            "identical_rate": 0.92,
+            "acc_new": 0.21,
+            "acc_ref": 0.26,
+            "diff": -0.05,
+            "lo": -0.1,
+            "hi": -0.01,
+            "ci_contains_0": false
+          },
+          "pcm-text-128k|babilong:qa4": {
+            "n": 100,
+            "identical": 96,
+            "identical_rate": 0.96,
+            "acc_new": 0.42,
+            "acc_ref": 0.41,
+            "diff": 0.01,
+            "lo": 0.0,
+            "hi": 0.03,
+            "ci_contains_0": true
+          },
+          "pcm-text-128k|babilong:qa5": {
+            "n": 100,
+            "identical": 98,
+            "identical_rate": 0.98,
+            "acc_new": 0.68,
+            "acc_ref": 0.68,
+            "diff": 0.0,
+            "lo": -0.03,
+            "hi": 0.03,
+            "ci_contains_0": true
+          }
+        },
+        "failed": 0,
+        "seconds_per_example": 0.7757321802142837
+      }
+    },
+    "gate_g4": {
+      "readable": true,
+      "passes": false,
+      "rule": "BF16; per family (S2, BABILong; both conditions pooled): paired-difference interval contains 0 and identical-answer rate >= 0.85 (D-061)"
+    },
+    "phase_a_rescore_mismatches": {}
+  },
+  "e16": {
+    "pairs": 0,
+    "unmatched_prompts": 0,
+    "missing": 280,
+    "failed": 0,
+    "over_validated": {
+      "count": 0,
+      "max_tokens_over": 0
+    },
+    "families": {
+      "S2": {
+        "n": 0,
+        "identical": 0,
+        "identical_rate": null,
+        "acc_new": null,
+        "acc_ref": null,
+        "diff": null,
+        "lo": null,
+        "hi": null,
+        "ci_contains_0": null,
+        "pt_minus_m1_e2": {
+          "n": 0,
+          "diff": null,
+          "lo": null,
+          "hi": null,
+          "p_le_0": null,
+          "excludes_0": null
+        },
+        "pt_minus_m1_e16": {
+          "n": 0,
+          "diff": null,
+          "lo": null,
+          "hi": null,
+          "p_le_0": null,
+          "excludes_0": null
+        },
+        "acc_pt": null,
+        "h1_reading_changes": false,
+        "examples": []
+      },
+      "BABILong": {
+        "n": 0,
+        "identical": 0,
+        "identical_rate": null,
+        "acc_new": null,
+        "acc_ref": null,
+        "diff": null,
+        "lo": null,
+        "hi": null,
+        "ci_contains_0": null,
+        "pt_minus_m1_e2": {
+          "n": 0,
+          "diff": null,
+          "lo": null,
+          "hi": null,
+          "p_le_0": null,
+          "excludes_0": null
+        },
+        "pt_minus_m1_e16": {
+          "n": 0,
+          "diff": null,
+          "lo": null,
+          "hi": null,
+          "p_le_0": null,
+          "excludes_0": null
+        },
+        "acc_pt": null,
+        "h1_reading_changes": false,
+        "examples": []
+      }
+    },
+    "tasks": {
+      "synth:S2_multikey": {
+        "n": 0,
+        "identical": 0,
+        "identical_rate": null,
+        "acc_new": null,
+        "acc_ref": null,
+        "diff": null,
+        "lo": null,
+        "hi": null,
+        "ci_contains_0": null
+      },
+      "synth:S2_multivalue": {
+        "n": 0,
+        "identical": 0,
+        "identical_rate": null,
+        "acc_new": null,
+        "acc_ref": null,
+        "diff": null,
+        "lo": null,
+        "hi": null,
+        "ci_contains_0": null
+      },
+      "babilong:qa1": {
+        "n": 0,
+        "identical": 0,
+        "identical_rate": null,
+        "acc_new": null,
+        "acc_ref": null,
+        "diff": null,
+        "lo": null,
+        "hi": null,
+        "ci_contains_0": null
+      },
+      "babilong:qa2": {
+        "n": 0,
+        "identical": 0,
+        "identical_rate": null,
+        "acc_new": null,
+        "acc_ref": null,
+        "diff": null,
+        "lo": null,
+        "hi": null,
+        "ci_contains_0": null
+      },
+      "babilong:qa3": {
+        "n": 0,
+        "identical": 0,
+        "identical_rate": null,
+        "acc_new": null,
+        "acc_ref": null,
+        "diff": null,
+        "lo": null,
+        "hi": null,
+        "ci_contains_0": null
+      },
+      "babilong:qa4": {
+        "n": 0,
+        "identical": 0,
+        "identical_rate": null,
+        "acc_new": null,
+        "acc_ref": null,
+        "diff": null,
+        "lo": null,
+        "hi": null,
+        "ci_contains_0": null
+      },
+      "babilong:qa5": {
+        "n": 0,
+        "identical": 0,
+        "identical_rate": null,
+        "acc_new": null,
+        "acc_ref": null,
+        "diff": null,
+        "lo": null,
+        "hi": null,
+        "ci_contains_0": null
+      }
+    },
+    "ecl90_m1": {
+      "S2": {
+        "a8_ecl": "16k",
+        "stopped_at": {
+          "length": "32k",
+          "reason": "below threshold"
+        },
+        "can_change": false,
+        "why": "M1's curve stops at or below 32K, where it is the native run; E16 changes 128K only"
+      },
+      "BABILong": {
+        "a8_ecl": "8k",
+        "stopped_at": {
+          "length": "16k",
+          "reason": "below threshold"
+        },
+        "can_change": false,
+        "why": "M1's curve stops at or below 32K, where it is the native run; E16 changes 128K only"
+      }
+    },
+    "seconds_per_example": null,
+    "peak_reserved_gib": null,
+    "peak_allocated_gib": null
+  },
+  "commits": {
+    "E15_bridge": {
+      "c9bbc9d|ok": 2800
+    }
+  }
+}

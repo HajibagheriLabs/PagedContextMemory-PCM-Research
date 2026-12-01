@@ -1,0 +1,233 @@
+{
+  "remaining_s": 3189.635634299999,
+  "remaining_h": 0.8860098984166663,
+  "cells": [
+    {
+      "label": "native-8k/bf16",
+      "task": "synth:S2_multikey",
+      "length": "8k",
+      "done": 5,
+      "seconds_per_example": 0.872,
+      "remaining_s": 82.9
+    },
+    {
+      "label": "native-8k/bf16",
+      "task": "synth:S2_multivalue",
+      "length": "8k",
+      "done": 5,
+      "seconds_per_example": 1.03,
+      "remaining_s": 97.9
+    },
+    {
+      "label": "native-8k/bf16",
+      "task": "babilong:qa1",
+      "length": "8k",
+      "done": 5,
+      "seconds_per_example": 0.748,
+      "remaining_s": 71.1
+    },
+    {
+      "label": "native-8k/bf16",
+      "task": "babilong:qa2",
+      "length": "8k",
+      "done": 5,
+      "seconds_per_example": 0.774,
+      "remaining_s": 73.5
+    },
+    {
+      "label": "native-8k/bf16",
+      "task": "babilong:qa3",
+      "length": "8k",
+      "done": 5,
+      "seconds_per_example": 0.775,
+      "remaining_s": 73.7
+    },
+    {
+      "label": "native-8k/bf16",
+      "task": "babilong:qa4",
+      "length": "8k",
+      "done": 5,
+      "seconds_per_example": 0.719,
+      "remaining_s": 68.3
+    },
+    {
+      "label": "native-8k/bf16",
+      "task": "babilong:qa5",
+      "length": "8k",
+      "done": 5,
+      "seconds_per_example": 0.729,
+      "remaining_s": 69.2
+    },
+    {
+      "label": "pcm-text-128k/bf16",
+      "task": "synth:S2_multikey",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 1.12,
+      "remaining_s": 106.4
+    },
+    {
+      "label": "pcm-text-128k/bf16",
+      "task": "synth:S2_multivalue",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 1.102,
+      "remaining_s": 104.7
+    },
+    {
+      "label": "pcm-text-128k/bf16",
+      "task": "babilong:qa1",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 0.921,
+      "remaining_s": 87.5
+    },
+    {
+      "label": "pcm-text-128k/bf16",
+      "task": "babilong:qa2",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 0.913,
+      "remaining_s": 86.7
+    },
+    {
+      "label": "pcm-text-128k/bf16",
+      "task": "babilong:qa3",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 0.937,
+      "remaining_s": 89.0
+    },
+    {
+      "label": "pcm-text-128k/bf16",
+      "task": "babilong:qa4",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 0.867,
+      "remaining_s": 82.4
+    },
+    {
+      "label": "pcm-text-128k/bf16",
+      "task": "babilong:qa5",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 0.871,
+      "remaining_s": 82.7
+    },
+    {
+      "label": "native-8k/q8",
+      "task": "synth:S2_multikey",
+      "length": "8k",
+      "done": 5,
+      "seconds_per_example": 4.563,
+      "remaining_s": 433.5
+    },
+    {
+      "label": "native-8k/q8",
+      "task": "synth:S2_multivalue",
+      "length": "8k",
+      "done": 5,
+      "seconds_per_example": 2.491,
+      "remaining_s": 236.6
+    },
+    {
+      "label": "native-8k/q8",
+      "task": "babilong:qa1",
+      "length": "8k",
+      "done": 5,
+      "seconds_per_example": 1.735,
+      "remaining_s": 164.8
+    },
+    {
+      "label": "native-8k/q8",
+      "task": "babilong:qa2",
+      "length": "8k",
+      "done": 5,
+      "seconds_per_example": 1.706,
+      "remaining_s": 162.1
+    },
+    {
+      "label": "native-8k/q8",
+      "task": "babilong:qa3",
+      "length": "8k",
+      "done": 5,
+      "seconds_per_example": 1.285,
+      "remaining_s": 122.1
+    },
+    {
+      "label": "native-8k/q8",
+      "task": "babilong:qa4",
+      "length": "8k",
+      "done": 5,
+      "seconds_per_example": 1.193,
+      "remaining_s": 113.3
+    },
+    {
+      "label": "native-8k/q8",
+      "task": "babilong:qa5",
+      "length": "8k",
+      "done": 5,
+      "seconds_per_example": 0.968,
+      "remaining_s": 92.0
+    },
+    {
+      "label": "pcm-text-128k/q8",
+      "task": "synth:S2_multikey",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 1.247,
+      "remaining_s": 118.5
+    },
+    {
+      "label": "pcm-text-128k/q8",
+      "task": "synth:S2_multivalue",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 1.378,
+      "remaining_s": 130.9
+    },
+    {
+      "label": "pcm-text-128k/q8",
+      "task": "babilong:qa1",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 0.966,
+      "remaining_s": 91.8
+    },
+    {
+      "label": "pcm-text-128k/q8",
+      "task": "babilong:qa2",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 0.983,
+      "remaining_s": 93.4
+    },
+    {
+      "label": "pcm-text-128k/q8",
+      "task": "babilong:qa3",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 0.952,
+      "remaining_s": 90.4
+    },
+    {
+      "label": "pcm-text-128k/q8",
+      "task": "babilong:qa4",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 0.888,
+      "remaining_s": 84.3
+    },
+    {
+      "label": "pcm-text-128k/q8",
+      "task": "babilong:qa5",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 0.839,
+      "remaining_s": 79.8
+    }
+  ],
+  "unmeasured": [],
+  "stage": "e15",
+  "pilot_elapsed_s": 1.1
+}
