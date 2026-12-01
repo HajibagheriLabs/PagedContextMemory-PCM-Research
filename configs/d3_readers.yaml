@@ -114,7 +114,7 @@ retained_only: {synth:S3_h3: S3}
 e17:
   exp: E17_weights
   stage1:                    # Gate G5
-    readers: [8b-bf16, 8b-q8]
+    readers: [8b-q8, 8b-bf16]   # Q8_0 first: its run embeds the 128K code documents beside the smaller server (pilot: BF16 + first-time embedding peaked at 23.45 GiB)
     cells:
       - {kind: native, tasks: e17_native, length: 8k, ctx: short}
       - {kind: pt, tasks: e17_pt, length: 128k, ctx: short}
