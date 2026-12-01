@@ -31,6 +31,7 @@ backend:                     # llama.cpp b11681 (D-056, D-063); greedy, seed 0, 
   cache_type_v: f16
   cache_prompt: false
   seed: 0
+  load_mode: none            # -lm none: the default memory map of the 16.4 GB BF16 file left 0.3 GiB of RAM free (D-065)
 
 contexts:                    # server context = method window (a prompt + answer above it is skipped, never cut)
   short: 16384               # 8K cells and P-T at 128K (prompts <= 8,700 tokens); fits the BF16 8B with the embedder

@@ -71,6 +71,8 @@ def build_command(exe: Path, gguf: Path, ctx_size: int, port: int, args: dict, l
            "--no-context-shift", "--no-webui", "--host", "127.0.0.1", "--port", str(int(port)),
            "-lv", "4",  # log verbosity 4: the log records n_ctx, freq_base and freq_scale of every run
            "--log-file", str(log_file)]
+    if a.get("load_mode"):  # only when set, so configurations without it keep their command (and method hash)
+        cmd += ["-lm", str(a["load_mode"])]
     rope = a.get("rope")
     if rope:
         cmd += ["--rope-scaling", str(rope["scaling"])]

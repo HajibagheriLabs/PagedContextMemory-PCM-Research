@@ -41,6 +41,7 @@ BACKEND_DEFAULTS = {
     "ubatch_size": 512,
     "startup_timeout": 600,
     "request_timeout": 3600,
+    "load_mode": None,          # None: the binary's default (memory map); "none": plain reads (-lm none), RAM-friendly
 }
 
 
@@ -128,7 +129,7 @@ def resolve_backend(block: dict) -> dict:
                          "(the prebuilt binaries fall back to the CPU for them)")
     server_args = {"cache_type_k": b["cache_type_k"], "cache_type_v": b["cache_type_v"], "flash_attn": b["flash_attn"],
                    "batch_size": b["batch_size"], "ubatch_size": b["ubatch_size"], "seed": b["seed"],
-                   "rope": yarn_rope(entry, b["yarn_factor"])}
+                   "rope": yarn_rope(entry, b["yarn_factor"]), "load_mode": b["load_mode"]}
     return {"block": b, "reader": entry["key"], "entry": entry, "build": build, "exe": build["exe"],
             "gguf": entry["gguf_path"], "hf_dir": entry["hf_dir_path"], "ctx_size": int(b["ctx_size"]),
             "cache_prompt": bool(b["cache_prompt"]), "server_args": server_args,
