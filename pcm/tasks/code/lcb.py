@@ -25,7 +25,7 @@ from pcm.runlog import JsonlLog
 from pcm.tasks.common import count_tokens, repo_path, tokenizer_tag
 
 TASK = "longcodeqa"
-JOIN_REPO, JOIN_QUESTION = "\nRepository: ", "\nQuestion: "
+JOIN_REPO, JOIN_QUESTION, END = "\nRepository: ", "\nQuestion: ", "\n"
 
 
 def archive_path(cfg: dict) -> Path:
@@ -51,11 +51,11 @@ def items(bucket: str, cfg: dict) -> list[dict]:
 def prompt_parts(example: dict) -> tuple[str, str, str]:
     """(system, user text before the context, user text after it): no system turn."""
     row = example["row"]
-    return "", row["prompt_goal"] + JOIN_REPO, JOIN_QUESTION + row["question"]
+    return "", row["prompt_goal"] + JOIN_REPO, JOIN_QUESTION + row["question"] + END
 
 
 def check_composition(item: dict) -> None:
-    if item["prompt"] != item["prompt_goal"] + JOIN_REPO + item["repo_text"] + JOIN_QUESTION + item["question"]:
+    if item["prompt"] != item["prompt_goal"] + JOIN_REPO + item["repo_text"] + JOIN_QUESTION + item["question"] + END:
         raise ValueError(f"LongCodeQA item of {item['repo']} is not composed as goal + repository + question")
 
 
