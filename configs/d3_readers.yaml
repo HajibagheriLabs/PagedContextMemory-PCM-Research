@@ -1,0 +1,174 @@
+# D3: E17 (weights control on Qwen3-8B, Gate G5) and E18 (floors, native curves, code-suite validity; Gates G6, G7).
+# Read by scripts/run_d3.py and scripts/d3_summary.py. Every rule (cells, budgets, pairing, gates, stops):
+# DEVIATIONS.md D-065, written before any D3 row.
+#
+# A method configuration is built from a kind, a reader and a server context (run_d3.method_config): the common
+# block, the kind's block, the reader's key, window = server context, and the llama.cpp backend block.
+
+seed: 0
+n: 100                       # examples per cell (section 6.3): the first 100 of each cell
+pilot_n: 5
+ask_above_hours: 1.0         # owner's rule (2026-12-01): longer runs are started by the owner from a terminal
+
+throughput:                  # rule 5.5.4: a pilot whose prompt tokens/s fall below reference / stop_ratio stops the run
+  reference: results/D0_setup/throughput.json
+  stop_ratio: 3.0
+  min_prompt_tokens: 4096    # cells with shorter prompts (no-context, short oracles) are not compared: overhead dominates
+
+common:
+  block: 2048
+  min_free_ram_gib: 2.0
+  min_free_vram_gib: 2.0     # torch does not see llama-server's memory on Windows (D1): a weak check, kept for the embedder
+  # Answer budgets of every D3 method (D-065 item 2). BABILong keeps its official 20 tokens, the code tasks their
+  # D-064 budgets (configs/code_tasks.yaml); synthetic tasks: the budgets of D-040 for S1 and S2, 64 for S3 and S4.
+  # The largest 32K synthetic prompt is 32,633 tokens, so every 32K synthetic example fits with its budget.
+  max_new_tokens: {"synth:S1": 64, "synth:S2_multikey": 64, "synth:S2_multivalue": 128, "synth:S3_h2": 64,
+                   "synth:S3_h3": 64, "synth:S3_h4": 64, "synth:S4_count": 64, "synth:S4_freq": 64}
+
+backend:                     # llama.cpp b11681 (D-056, D-063); greedy, seed 0, one slot (pcm/readers)
+  type: llamacpp
+  cache_type_k: f16
+  cache_type_v: f16
+  cache_prompt: false
+  seed: 0
+
+contexts:                    # server context = method window (a prompt + answer above it is skipped, never cut)
+  short: 16384               # 8K cells and P-T at 128K (prompts <= 8,700 tokens); fits the BF16 8B with the embedder
+  long: 32768                # 16K and 32K cells, and the 128K oracle cells (the native window)
+
+kinds:
+  native: {prefix: n0, method: native}
+  no_context: {prefix: nc, method: no_context}
+  pt_text:                   # P-T: the selection of configs/pcm_text.yaml (page 512, budget 8,192, hybrid, document order)
+    prefix: pt
+    method: pcm
+    unit: 128
+    snap: 32
+    ranker: hybrid
+    embedder: embedder
+    embed_batch: 128
+    rrf_k: 60
+    bm25: {k1: 1.5, b: 0.75, epsilon: 0.25}
+    index_cache: data/cache/index
+    page: 512
+    budget: 8192
+    gap_marker: "\n[...]\n"
+  pt_code:                   # P-T on code (D-064): code units, per-file pages, headers counted against the budget
+    prefix: pt-code
+    method: pcm_code
+    unit: 128
+    snap: 32
+    ranker: hybrid
+    embedder: embedder
+    embed_batch: 128
+    rrf_k: 60
+    bm25: {k1: 1.5, b: 0.75, epsilon: 0.25}
+    index_cache: data/cache/index
+    page: 512
+    budget: 8192
+    selection: pages
+  oracle_text:               # M3t: gold units +- 1 unit (Phase A's tight oracle, A4 m3-oracle-tight)
+    prefix: m3t
+    method: oracle
+    unit: 128
+    snap: 32
+    budget: 28672
+    pad_units: 1
+    gap_marker: "\n[...]\n"
+  oracle_code:               # M3t on code: gold code units +- 1 unit, headers and gap markers, no budget
+    prefix: m3t-code
+    method: oracle_code
+    unit: 128
+    snap: 32
+    page: 512
+    pad_units: 1
+
+readers:                     # short name -> configs/readers.yaml key
+  8b-bf16: reader_8b_bf16
+  8b-q8: reader_8b
+  8b-q6k: reader_8b_q6k
+  8b-q4km: reader_8b_q4km
+  8b-udq4kxl: reader_8b_ud_q4kxl
+  8b-iq4xs: reader_8b_iq4xs
+  4b: reader_4b
+  4b-2507: reader_4b_2507
+
+task_sets:
+  e17_native: [synth:S1, synth:S2_multikey, synth:S2_multivalue, synth:S3_h3, babilong:qa1, babilong:qa2, babilong:qa3,
+               babilong:qa4, babilong:qa5, code:CR1, code:CR2]
+  e17_pt: [synth:S2_multikey, synth:S2_multivalue, babilong:qa1, babilong:qa2, code:CR2]
+  floors: [synth:S1, synth:S2_multikey, synth:S2_multivalue, synth:S3_h2, synth:S3_h3, synth:S3_h4, synth:S4_count,
+           synth:S4_freq, babilong:qa1, babilong:qa2, babilong:qa3, babilong:qa4, babilong:qa5, babilong:qa6,
+           babilong:qa7, babilong:qa8, babilong:qa9, babilong:qa10, code:CR1, code:CR2, code:CR3, code:CR4]
+  core: [synth:S2_multikey, synth:S2_multivalue, babilong:qa1, babilong:qa2, babilong:qa3, babilong:qa4, babilong:qa5,
+         code:CR1, code:CR2]
+  core_text: [synth:S2_multikey, synth:S2_multivalue, babilong:qa1, babilong:qa2, babilong:qa3, babilong:qa4,
+              babilong:qa5]
+  code: [code:CR1, code:CR2, code:CR3, code:CR4]
+
+# Section 6.3's core set adds S3 3-hop "where retained": a cell of this task runs for a reader only once that
+# reader's S3 family passes its floor at 8K (read from its 8K rows by the G6 rule).
+retained_only: {synth:S3_h3: S3}
+
+e17:
+  exp: E17_weights
+  stage1:                    # Gate G5
+    readers: [8b-bf16, 8b-q8]
+    cells:
+      - {kind: native, tasks: e17_native, length: 8k, ctx: short}
+      - {kind: pt, tasks: e17_pt, length: 128k, ctx: short}
+  stage2:                    # paired with stage 1's BF16 rows
+    readers: [8b-q6k, 8b-q4km, 8b-udq4kxl, 8b-iq4xs]
+    cells:
+      - {kind: native, tasks: e17_native, length: 8k, ctx: short}
+  reference: 8b-bf16
+  candidate: 8b-q8
+  four_bit: [8b-q4km, 8b-udq4kxl, 8b-iq4xs]
+
+e18:
+  exp: E18_floors
+  floors:                    # native 8K on every task with a native run (InfiniteBench has none: D-022)
+    readers: [8b-q8, 4b, 4b-2507]
+    tasks: floors
+    length: 8k
+    ctx: short
+    from_e17: {8b-q8: e17_native}   # the 8B's E17 stage-1 rows (same configuration, same examples) are used, not rerun
+  curves:                    # native 16K and 32K on the core set
+    readers: [8b-q8, 4b-2507]
+    tasks: core
+    lengths: [16k, 32k]
+    ctx: long
+  validity:                  # the 8B at 128K (G7) and its evidence-only ceilings
+    reader: 8b-q8
+    length: 128k
+    cells:
+      - {kind: no_context, tasks: code, ctx: short}
+      - {kind: oracle, tasks: code, ctx: long}
+      - {kind: oracle, tasks: core_text, ctx: long}
+  ctx_check:                 # exploratory: does the server context change an answer? (decides nothing)
+    reader: 8b-q8
+    tasks: [synth:S2_multikey, babilong:qa1]
+    length: 8k
+    n: 20
+    ctx: long
+
+gates:
+  families:                  # D-024 / D-027 families; each code task is its own family (as section 3 lists them)
+    S1: [synth:S1]
+    S2: [synth:S2_multikey, synth:S2_multivalue]
+    S3: [synth:S3_h2, synth:S3_h3, synth:S3_h4]
+    S4: [synth:S4_count, synth:S4_freq]
+    BABILong: [babilong:qa1, babilong:qa2, babilong:qa3, babilong:qa4, babilong:qa5]
+    BABILong-ext: [babilong:qa6, babilong:qa7, babilong:qa8, babilong:qa9, babilong:qa10]
+    CR1: [code:CR1]
+    CR2: [code:CR2]
+    CR3: [code:CR3]
+    CR4: [code:CR4]
+  floor:                     # D-027: task threshold 0.5 if chance is 0, else min(0.5, 2 x chance); family mean >= mean threshold
+    pass_accuracy: 0.5
+    pass_chance_multiple: 2.0
+  g5: {min_diff: -1.0}       # pooled Q8_0 - BF16 >= -1.0 points, and its 95% interval contains 0
+  g6: {reader: 8b-q8, min_families: 4, required: [CR1, CR2]}
+  g7: {reader: 8b-q8, chance_margin: 0.05, oracle_margin: 0.05}
+  consumer: {min_diff: -1.0} # stage 2: the smallest 4-bit file whose pooled difference to BF16 is >= -1.0 points
+  bootstrap: {resamples: 10000, seed: 0, ci: 0.95}

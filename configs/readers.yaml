@@ -114,32 +114,38 @@ readers:
     yarn: null          # none up to 262,144 tokens
 
 # Weights control of the 8B (E17, prompt D3). Already on disk; registered here, run only from D3.
+# A variant is its base reader with another GGUF file (pcm.readers.reader_entry).
 variants_8b:
   reader_8b_bf16:
+    base: reader_8b
     gguf: gguf_d:Qwen3-8B/Qwen_Qwen3-8B-bf16.gguf
     sha256: 3eaf8da180bdfef9b16b22c4a9460872e8dcaaf315ee7e29413c9f8baa5fe6b8
     bytes: 16388044064
     source: {repo: bartowski/Qwen_Qwen3-8B-GGUF, revision: 0b69f75b7472688e6808490aa2b85efdb81b5ce7, file: Qwen_Qwen3-8B-bf16.gguf}
     quant: BF16
   reader_8b_q6k:
+    base: reader_8b
     gguf: gguf_d:Qwen3-8B/Qwen3-8B-Q6_K.gguf
     sha256: cb042ccd76795a8830d6be6bd4165245847cc68e41797b13bd61aed4c2cfbce6
     bytes: 6725899040
     source: {repo: Qwen/Qwen3-8B-GGUF, revision: 7c41481f57cb95916b40956ab2f0b139b296d974, file: Qwen3-8B-Q6_K.gguf}
     quant: Q6_K
   reader_8b_q4km:
+    base: reader_8b
     gguf: gguf_d:Qwen3-8B/Qwen3-8B-Q4_K_M.gguf
     sha256: d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
     bytes: 5027783488
     source: {repo: Qwen/Qwen3-8B-GGUF, revision: 7c41481f57cb95916b40956ab2f0b139b296d974, file: Qwen3-8B-Q4_K_M.gguf}
     quant: Q4_K_M
   reader_8b_ud_q4kxl:
+    base: reader_8b
     gguf: gguf_d:Qwen3-8B/Qwen3-8B-UD-Q4_K_XL.gguf
     sha256: 34a514d08f7449cb4a694a707aaa2eedccb7bb68290121bf5e5a569b2abe71c3
     bytes: 5135722304
     source: {repo: unsloth/Qwen3-8B-GGUF, revision: a6adef130ffb23ddaf1a62fec9dced968c9bc482, file: Qwen3-8B-UD-Q4_K_XL.gguf}
     quant: UD-Q4_K_XL
   reader_8b_iq4xs:
+    base: reader_8b
     gguf: gguf_d:Qwen3-8B/Qwen_Qwen3-8B-IQ4_XS.gguf
     sha256: 0f69fe02ca9764c93bcc12ac96509bee53488114d6a7fe47764f80990c28751a
     bytes: 4561839648

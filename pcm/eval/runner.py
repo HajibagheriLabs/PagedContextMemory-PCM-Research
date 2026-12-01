@@ -415,6 +415,29 @@ class Native(Method):
                 "selected_pages": None, "timings": timings, **self.ids_shas(prepared["example"], prepared["ids"])}
 
 
+class NoContext(Native):
+    """Control without context (specification v2, section 6.2: "no-context"): the question alone.
+
+    The user turn is the example's question exactly as the task words it (no instruction about a text or code
+    block, no context); the system message is the task's own; chat template with thinking off. The answer is
+    scored against the example's answer as usual, so the control measures what the reader knows without the
+    document. config as Native.
+    """
+
+    def prepare(self, example, prompt):
+        import torch
+
+        from pcm.models import chat_segments, encode_text
+
+        tok = self.prep_tokenizer
+        chat = chat_segments(tok, prompt[0], "", str(example["question"]).strip(), "")
+        ids = torch.cat([encode_text(tok, chat.prefix), encode_text(tok, chat.suffix)])
+        max_new = self.max_new(example)
+        if len(ids) + max_new > self.window_size():
+            return {"example": example, "skip": f"prompt {len(ids)} + answer {max_new} tokens exceed the window {self.window_size()}"}
+        return {"example": example, "ids": ids, "spans": []}
+
+
 def truncation_spans(n: int, keep: int, mode: str) -> list[list[int]]:
     """Token ranges kept when a context of n tokens is truncated to `keep` tokens.
 
@@ -1288,8 +1311,56 @@ class Oracle(UnitMethod):
         return self._answer(prepared, spans, kept, None, timings, extra)
 
 
+class CodeOracle(PCMCode):
+    """M3t on code (specification v2, sections 5.1 and 6.2): the tight oracle. The code units that overlap a gold
+    evidence item, with pad_units (1) neighbouring units on each side, expanded as PCM expands code (file headers,
+    gap markers `# [...]`, D-064). No ranking, no embedder and no budget: only the window bounds the prompt. The kept
+    set is the one FR-PCM starts from. An example without evidence is skipped.
+
+    config: as Native, plus unit (128), snap (32), page (512: sets the code cut's per-file pages, as for PCMCode),
+    pad_units (1).
+    """
+
+    reuses_answers = True
+
+    def check_config(self) -> None:
+        if "bypass" in self.config:
+            raise ValueError("PCM is never bypassed (specification v2, section 5.2 rule 1)")
+        if int(self.config.get("pad_units", 1)) < 0:
+            raise ValueError("pad_units must be >= 0")
+
+    def setup(self):
+        from pcm.chunking import units_per_page
+
+        self.check_config()
+        Native.setup(self)
+        self.setup_units()
+        self.page = int(self.config.get("page", 512))
+        self.per_page = units_per_page(self.page, self.unit)
+
+    def prepare_more(self, example, units):
+        return {}
+
+    def execute(self, prepared):
+        import numpy as np
+
+        from pcm.index import select as S
+
+        ex, units = prepared["example"], prepared["units"]
+        gold = sorted(set(u for it in S.evidence_units(ex.get("evidence") or [], units.bounds) for u in it))
+        if not gold:
+            raise Skip("the example has no evidence span: no oracle")
+        t0 = time.perf_counter()
+        pad = int(self.config.get("pad_units", 1))
+        kept = np.asarray(sorted(int(u) for u in S.oracle_order(gold, units.n_units, pad)), dtype=np.int64)
+        spans = S.spans_of(kept, units.bounds)
+        extra = {"oracle": "tight", "pad_units": pad, "kept_cost": int(self.expander.cost(kept, units, ex["context"]))}
+        return self._answer(prepared, spans, kept, None, {"select_s": time.perf_counter() - t0}, extra)
+
+
 METHODS = {"native": Native, "truncate": Truncate, "dense_yarn": DenseYarn, "retrieve": Retrieve, "oracle": Oracle,
-           "pcm": PCMText, "pcm_code": PCMCode, "pcm_kv": PCMKV, "echo_answer": EchoAnswer}
+           "pcm": PCMText, "pcm_code": PCMCode, "pcm_kv": PCMKV, "echo_answer": EchoAnswer,
+           "no_context": NoContext, "oracle_code": CodeOracle}
 
 
 def make_method(config: dict) -> Method:

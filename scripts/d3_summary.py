@@ -1,0 +1,482 @@
+"""How D3 is read (configs/d3_readers.yaml; DEVIATIONS.md D-065): method configurations, cells, pairing, floors,
+Gates G5, G6 and G7, the consumer-hardware variant; and the summary of E17 and E18.
+
+    python scripts/d3_summary.py        # results/D3_readers/summary.json and tables.md
+
+scripts/run_d3.py builds its methods and reads its stopping gates through this module, so the rules that stop a run
+are the rules the report reads. Every number of reports/D3_readers.md comes from summary.json.
+"""
+from __future__ import annotations
+
+import copy
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT))
+
+from pcm.eval import metrics as M  # noqa: E402
+from pcm.runlog import JsonlLog, atomic_write_json, atomic_write_text  # noqa: E402
+from pcm.tasks.common import load_task_config  # noqa: E402
+
+CONFIG = REPO_ROOT / "configs" / "d3_readers.yaml"
+OUT = REPO_ROOT / "results" / "D3_readers"
+EPS = 1e-9  # accuracies are k/n: compare with a float tolerance (metrics.ECL_EPS in Phase A)
+
+
+def load_config(path: Path = CONFIG) -> dict:
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+
+
+# ---------------------------------------------------------------- methods and cells
+def kind_name(kind: str, task: str) -> str:
+    """'pt' and 'oracle' have a text and a code form; the task decides."""
+    code = task.startswith("code:")
+    if kind == "pt":
+        return "pt_code" if code else "pt_text"
+    if kind == "oracle":
+        return "oracle_code" if code else "oracle_text"
+    return kind
+
+
+def method_config(cfg: dict, kind: str, reader: str, ctx: str, task: str) -> dict:
+    """The method configuration of a cell: common block, the kind's block, the reader, window = server context."""
+    block = copy.deepcopy(cfg["kinds"][kind_name(kind, task)])
+    prefix = block.pop("prefix")
+    size = int(cfg["contexts"][ctx])
+    key = cfg["readers"][reader]
+    m = copy.deepcopy(cfg["common"])
+    m.update(block)
+    m.update({"name": f"{prefix}-{reader}-c{size // 1024}k", "reader": key, "window": size,
+              "backend": {**cfg["backend"], "reader": key, "ctx_size": size}})
+    return m
+
+
+def method_hash(mcfg: dict) -> str:
+    from pcm.eval.runner import method_hash as h
+
+    return h(mcfg)
+
+
+def tasks_of(cfg: dict, spec) -> list[str]:
+    return list(cfg["task_sets"][spec]) if isinstance(spec, str) else list(spec)
+
+
+def _cell(cfg, exp, stage, reader, kind, task, length, ctx, n, requires=None) -> dict:
+    return {"exp": exp, "stage": stage, "reader": reader, "kind": kind, "task": task, "length": length, "ctx": ctx,
+            "n": int(n), "requires": requires, "mcfg": method_config(cfg, kind, reader, ctx, task),
+            "label": f"{stage}/{kind}/{reader}"}
+
+
+def with_retained(cfg: dict, tasks: list[str], spec, reader: str) -> list[tuple[str, dict | None]]:
+    """(task, requirement): the core set and its text part add S3 3-hop for a reader whose S3 family passes its floor."""
+    out = [(t, None) for t in tasks]
+    if spec in ("core", "core_text"):
+        for t, fam in (cfg.get("retained_only") or {}).items():
+            if t not in tasks:
+                out.append((t, {"family": fam, "reader": reader}))
+    return out
+
+
+def cells_e17(cfg: dict, stage: str) -> list[dict]:
+    st, exp = cfg["e17"][stage], cfg["e17"]["exp"]
+    return [_cell(cfg, exp, f"e17s{stage[-1]}", reader, c["kind"], task, c["length"], c["ctx"], cfg["n"])
+            for reader in st["readers"] for c in st["cells"] for task in tasks_of(cfg, c["tasks"])]
+
+
+def cells_e18(cfg: dict, part: str | None = None) -> list[dict]:
+    """E18 cells in run order: floors (8K), curves (16K, 32K), validity (128K), the context check."""
+    e, exp = cfg["e18"], cfg["e18"]["exp"]
+    out = []
+    if part in (None, "floors"):
+        f = e["floors"]
+        for reader in f["readers"]:
+            skip = set(tasks_of(cfg, f["from_e17"][reader])) if reader in (f.get("from_e17") or {}) else set()
+            out += [_cell(cfg, exp, "floors", reader, "native", t, f["length"], f["ctx"], cfg["n"])
+                    for t in tasks_of(cfg, f["tasks"]) if t not in skip]
+    if part in (None, "curves"):
+        c = e["curves"]
+        for reader in c["readers"]:
+            for length in c["lengths"]:
+                out += [_cell(cfg, exp, "curves", reader, "native", t, length, c["ctx"], cfg["n"], req)
+                        for t, req in with_retained(cfg, tasks_of(cfg, c["tasks"]), c["tasks"], reader)]
+    if part in (None, "validity"):
+        v = e["validity"]
+        for c in v["cells"]:
+            out += [_cell(cfg, exp, "validity", v["reader"], c["kind"], t, v["length"], c["ctx"], cfg["n"], req)
+                    for t, req in with_retained(cfg, tasks_of(cfg, c["tasks"]), c["tasks"], v["reader"])]
+    if part in (None, "ctx_check"):
+        k = e["ctx_check"]
+        out += [_cell(cfg, exp, "ctx_check", k["reader"], "native", t, k["length"], k["ctx"], k["n"])
+                for t in k["tasks"]]
+    return out
+
+
+def floor_cell_source(cfg: dict, reader: str, task: str) -> str:
+    """Experiment that holds a reader's native 8K rows of a task (the 8B's E17 tasks live in E17)."""
+    f = cfg["e18"]["floors"]
+    if reader in (f.get("from_e17") or {}) and task in tasks_of(cfg, f["from_e17"][reader]):
+        return cfg["e17"]["exp"]
+    return cfg["e18"]["exp"]
+
+
+# ---------------------------------------------------------------- rows
+class Pool:
+    """Last row per id of the D3 experiments, indexed by (method hash, task, length) -> {example_id: row}."""
+
+    def __init__(self, cfg: dict, exps: list[str] | None = None):
+        self.cells: dict = defaultdict(dict)
+        self.by_id: dict = {}
+        for exp in exps or [cfg["e17"]["exp"], cfg["e18"]["exp"]]:
+            last: dict = {}
+            for r in JsonlLog(REPO_ROOT / "results" / exp / "runs.jsonl").rows():
+                last[r["id"]] = r
+            for r in last.values():
+                self.by_id[r["id"]] = r
+                self.cells[(r["method_hash"], r["task"], r["length"])][r["example_id"]] = r
+
+    def cell(self, mcfg: dict, task: str, length: str) -> dict:
+        return self.cells.get((method_hash(mcfg), task, length), {})
+
+
+def score_of(r: dict) -> float | None:
+    """ok: its score; failed: 0 (a failure is never dropped silently, D-065 item 5); skipped: None (left out)."""
+    if r["status"] == "ok":
+        return float(r["score"])
+    if r["status"] == "failed":
+        return 0.0
+    return None
+
+
+def cluster_of(r: dict) -> str:
+    """Rule 5.5.6: the questions of one code document (same length) form one cluster; other examples their own."""
+    if r.get("benchmark") == "code":
+        return f"code:{r['length']}:{int(r['index'])}"
+    return f"{r['task']}:{r['length']}:{r['example_id']}"
+
+
+def complete(rows: dict, n: int) -> bool:
+    return len(rows) >= n
+
+
+def first_n(rows: dict, n: int) -> dict:
+    """The rows of the first n examples (by index), so a cell run with more examples is read on the same ones."""
+    keep = sorted(rows.values(), key=lambda r: (r.get("index") is None, r.get("index") or 0, r["example_id"]))[:n]
+    return {r["example_id"]: r for r in keep}
+
+
+def bs(cfg: dict) -> dict:
+    b = cfg["gates"]["bootstrap"]
+    return {"n_resamples": int(b["resamples"]), "seed": int(b["seed"]), "ci": float(b["ci"])}
+
+
+def accuracy(cfg: dict, rows: dict) -> dict:
+    vals, cl = [], []
+    for r in rows.values():
+        s = score_of(r)
+        if s is not None:
+            vals.append(s)
+            cl.append(cluster_of(r))
+    out = M.cluster_bootstrap(vals, cl, **bs(cfg))
+    out.update({"rows": len(rows), "skipped": sum(r["status"] == "skipped" for r in rows.values()),
+                "failed": sum(r["status"] == "failed" for r in rows.values())})
+    return out
+
+
+def at_budget(pool: Pool, rows: dict) -> float | None:
+    """Share of answered rows that stopped at the answer budget (a reused answer takes its source row's stop)."""
+    k = n = 0
+    for r in rows.values():
+        if r["status"] != "ok":
+            continue
+        src = pool.by_id.get(r.get("reused_from")) if r.get("reused_from") else r
+        stop = ((src or r).get("timings") or {}).get("stop")
+        n += 1
+        k += stop == "length"
+    return k / n if n else None
+
+
+def pairs(rows_a: dict, rows_b: dict) -> tuple[list[float], list[float], list[str], list[bool]]:
+    """Scores of a and b on the examples both have and neither skipped (sorted ids), clusters, identical answers."""
+    a, b, cl, same = [], [], [], []
+    for ex in sorted(set(rows_a) & set(rows_b)):
+        sa, sb = score_of(rows_a[ex]), score_of(rows_b[ex])
+        if sa is None or sb is None:
+            continue
+        a.append(sa)
+        b.append(sb)
+        cl.append(cluster_of(rows_a[ex]))
+        same.append(rows_a[ex]["status"] == "ok" and rows_b[ex]["status"] == "ok"
+                    and (rows_a[ex].get("prediction") or "") == (rows_b[ex].get("prediction") or ""))
+    return a, b, cl, same
+
+
+def paired(cfg: dict, a: list, b: list, cl: list, same: list) -> dict:
+    out = M.paired_cluster_bootstrap(a, b, cl, **bs(cfg))
+    out["identical"] = (sum(same) / len(same)) if same else None
+    return out
+
+
+# ---------------------------------------------------------------- chance, floors
+def chance(task: str, tcfg: dict, ccfg: dict) -> float:
+    bench, name = task.split(":")
+    if bench == "synth":
+        return float(tcfg["synth"]["tasks"][name]["chance"])
+    if bench == "code":
+        return float(ccfg["tasks"][name]["chance"])
+    return float(tcfg[bench]["chance"][name])
+
+
+def task_threshold(cfg: dict, task: str, tcfg: dict, ccfg: dict) -> float:
+    """D-027: 50% if chance is 0, else min(50%, 2 x chance)."""
+    f = cfg["gates"]["floor"]
+    c = chance(task, tcfg, ccfg)
+    return min(f["pass_accuracy"], f["pass_chance_multiple"] * c) if c > 0 else f["pass_accuracy"]
+
+
+def floors(cfg: dict, pool: Pool, reader: str, tcfg: dict, ccfg: dict) -> dict:
+    """Per family at native 8K for a reader: accuracy, threshold, pass (D-027), or incomplete."""
+    f = cfg["e18"]["floors"]
+    out = {}
+    for fam, tasks in cfg["gates"]["families"].items():
+        per = {}
+        ok = True
+        for t in tasks:
+            rows = pool.cell(method_config(cfg, "native", reader, f["ctx"], t), t, f["length"])
+            if not complete(rows, cfg["n"]):
+                ok = False
+                per[t] = {"rows": len(rows)}
+                continue
+            rows = first_n(rows, cfg["n"])
+            acc = accuracy(cfg, rows)
+            per[t] = {"accuracy": acc["mean"], "lo": acc["lo"], "hi": acc["hi"], "n": acc["n"],
+                      "chance": chance(t, tcfg, ccfg), "threshold": task_threshold(cfg, t, tcfg, ccfg),
+                      "passes": acc["mean"] + EPS >= task_threshold(cfg, t, tcfg, ccfg)}
+        if not ok:
+            out[fam] = {"complete": False, "tasks": per}
+            continue
+        a = sum(p["accuracy"] for p in per.values()) / len(per)
+        th = sum(p["threshold"] for p in per.values()) / len(per)
+        ch = sum(p["chance"] for p in per.values()) / len(per)
+        ecl_floor = max(float(tcfg["metrics"]["ecl_floor_min"]), 2 * ch)  # ECL90's absolute floor (section 3)
+        out[fam] = {"complete": True, "accuracy": a, "threshold": th, "chance": ch, "passes": a + EPS >= th,
+                    "ecl_floor": ecl_floor, "tasks": per}
+    return out
+
+
+def retained(cfg: dict, pool: Pool, reader: str, family: str, tcfg: dict, ccfg: dict) -> bool | None:
+    """True or False once the reader's 8K rows of the family are complete; None before."""
+    fam = floors(cfg, pool, reader, tcfg, ccfg)[family]
+    return fam["passes"] if fam["complete"] else None
+
+
+# ---------------------------------------------------------------- gates
+def stage_pairs(cfg: dict, pool: Pool, stage: str, ref: str, cand: str) -> dict:
+    """Per cell of an E17 stage: paired rows of cand and ref; {cells, missing, pooled lists}."""
+    st = cfg["e17"]["stage1" if stage == "stage1" else "stage2"]
+    cells, missing = [], []
+    A, B, CL, SAME = [], [], [], []
+    for c in st["cells"]:
+        for t in tasks_of(cfg, c["tasks"]):
+            ra = pool.cell(method_config(cfg, c["kind"], cand, c["ctx"], t), t, c["length"])
+            rb = pool.cell(method_config(cfg, c["kind"], ref, c["ctx"], t), t, c["length"])
+            if not (complete(ra, cfg["n"]) and complete(rb, cfg["n"])):
+                missing.append({"task": t, "length": c["length"], "kind": c["kind"], cand: len(ra), ref: len(rb)})
+                continue
+            ra, rb = first_n(ra, cfg["n"]), first_n(rb, cfg["n"])
+            a, b, cl, same = pairs(ra, rb)
+            cells.append({"task": t, "length": c["length"], "kind": c["kind"], **paired(cfg, a, b, cl, same),
+                          "acc_cand": accuracy(cfg, ra)["mean"], "acc_ref": accuracy(cfg, rb)["mean"]})
+            A += a
+            B += b
+            CL += cl
+            SAME += same
+    return {"cells": cells, "missing": missing, "pooled": (A, B, CL, SAME)}
+
+
+def gate_g5(cfg: dict, pool: Pool) -> dict:
+    """G5: pooled Q8_0 - BF16 over every stage-1 pair >= -1.0 points, and its 95% interval contains 0."""
+    e = cfg["e17"]
+    sp = stage_pairs(cfg, pool, "stage1", e["reference"], e["candidate"])
+    if sp["missing"]:
+        return {"read": False, "missing": sp["missing"]}
+    A, B, CL, SAME = sp["pooled"]
+    p = paired(cfg, A, B, CL, SAME)
+    lim = float(cfg["gates"]["g5"]["min_diff"]) / 100
+    p.update({"read": True, "min_diff": lim, "diff_ok": p["diff"] + EPS >= lim, "ci_contains_0": p["lo"] <= 0 <= p["hi"],
+              "cells": sp["cells"]})
+    p["passes"] = bool(p["diff_ok"] and p["ci_contains_0"])
+    p["by_kind"] = kind_pooled(cfg, pool, "stage1", e["reference"], e["candidate"])
+    return p
+
+
+def kind_pooled(cfg: dict, pool: Pool, stage: str, ref: str, cand: str) -> dict:
+    """Pooled difference per condition (native 8K, P-T 128K): reported beside, decides nothing."""
+    st = cfg["e17"][stage]
+    out = {}
+    for c in st["cells"]:
+        A, B, CL, SAME = [], [], [], []
+        for t in tasks_of(cfg, c["tasks"]):
+            ra = first_n(pool.cell(method_config(cfg, c["kind"], cand, c["ctx"], t), t, c["length"]), cfg["n"])
+            rb = first_n(pool.cell(method_config(cfg, c["kind"], ref, c["ctx"], t), t, c["length"]), cfg["n"])
+            a, b, cl, same = pairs(ra, rb)
+            A += a
+            B += b
+            CL += cl
+            SAME += same
+        out[f"{c['kind']}-{c['length']}"] = paired(cfg, A, B, CL, SAME) if A else None
+    return out
+
+
+def stage2(cfg: dict, pool: Pool) -> dict:
+    """Every stage-2 format against BF16 on the native 8K cells; the consumer-hardware variant."""
+    from pcm.readers import reader_entry
+
+    e = cfg["e17"]
+    ref = e["reference"]
+    out = {"formats": {}}
+    for fmt in [e["candidate"]] + list(e["stage2"]["readers"]):
+        A, B, CL, SAME, cells, missing = [], [], [], [], [], []
+        for c in e["stage2"]["cells"]:
+            for t in tasks_of(cfg, c["tasks"]):
+                ra = pool.cell(method_config(cfg, c["kind"], fmt, c["ctx"], t), t, c["length"])
+                rb = pool.cell(method_config(cfg, c["kind"], ref, c["ctx"], t), t, c["length"])
+                if not (complete(ra, cfg["n"]) and complete(rb, cfg["n"])):
+                    missing.append(t)
+                    continue
+                ra, rb = first_n(ra, cfg["n"]), first_n(rb, cfg["n"])
+                a, b, cl, same = pairs(ra, rb)
+                cells.append({"task": t, **paired(cfg, a, b, cl, same)})
+                A += a
+                B += b
+                CL += cl
+                SAME += same
+        entry = reader_entry(cfg["readers"][fmt])
+        out["formats"][fmt] = {"quant": entry["quant"], "bytes": int(entry["bytes"]), "missing": missing, "cells": cells,
+                               "pooled": paired(cfg, A, B, CL, SAME) if A and not missing else None}
+    lim = float(cfg["gates"]["consumer"]["min_diff"]) / 100
+    four = sorted(e["four_bit"], key=lambda f: out["formats"][f]["bytes"])
+    out["four_bit_by_size"] = four
+    if any(out["formats"][f]["pooled"] is None for f in four):
+        out["consumer"] = {"read": False}
+    else:
+        name = next((f for f in four if out["formats"][f]["pooled"]["diff"] + EPS >= lim), None)
+        out["consumer"] = {"read": True, "min_diff": lim, "variant": name}
+    return out
+
+
+def gate_g6(cfg: dict, pool: Pool, tcfg: dict, ccfg: dict) -> dict:
+    g = cfg["gates"]["g6"]
+    fl = floors(cfg, pool, g["reader"], tcfg, ccfg)
+    if not all(v["complete"] for v in fl.values()):
+        return {"read": False, "incomplete": [k for k, v in fl.items() if not v["complete"]]}
+    passing = [k for k, v in fl.items() if v["passes"]]
+    ok = len(passing) >= int(g["min_families"]) and all(r in passing for r in g["required"])
+    return {"read": True, "reader": g["reader"], "passing": passing, "n_passing": len(passing),
+            "required": g["required"], "passes": bool(ok)}
+
+
+def gate_g7(cfg: dict, pool: Pool, tcfg: dict, ccfg: dict) -> dict:
+    g, v, f = cfg["gates"]["g7"], cfg["e18"]["validity"], cfg["e18"]["floors"]
+    reader = g["reader"]
+    ctx_of = {c["kind"]: c["ctx"] for c in v["cells"] if c["tasks"] == "code"}
+    per, missing = {}, []
+    for t in tasks_of(cfg, "code"):
+        nc = pool.cell(method_config(cfg, "no_context", reader, ctx_of["no_context"], t), t, v["length"])
+        orc = pool.cell(method_config(cfg, "oracle", reader, ctx_of["oracle"], t), t, v["length"])
+        nat = pool.cell(method_config(cfg, "native", reader, f["ctx"], t), t, f["length"])
+        if not (complete(nc, cfg["n"]) and complete(orc, cfg["n"]) and complete(nat, cfg["n"])):
+            missing.append(t)
+            continue
+        a_nc, a_or, a_nat = (accuracy(cfg, first_n(x, cfg["n"])) for x in (nc, orc, nat))
+        ch = chance(t, tcfg, ccfg)
+        per[t] = {"chance": ch, "no_context": a_nc, "oracle_128k": a_or, "native_8k": a_nat,
+                  "no_context_ok": a_nc["mean"] <= ch + float(g["chance_margin"]) + EPS,
+                  "oracle_ok": a_or["mean"] + EPS >= a_nat["mean"] - float(g["oracle_margin"])}
+    if missing:
+        return {"read": False, "missing": missing, "tasks": per}
+    return {"read": True, "tasks": per, "passes": all(p["no_context_ok"] and p["oracle_ok"] for p in per.values())}
+
+
+# ---------------------------------------------------------------- summary
+def cell_table(cfg: dict, pool: Pool, cells: list[dict]) -> list[dict]:
+    out = []
+    for c in cells:
+        rows = pool.cell(c["mcfg"], c["task"], c["length"])
+        if not rows:
+            continue
+        rows = first_n(rows, c["n"])
+        acc = accuracy(cfg, rows)
+        pt = [r.get("prompt_tokens") for r in rows.values() if r["status"] == "ok" and r.get("prompt_tokens")]
+        out.append({"stage": c["stage"], "reader": c["reader"], "kind": c["kind"], "method": c["mcfg"]["name"],
+                    "method_hash": method_hash(c["mcfg"]), "task": c["task"], "length": c["length"],
+                    "complete": complete(rows, c["n"]), **acc, "at_budget": at_budget(pool, rows),
+                    "prompt_tokens_mean": (sum(pt) / len(pt)) if pt else None,
+                    "commits": sorted({r.get("git_commit") for r in rows.values()}),
+                    "dirty": any(r.get("git_dirty") for r in rows.values())})
+    return out
+
+
+def summarize() -> dict:
+    from pcm.tasks.code.questions import load_code_config
+
+    cfg, tcfg, ccfg = load_config(), load_task_config(), load_code_config()
+    pool = Pool(cfg)
+    floor_cells = []
+    f = cfg["e18"]["floors"]
+    for reader in f["readers"]:
+        for t in tasks_of(cfg, f["tasks"]):
+            floor_cells.append(_cell(cfg, floor_cell_source(cfg, reader, t), "floors", reader, "native", t, f["length"],
+                                     f["ctx"], cfg["n"]))
+    all_cells = cells_e17(cfg, "stage1") + cells_e17(cfg, "stage2") + floor_cells + \
+        [c for c in cells_e18(cfg) if c["stage"] != "floors"]
+    s = {"cells": cell_table(cfg, pool, all_cells),
+         "g5": gate_g5(cfg, pool),
+         "stage2": stage2(cfg, pool),
+         "floors": {r: floors(cfg, pool, r, tcfg, ccfg) for r in f["readers"]},
+         "g6": gate_g6(cfg, pool, tcfg, ccfg),
+         "g7": gate_g7(cfg, pool, tcfg, ccfg)}
+    return s
+
+
+def main() -> int:
+    s = summarize()
+    OUT.mkdir(parents=True, exist_ok=True)
+    atomic_write_json(OUT / "summary.json", s)
+    atomic_write_text(OUT / "tables.md", tables(s))
+    print(tables(s))
+    return 0
+
+
+def pct(x) -> str:
+    return "-" if x is None else f"{100 * x:.1f}"
+
+
+def tables(s: dict) -> str:
+    lines = ["# D3 summary (scripts/d3_summary.py)", ""]
+    g5 = s["g5"]
+    lines.append("## G5 (Q8_0 - BF16, Qwen3-8B, every stage-1 pair)")
+    if g5.get("read"):
+        lines.append(f"pooled {100 * g5['diff']:+.1f} [{100 * g5['lo']:+.1f}, {100 * g5['hi']:+.1f}] points, n {g5['n']}, "
+                     f"identical {pct(g5['identical'])}%: {'PASS' if g5['passes'] else 'FAIL'}")
+    else:
+        lines.append(f"not read: missing {g5.get('missing')}")
+    lines += ["", "| Stage | Reader | Method | Task | Length | n | Acc | CI | at budget | prompt tokens |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for c in s["cells"]:
+        lines.append(f"| {c['stage']} | {c['reader']} | {c['method']} | {c['task']} | {c['length']} | {c['n']} | {pct(c['mean'])} | "
+                     f"[{pct(c['lo'])}, {pct(c['hi'])}] | {pct(c['at_budget'])} | {c['prompt_tokens_mean'] or 0:.0f} |")
+    lines += ["", "## Floors (D-027) at native 8K"]
+    for reader, fl in s["floors"].items():
+        lines.append(f"- {reader}: " + ", ".join(
+            f"{k} {pct(v.get('accuracy'))}/{pct(v.get('threshold'))} {'pass' if v.get('passes') else ('fail' if v['complete'] else 'incomplete')}"
+            for k, v in fl.items()))
+    lines += ["", f"G6: {s['g6']}", f"G7: { {k: v for k, v in s['g7'].items() if k != 'tasks'} }",
+              f"consumer-hardware: {s['stage2'].get('consumer')}"]
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    sys.exit(main())

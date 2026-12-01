@@ -67,12 +67,29 @@ def resolve_path(ref: str, roots: dict) -> Path:
     return p if p.is_absolute() else REPO_ROOT / p
 
 
+VARIANT_FIELDS = ("gguf", "sha256", "bytes", "source", "quant")  # what a weight variant replaces in its base reader
+
+
 def reader_entry(key: str, cfg: dict | None = None) -> dict:
-    """A reader of configs/readers.yaml with its paths resolved."""
+    """A reader of configs/readers.yaml with its paths resolved.
+
+    A weight variant (the `variants_8b` block, E17) is its base reader with another GGUF file: everything but
+    VARIANT_FIELDS (HF id, tokenizer and config directory, native window, geometry, YaRN recipe) comes from the base.
+    """
     cfg = cfg or load_readers()
-    if key not in cfg["readers"]:
-        raise KeyError(f"unknown reader {key!r}; known: {sorted(cfg['readers'])}")
-    e = dict(cfg["readers"][key])
+    variants = cfg.get("variants_8b") or {}
+    if key in variants:
+        v = variants[key]
+        if v.get("base") not in cfg["readers"]:
+            raise KeyError(f"weight variant {key!r} names no base reader of configs/readers.yaml")
+        e = dict(cfg["readers"][v["base"]])
+        e.update({f: v[f] for f in VARIANT_FIELDS if f in v})
+        e["role"] = f"weight variant of {v['base']}"
+        e["base"] = v["base"]
+    elif key in cfg["readers"]:
+        e = dict(cfg["readers"][key])
+    else:
+        raise KeyError(f"unknown reader {key!r}; known: {sorted(cfg['readers']) + sorted(variants)}")
     roots = cfg.get("roots", {})
     e["key"] = key
     e["gguf_path"] = resolve_path(e["gguf"], roots)
