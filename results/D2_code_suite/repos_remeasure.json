@@ -1,0 +1,217 @@
+{
+  "repos": {
+    "django/django": {
+      "sha256_same": true,
+      "license": "BSD-3-Clause",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 4174148
+    },
+    "sympy/sympy": {
+      "sha256_same": true,
+      "license": "BSD-3-Clause",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 8451582
+    },
+    "scikit-learn/scikit-learn": {
+      "sha256_same": true,
+      "license": "BSD-3-Clause",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 3798993
+    },
+    "pandas-dev/pandas": {
+      "sha256_same": true,
+      "license": "BSD-3-Clause",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 6573540
+    },
+    "scipy/scipy": {
+      "sha256_same": true,
+      "license": "BSD-3-Clause",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 6551896
+    },
+    "astropy/astropy": {
+      "sha256_same": true,
+      "license": "BSD-3-Clause",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 3786112
+    },
+    "sqlalchemy/sqlalchemy": {
+      "sha256_same": true,
+      "license": "MIT",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 4734312
+    },
+    "home-assistant/core": {
+      "sha256_same": true,
+      "license": "Apache-2.0",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 27764722
+    },
+    "huggingface/transformers": {
+      "sha256_same": true,
+      "license": "Apache-2.0",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 18246976
+    },
+    "apache/airflow": {
+      "sha256_same": true,
+      "license": "Apache-2.0",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 14746514
+    },
+    "saltstack/salt": {
+      "sha256_same": true,
+      "license": "Apache-2.0",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 8187092
+    },
+    "matplotlib/matplotlib": {
+      "sha256_same": true,
+      "license": "other",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 2761511
+    },
+    "pydata/xarray": {
+      "sha256_same": true,
+      "license": "Apache-2.0",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 1793516
+    },
+    "dask/dask": {
+      "sha256_same": true,
+      "license": "BSD-3-Clause",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 1603437
+    },
+    "sphinx-doc/sphinx": {
+      "sha256_same": true,
+      "license": "BSD-2-Clause",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 1036010
+    },
+    "networkx/networkx": {
+      "sha256_same": true,
+      "license": "BSD-3-Clause",
+      "same": {
+        "py_files": true,
+        "usable_files": true,
+        "undecodable_files": true,
+        "unparsable_files": true,
+        "usable_tokens": true,
+        "unparsable_tokens": true
+      },
+      "usable_tokens": 1901302
+    }
+  },
+  "code": {
+    "git_commit": "651bbbef2d907eeec2f1641d50dafffffcee41e6",
+    "git_dirty": false
+  },
+  "all_identical": true
+}

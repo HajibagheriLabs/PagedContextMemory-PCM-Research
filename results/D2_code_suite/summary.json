@@ -1,0 +1,1483 @@
+{
+  "repositories": {
+    "django/django": {
+      "tag": "6.1.3",
+      "commit": "f16e25dcb9fe",
+      "license": "BSD-3-Clause",
+      "github_license": "BSD-3-Clause",
+      "python_share": 0.9718,
+      "py_files": 2923,
+      "usable_files": 2917,
+      "unparsable_files": 6,
+      "undecodable_files": 0,
+      "usable_tokens": 4174148,
+      "archive_mib": 16.0,
+      "split": "test",
+      "left_out": null
+    },
+    "sympy/sympy": {
+      "tag": "1.14.0",
+      "commit": "fe935ceb3038",
+      "license": "BSD-3-Clause",
+      "github_license": "NOASSERTION",
+      "python_share": 0.9865,
+      "py_files": 1572,
+      "usable_files": 1572,
+      "unparsable_files": 0,
+      "undecodable_files": 0,
+      "usable_tokens": 8451582,
+      "archive_mib": 8.5,
+      "split": "test",
+      "left_out": null
+    },
+    "scikit-learn/scikit-learn": {
+      "tag": "1.9.1",
+      "commit": "866c0f51e756",
+      "license": "BSD-3-Clause",
+      "github_license": "BSD-3-Clause",
+      "python_share": 0.9227,
+      "py_files": 962,
+      "usable_files": 962,
+      "unparsable_files": 0,
+      "undecodable_files": 0,
+      "usable_tokens": 3798993,
+      "archive_mib": 8.3,
+      "split": "test",
+      "left_out": null
+    },
+    "pandas-dev/pandas": {
+      "tag": "v3.1.2",
+      "commit": "c00460c6f860",
+      "license": "BSD-3-Clause",
+      "github_license": "BSD-3-Clause",
+      "python_share": 0.9087,
+      "py_files": 1441,
+      "usable_files": 1441,
+      "unparsable_files": 0,
+      "undecodable_files": 0,
+      "usable_tokens": 6573540,
+      "archive_mib": 6.1,
+      "split": "test",
+      "left_out": null
+    },
+    "scipy/scipy": {
+      "tag": "v1.18.1",
+      "commit": "e4e854eaa8f1",
+      "license": "BSD-3-Clause",
+      "github_license": "BSD-3-Clause",
+      "python_share": 0.6528,
+      "py_files": 1113,
+      "usable_files": 1109,
+      "unparsable_files": 4,
+      "undecodable_files": 0,
+      "usable_tokens": 6551896,
+      "archive_mib": 25.3,
+      "split": "test",
+      "left_out": null
+    },
+    "astropy/astropy": {
+      "tag": "v8.0.3",
+      "commit": "b31ef844b284",
+      "license": "BSD-3-Clause",
+      "github_license": "BSD-3-Clause",
+      "python_share": 0.6855,
+      "py_files": 997,
+      "usable_files": 997,
+      "unparsable_files": 0,
+      "undecodable_files": 0,
+      "usable_tokens": 3786112,
+      "archive_mib": 7.8,
+      "split": "test",
+      "left_out": null
+    },
+    "sqlalchemy/sqlalchemy": {
+      "tag": "rel_2_1_9",
+      "commit": "41415001f434",
+      "license": "MIT",
+      "github_license": "MIT",
+      "python_share": 1.0,
+      "py_files": 679,
+      "usable_files": 677,
+      "unparsable_files": 2,
+      "undecodable_files": 0,
+      "usable_tokens": 4734312,
+      "archive_mib": 5.9,
+      "split": "test",
+      "left_out": null
+    },
+    "home-assistant/core": {
+      "tag": "2026.11.3",
+      "commit": "92da9f154079",
+      "license": "Apache-2.0",
+      "github_license": "Apache-2.0",
+      "python_share": 0.9999,
+      "py_files": 20292,
+      "usable_files": 18525,
+      "unparsable_files": 1767,
+      "undecodable_files": 0,
+      "usable_tokens": 27764722,
+      "archive_mib": 49.1,
+      "split": "test",
+      "left_out": null
+    },
+    "huggingface/transformers": {
+      "tag": "v5.25.0",
+      "commit": "100a003cfc88",
+      "license": "Apache-2.0",
+      "github_license": "Apache-2.0",
+      "python_share": 0.9992,
+      "py_files": 4903,
+      "usable_files": 4903,
+      "unparsable_files": 0,
+      "undecodable_files": 0,
+      "usable_tokens": 18246976,
+      "archive_mib": 24.7,
+      "split": "test",
+      "left_out": null
+    },
+    "apache/airflow": {
+      "tag": "3.4.0",
+      "commit": "619a787ac81e",
+      "license": "Apache-2.0",
+      "github_license": "Apache-2.0",
+      "python_share": 0.8745,
+      "py_files": 7622,
+      "usable_files": 7622,
+      "unparsable_files": 0,
+      "undecodable_files": 0,
+      "usable_tokens": 14746514,
+      "archive_mib": 87.6,
+      "split": "test",
+      "left_out": null
+    },
+    "saltstack/salt": {
+      "tag": "v3008.5",
+      "commit": "d4054cdd2ebb",
+      "license": "Apache-2.0",
+      "github_license": "Apache-2.0",
+      "python_share": 0.9723,
+      "py_files": 3037,
+      "usable_files": 3033,
+      "unparsable_files": 4,
+      "undecodable_files": 0,
+      "usable_tokens": 8187092,
+      "archive_mib": 18.2,
+      "split": "test",
+      "left_out": null
+    },
+    "matplotlib/matplotlib": {
+      "tag": "v3.11.2",
+      "commit": "d3ca9172e392",
+      "license": "other",
+      "github_license": null,
+      "python_share": 0.9364,
+      "py_files": 911,
+      "usable_files": 911,
+      "unparsable_files": 0,
+      "undecodable_files": 0,
+      "usable_tokens": 2761511,
+      "archive_mib": 34.0,
+      "split": null,
+      "left_out": "license other (GitHub: None)"
+    },
+    "pydata/xarray": {
+      "tag": "v2026.09.0",
+      "commit": "2f3339b20e6e",
+      "license": "Apache-2.0",
+      "github_license": "Apache-2.0",
+      "python_share": 0.9978,
+      "py_files": 241,
+      "usable_files": 241,
+      "unparsable_files": 0,
+      "undecodable_files": 0,
+      "usable_tokens": 1793516,
+      "archive_mib": 3.2,
+      "split": "train",
+      "left_out": null
+    },
+    "dask/dask": {
+      "tag": "2026.11.0",
+      "commit": "d360736af103",
+      "license": "BSD-3-Clause",
+      "github_license": "BSD-3-Clause",
+      "python_share": 0.999,
+      "py_files": 367,
+      "usable_files": 367,
+      "unparsable_files": 0,
+      "undecodable_files": 0,
+      "usable_tokens": 1603437,
+      "archive_mib": 11.4,
+      "split": "train",
+      "left_out": null
+    },
+    "sphinx-doc/sphinx": {
+      "tag": "v9.2.0",
+      "commit": "7b2c103eaa4c",
+      "license": "BSD-2-Clause",
+      "github_license": "NOASSERTION",
+      "python_share": 0.7268,
+      "py_files": 775,
+      "usable_files": 746,
+      "unparsable_files": 28,
+      "undecodable_files": 1,
+      "usable_tokens": 1036010,
+      "archive_mib": 9.4,
+      "split": null,
+      "left_out": "1,036,010 usable tokens < 1,050,000"
+    },
+    "networkx/networkx": {
+      "tag": "networkx-3.7",
+      "commit": "49ca2290b80c",
+      "license": "BSD-3-Clause",
+      "github_license": "NOASSERTION",
+      "python_share": 1.0,
+      "py_files": 693,
+      "usable_files": 693,
+      "unparsable_files": 0,
+      "undecodable_files": 0,
+      "usable_tokens": 1901302,
+      "archive_mib": 3.1,
+      "split": "train",
+      "left_out": null
+    }
+  },
+  "documents": {
+    "test|8k": {
+      "n": 100,
+      "target": 8192,
+      "min": 8113,
+      "median": 8153,
+      "max": 8189,
+      "below_target_permille_hist": {
+        "0.0-0.1%": 3,
+        "0.1-0.2%": 1,
+        "0.2-0.3%": 15,
+        "0.3-0.4%": 22,
+        "0.4-0.5%": 16,
+        "0.5-0.6%": 13,
+        "0.6-0.7%": 15,
+        "0.7-0.8%": 7,
+        "0.8-0.9%": 6,
+        "0.9-1.0%": 2
+      },
+      "repositories": {
+        "home-assistant/core": 10,
+        "huggingface/transformers": 9,
+        "apache/airflow": 9,
+        "sympy/sympy": 9,
+        "saltstack/salt": 9,
+        "pandas-dev/pandas": 9,
+        "scipy/scipy": 9,
+        "sqlalchemy/sqlalchemy": 9,
+        "django/django": 9,
+        "scikit-learn/scikit-learn": 9,
+        "astropy/astropy": 9
+      },
+      "files_median": 10,
+      "files_min": 4,
+      "files_max": 338,
+      "attempts_median": 18.5,
+      "attempts_max": 283,
+      "mib": 4.4
+    },
+    "test|16k": {
+      "n": 100,
+      "target": 16384,
+      "min": 16224,
+      "median": 16299,
+      "max": 16357,
+      "below_target_permille_hist": {
+        "0.0-0.1%": 0,
+        "0.1-0.2%": 1,
+        "0.2-0.3%": 11,
+        "0.3-0.4%": 19,
+        "0.4-0.5%": 14,
+        "0.5-0.6%": 22,
+        "0.6-0.7%": 15,
+        "0.7-0.8%": 11,
+        "0.8-0.9%": 5,
+        "0.9-1.0%": 2
+      },
+      "repositories": {
+        "home-assistant/core": 10,
+        "huggingface/transformers": 9,
+        "apache/airflow": 9,
+        "sympy/sympy": 9,
+        "saltstack/salt": 9,
+        "pandas-dev/pandas": 9,
+        "scipy/scipy": 9,
+        "sqlalchemy/sqlalchemy": 9,
+        "django/django": 9,
+        "scikit-learn/scikit-learn": 9,
+        "astropy/astropy": 9
+      },
+      "files_median": 16,
+      "files_min": 4,
+      "files_max": 200,
+      "attempts_median": 7.0,
+      "attempts_max": 77,
+      "mib": 7.8
+    },
+    "test|32k": {
+      "n": 100,
+      "target": 32768,
+      "min": 32441,
+      "median": 32453,
+      "max": 32463,
+      "below_target_permille_hist": {
+        "0.0-0.1%": 0,
+        "0.1-0.2%": 0,
+        "0.2-0.3%": 0,
+        "0.3-0.4%": 0,
+        "0.4-0.5%": 0,
+        "0.5-0.6%": 0,
+        "0.6-0.7%": 0,
+        "0.7-0.8%": 0,
+        "0.8-0.9%": 0,
+        "0.9-1.0%": 100
+      },
+      "repositories": {
+        "home-assistant/core": 10,
+        "huggingface/transformers": 9,
+        "apache/airflow": 9,
+        "sympy/sympy": 9,
+        "saltstack/salt": 9,
+        "pandas-dev/pandas": 9,
+        "scipy/scipy": 9,
+        "sqlalchemy/sqlalchemy": 9,
+        "django/django": 9,
+        "scikit-learn/scikit-learn": 9,
+        "astropy/astropy": 9
+      },
+      "files_median": 26,
+      "files_min": 4,
+      "files_max": 408,
+      "attempts_median": 4.0,
+      "attempts_max": 50,
+      "mib": 14.5
+    },
+    "test|64k": {
+      "n": 100,
+      "target": 65536,
+      "min": 64913,
+      "median": 65157,
+      "max": 65491,
+      "below_target_permille_hist": {
+        "0.0-0.1%": 1,
+        "0.1-0.2%": 0,
+        "0.2-0.3%": 9,
+        "0.3-0.4%": 9,
+        "0.4-0.5%": 16,
+        "0.5-0.6%": 19,
+        "0.6-0.7%": 23,
+        "0.7-0.8%": 12,
+        "0.8-0.9%": 6,
+        "0.9-1.0%": 5
+      },
+      "repositories": {
+        "home-assistant/core": 10,
+        "huggingface/transformers": 9,
+        "apache/airflow": 9,
+        "sympy/sympy": 9,
+        "saltstack/salt": 9,
+        "pandas-dev/pandas": 9,
+        "scipy/scipy": 9,
+        "sqlalchemy/sqlalchemy": 9,
+        "django/django": 9,
+        "scikit-learn/scikit-learn": 9,
+        "astropy/astropy": 9
+      },
+      "files_median": 31,
+      "files_min": 7,
+      "files_max": 577,
+      "attempts_median": 2.0,
+      "attempts_max": 24,
+      "mib": 28.0
+    },
+    "test|128k": {
+      "n": 100,
+      "target": 131072,
+      "min": 129762,
+      "median": 130349,
+      "max": 130727,
+      "below_target_permille_hist": {
+        "0.0-0.1%": 0,
+        "0.1-0.2%": 0,
+        "0.2-0.3%": 5,
+        "0.3-0.4%": 17,
+        "0.4-0.5%": 16,
+        "0.5-0.6%": 18,
+        "0.6-0.7%": 19,
+        "0.7-0.8%": 22,
+        "0.8-0.9%": 1,
+        "0.9-1.0%": 2
+      },
+      "repositories": {
+        "home-assistant/core": 10,
+        "huggingface/transformers": 9,
+        "apache/airflow": 9,
+        "sympy/sympy": 9,
+        "saltstack/salt": 9,
+        "pandas-dev/pandas": 9,
+        "scipy/scipy": 9,
+        "sqlalchemy/sqlalchemy": 9,
+        "django/django": 9,
+        "scikit-learn/scikit-learn": 9,
+        "astropy/astropy": 9
+      },
+      "files_median": 50,
+      "files_min": 8,
+      "files_max": 722,
+      "attempts_median": 1.0,
+      "attempts_max": 7,
+      "mib": 54.6
+    },
+    "test|256k": {
+      "n": 300,
+      "target": 262144,
+      "min": 259524,
+      "median": 260610,
+      "max": 261540,
+      "below_target_permille_hist": {
+        "0.0-0.1%": 0,
+        "0.1-0.2%": 0,
+        "0.2-0.3%": 25,
+        "0.3-0.4%": 39,
+        "0.4-0.5%": 50,
+        "0.5-0.6%": 46,
+        "0.6-0.7%": 69,
+        "0.7-0.8%": 44,
+        "0.8-0.9%": 13,
+        "0.9-1.0%": 14
+      },
+      "repositories": {
+        "home-assistant/core": 28,
+        "huggingface/transformers": 28,
+        "apache/airflow": 28,
+        "sympy/sympy": 27,
+        "saltstack/salt": 27,
+        "pandas-dev/pandas": 27,
+        "scipy/scipy": 27,
+        "sqlalchemy/sqlalchemy": 27,
+        "django/django": 27,
+        "scikit-learn/scikit-learn": 27,
+        "astropy/astropy": 27
+      },
+      "files_median": 113,
+      "files_min": 8,
+      "files_max": 1207,
+      "attempts_median": 1.0,
+      "attempts_max": 6,
+      "mib": 321.8
+    },
+    "test|512k": {
+      "n": 50,
+      "target": 524288,
+      "min": 519050,
+      "median": 521025,
+      "max": 522962,
+      "below_target_permille_hist": {
+        "0.0-0.1%": 0,
+        "0.1-0.2%": 0,
+        "0.2-0.3%": 4,
+        "0.3-0.4%": 4,
+        "0.4-0.5%": 7,
+        "0.5-0.6%": 8,
+        "0.6-0.7%": 14,
+        "0.7-0.8%": 9,
+        "0.8-0.9%": 0,
+        "0.9-1.0%": 4
+      },
+      "repositories": {
+        "home-assistant/core": 5,
+        "huggingface/transformers": 5,
+        "apache/airflow": 5,
+        "sympy/sympy": 5,
+        "saltstack/salt": 5,
+        "pandas-dev/pandas": 5,
+        "scipy/scipy": 4,
+        "sqlalchemy/sqlalchemy": 4,
+        "django/django": 4,
+        "scikit-learn/scikit-learn": 4,
+        "astropy/astropy": 4
+      },
+      "files_median": 184,
+      "files_min": 35,
+      "files_max": 899,
+      "attempts_median": 1.0,
+      "attempts_max": 2,
+      "mib": 107.4
+    },
+    "test|1M": {
+      "n": 50,
+      "target": 1048576,
+      "min": 1038691,
+      "median": 1042574,
+      "max": 1045938,
+      "below_target_permille_hist": {
+        "0.0-0.1%": 0,
+        "0.1-0.2%": 0,
+        "0.2-0.3%": 4,
+        "0.3-0.4%": 9,
+        "0.4-0.5%": 6,
+        "0.5-0.6%": 10,
+        "0.6-0.7%": 14,
+        "0.7-0.8%": 6,
+        "0.8-0.9%": 0,
+        "0.9-1.0%": 1
+      },
+      "repositories": {
+        "home-assistant/core": 5,
+        "huggingface/transformers": 5,
+        "apache/airflow": 5,
+        "sympy/sympy": 5,
+        "saltstack/salt": 5,
+        "pandas-dev/pandas": 5,
+        "scipy/scipy": 4,
+        "sqlalchemy/sqlalchemy": 4,
+        "django/django": 4,
+        "scikit-learn/scikit-learn": 4,
+        "astropy/astropy": 4
+      },
+      "files_median": 405,
+      "files_min": 72,
+      "files_max": 2517,
+      "attempts_median": 1.0,
+      "attempts_max": 3,
+      "mib": 212.5
+    },
+    "train|8k": {
+      "n": 50,
+      "target": 8192,
+      "min": 8111,
+      "median": 8144,
+      "max": 8188,
+      "below_target_permille_hist": {
+        "0.0-0.1%": 1,
+        "0.1-0.2%": 0,
+        "0.2-0.3%": 0,
+        "0.3-0.4%": 8,
+        "0.4-0.5%": 8,
+        "0.5-0.6%": 9,
+        "0.6-0.7%": 3,
+        "0.7-0.8%": 6,
+        "0.8-0.9%": 9,
+        "0.9-1.0%": 6
+      },
+      "repositories": {
+        "networkx/networkx": 17,
+        "pydata/xarray": 17,
+        "dask/dask": 16
+      },
+      "files_median": 9,
+      "files_min": 4,
+      "files_max": 34,
+      "attempts_median": 16.5,
+      "attempts_max": 155,
+      "mib": 2.1
+    },
+    "train|32k": {
+      "n": 50,
+      "target": 32768,
+      "min": 32441,
+      "median": 32450,
+      "max": 32468,
+      "below_target_permille_hist": {
+        "0.0-0.1%": 0,
+        "0.1-0.2%": 0,
+        "0.2-0.3%": 0,
+        "0.3-0.4%": 0,
+        "0.4-0.5%": 0,
+        "0.5-0.6%": 0,
+        "0.6-0.7%": 0,
+        "0.7-0.8%": 0,
+        "0.8-0.9%": 0,
+        "0.9-1.0%": 50
+      },
+      "repositories": {
+        "networkx/networkx": 17,
+        "pydata/xarray": 17,
+        "dask/dask": 16
+      },
+      "files_median": 20,
+      "files_min": 9,
+      "files_max": 64,
+      "attempts_median": 7.0,
+      "attempts_max": 416,
+      "mib": 6.8
+    },
+    "train|128k": {
+      "n": 50,
+      "target": 131072,
+      "min": 129845,
+      "median": 130392,
+      "max": 130721,
+      "below_target_permille_hist": {
+        "0.0-0.1%": 0,
+        "0.1-0.2%": 0,
+        "0.2-0.3%": 2,
+        "0.3-0.4%": 10,
+        "0.4-0.5%": 11,
+        "0.5-0.6%": 13,
+        "0.6-0.7%": 6,
+        "0.7-0.8%": 6,
+        "0.8-0.9%": 1,
+        "0.9-1.0%": 1
+      },
+      "repositories": {
+        "networkx/networkx": 17,
+        "pydata/xarray": 17,
+        "dask/dask": 16
+      },
+      "files_median": 48,
+      "files_min": 5,
+      "files_max": 143,
+      "attempts_median": 1.0,
+      "attempts_max": 6,
+      "mib": 25.0
+    },
+    "train|256k": {
+      "n": 30,
+      "target": 262144,
+      "min": 259807,
+      "median": 260804,
+      "max": 261460,
+      "below_target_permille_hist": {
+        "0.0-0.1%": 0,
+        "0.1-0.2%": 0,
+        "0.2-0.3%": 3,
+        "0.3-0.4%": 2,
+        "0.4-0.5%": 9,
+        "0.5-0.6%": 9,
+        "0.6-0.7%": 4,
+        "0.7-0.8%": 2,
+        "0.8-0.9%": 1,
+        "0.9-1.0%": 0
+      },
+      "repositories": {
+        "networkx/networkx": 10,
+        "pydata/xarray": 10,
+        "dask/dask": 10
+      },
+      "files_median": 82,
+      "files_min": 9,
+      "files_max": 176,
+      "attempts_median": 1.0,
+      "attempts_max": 3,
+      "mib": 29.4
+    },
+    "train|1M": {
+      "n": 20,
+      "target": 1048576,
+      "min": 1040007,
+      "median": 1043104,
+      "max": 1045837,
+      "below_target_permille_hist": {
+        "0.0-0.1%": 0,
+        "0.1-0.2%": 0,
+        "0.2-0.3%": 4,
+        "0.3-0.4%": 3,
+        "0.4-0.5%": 2,
+        "0.5-0.6%": 8,
+        "0.6-0.7%": 2,
+        "0.7-0.8%": 0,
+        "0.8-0.9%": 1,
+        "0.9-1.0%": 0
+      },
+      "repositories": {
+        "networkx/networkx": 7,
+        "pydata/xarray": 7,
+        "dask/dask": 6
+      },
+      "files_median": 252,
+      "files_min": 67,
+      "files_max": 442,
+      "attempts_median": 1.0,
+      "attempts_max": 2,
+      "mib": 77.7
+    }
+  },
+  "evidence": {
+    "CR1": {
+      "designated_deciles": {
+        "0": 90,
+        "1": 90,
+        "2": 90,
+        "3": 90,
+        "4": 90,
+        "5": 90,
+        "6": 90,
+        "7": 90,
+        "8": 90,
+        "9": 90
+      },
+      "all_items_deciles": {
+        "0": 90,
+        "1": 90,
+        "2": 90,
+        "3": 90,
+        "4": 90,
+        "5": 90,
+        "6": 90,
+        "7": 90,
+        "8": 90,
+        "9": 90
+      },
+      "items": 900,
+      "item_tokens": {
+        "median": 26,
+        "max": 295
+      },
+      "k_or_n": {
+        "1": 900
+      },
+      "designated_matches_index": 900
+    },
+    "CR2": {
+      "designated_deciles": {
+        "0": 90,
+        "1": 90,
+        "2": 90,
+        "3": 90,
+        "4": 90,
+        "5": 90,
+        "6": 90,
+        "7": 90,
+        "8": 90,
+        "9": 90
+      },
+      "all_items_deciles": {
+        "0": 370,
+        "1": 272,
+        "2": 255,
+        "3": 251,
+        "4": 221,
+        "5": 239,
+        "6": 233,
+        "7": 229,
+        "8": 262,
+        "9": 298
+      },
+      "items": 2630,
+      "item_tokens": {
+        "median": 26,
+        "max": 34
+      },
+      "k_or_n": {
+        "2": 340,
+        "3": 290,
+        "4": 270
+      },
+      "designated_matches_index": 900
+    },
+    "CR3": {
+      "designated_deciles": {
+        "0": 90,
+        "1": 90,
+        "2": 90,
+        "3": 90,
+        "4": 90,
+        "5": 90,
+        "6": 90,
+        "7": 90,
+        "8": 90,
+        "9": 90
+      },
+      "all_items_deciles": {
+        "0": 290,
+        "1": 256,
+        "2": 236,
+        "3": 262,
+        "4": 274,
+        "5": 270,
+        "6": 258,
+        "7": 281,
+        "8": 293,
+        "9": 300
+      },
+      "items": 2720,
+      "item_tokens": {
+        "median": 34,
+        "max": 2930
+      },
+      "k_or_n": {
+        "2": 270,
+        "3": 340,
+        "4": 290
+      },
+      "designated_matches_index": 900
+    },
+    "CR4": {
+      "designated_deciles": null,
+      "all_items_deciles": {
+        "0": 937,
+        "1": 935,
+        "2": 881,
+        "3": 830,
+        "4": 906,
+        "5": 883,
+        "6": 876,
+        "7": 973,
+        "8": 909,
+        "9": 859
+      },
+      "items": 8989,
+      "item_tokens": {
+        "median": 20,
+        "max": 52
+      },
+      "k_or_n": {
+        "5": 97,
+        "6": 79,
+        "7": 67,
+        "8": 79,
+        "9": 93,
+        "10": 70,
+        "11": 81,
+        "12": 80,
+        "13": 96,
+        "14": 77,
+        "15": 81
+      },
+      "designated_matches_index": 0
+    }
+  },
+  "questions": {
+    "CR1": {
+      "k_or_n_by_length": {
+        "8k|1": 100,
+        "16k|1": 100,
+        "32k|1": 100,
+        "64k|1": 100,
+        "128k|1": 100,
+        "256k|1": 300,
+        "512k|1": 50,
+        "1M|1": 50
+      }
+    },
+    "CR2": {
+      "k_or_n_by_length": {
+        "8k|2": 40,
+        "8k|3": 30,
+        "8k|4": 30,
+        "16k|2": 40,
+        "16k|3": 30,
+        "16k|4": 30,
+        "32k|2": 40,
+        "32k|3": 30,
+        "32k|4": 30,
+        "64k|2": 40,
+        "64k|3": 30,
+        "64k|4": 30,
+        "128k|2": 40,
+        "128k|3": 30,
+        "128k|4": 30,
+        "256k|2": 100,
+        "256k|3": 100,
+        "256k|4": 100,
+        "512k|2": 20,
+        "512k|3": 20,
+        "512k|4": 10,
+        "1M|2": 20,
+        "1M|3": 20,
+        "1M|4": 10
+      },
+      "answer_range": [
+        1102,
+        10037
+      ]
+    },
+    "CR3": {
+      "k_or_n_by_length": {
+        "8k|2": 30,
+        "8k|3": 40,
+        "8k|4": 30,
+        "16k|2": 30,
+        "16k|3": 40,
+        "16k|4": 30,
+        "32k|2": 30,
+        "32k|3": 40,
+        "32k|4": 30,
+        "64k|2": 30,
+        "64k|3": 40,
+        "64k|4": 30,
+        "128k|2": 30,
+        "128k|3": 40,
+        "128k|4": 30,
+        "256k|2": 100,
+        "256k|3": 100,
+        "256k|4": 100,
+        "512k|2": 10,
+        "512k|3": 20,
+        "512k|4": 20,
+        "1M|2": 10,
+        "1M|3": 20,
+        "1M|4": 20
+      },
+      "answer_sizes": {
+        "2": 270,
+        "3": 340,
+        "4": 290
+      }
+    },
+    "CR4": {
+      "k_or_n_by_length": {
+        "8k|5": 6,
+        "8k|6": 7,
+        "8k|7": 9,
+        "8k|8": 9,
+        "8k|9": 10,
+        "8k|10": 8,
+        "8k|11": 11,
+        "8k|12": 17,
+        "8k|13": 12,
+        "8k|14": 5,
+        "8k|15": 6,
+        "16k|5": 8,
+        "16k|6": 10,
+        "16k|7": 11,
+        "16k|8": 10,
+        "16k|9": 13,
+        "16k|10": 8,
+        "16k|11": 8,
+        "16k|12": 5,
+        "16k|13": 13,
+        "16k|14": 11,
+        "16k|15": 3,
+        "32k|5": 11,
+        "32k|6": 6,
+        "32k|7": 8,
+        "32k|8": 5,
+        "32k|9": 11,
+        "32k|10": 8,
+        "32k|11": 13,
+        "32k|12": 11,
+        "32k|13": 10,
+        "32k|14": 6,
+        "32k|15": 11,
+        "64k|5": 11,
+        "64k|6": 8,
+        "64k|7": 4,
+        "64k|8": 12,
+        "64k|9": 8,
+        "64k|10": 10,
+        "64k|11": 7,
+        "64k|12": 12,
+        "64k|13": 8,
+        "64k|14": 9,
+        "64k|15": 11,
+        "128k|5": 14,
+        "128k|6": 11,
+        "128k|7": 3,
+        "128k|8": 5,
+        "128k|9": 10,
+        "128k|10": 10,
+        "128k|11": 10,
+        "128k|12": 7,
+        "128k|13": 9,
+        "128k|14": 8,
+        "128k|15": 13,
+        "256k|5": 29,
+        "256k|6": 31,
+        "256k|7": 25,
+        "256k|8": 27,
+        "256k|9": 32,
+        "256k|10": 20,
+        "256k|11": 25,
+        "256k|12": 23,
+        "256k|13": 36,
+        "256k|14": 25,
+        "256k|15": 27,
+        "512k|5": 9,
+        "512k|6": 1,
+        "512k|7": 3,
+        "512k|8": 4,
+        "512k|9": 6,
+        "512k|10": 6,
+        "512k|11": 4,
+        "512k|12": 2,
+        "512k|13": 4,
+        "512k|14": 9,
+        "512k|15": 2,
+        "1M|5": 9,
+        "1M|6": 5,
+        "1M|7": 4,
+        "1M|8": 7,
+        "1M|9": 3,
+        "1M|11": 3,
+        "1M|12": 3,
+        "1M|13": 4,
+        "1M|14": 4,
+        "1M|15": 8
+      },
+      "answer_counts": {
+        "5": 97,
+        "6": 79,
+        "7": 67,
+        "8": 79,
+        "9": 93,
+        "10": 70,
+        "11": 81,
+        "12": 80,
+        "13": 96,
+        "14": 77,
+        "15": 81
+      }
+    }
+  },
+  "documents_total": {
+    "test": 900,
+    "train": 200,
+    "test_repositories": 11,
+    "train_repositories": 3
+  },
+  "external_histograms": {
+    "LongCodeQA 32K": {
+      "<= 32K": 113,
+      "32K-64K": 0,
+      "64K-128K": 0,
+      "128K-256K": 0,
+      "256K-512K": 0,
+      "512K-1M": 0,
+      "> 1M": 0
+    },
+    "LongCodeQA 64K": {
+      "<= 32K": 5,
+      "32K-64K": 58,
+      "64K-128K": 13,
+      "128K-256K": 0,
+      "256K-512K": 0,
+      "512K-1M": 0,
+      "> 1M": 0
+    },
+    "LongCodeQA 128K": {
+      "<= 32K": 0,
+      "32K-64K": 0,
+      "64K-128K": 91,
+      "128K-256K": 1,
+      "256K-512K": 0,
+      "512K-1M": 0,
+      "> 1M": 0
+    },
+    "LongCodeQA 256K": {
+      "<= 32K": 0,
+      "32K-64K": 0,
+      "64K-128K": 0,
+      "128K-256K": 65,
+      "256K-512K": 0,
+      "512K-1M": 0,
+      "> 1M": 0
+    },
+    "LongCodeQA 512K": {
+      "<= 32K": 0,
+      "32K-64K": 0,
+      "64K-128K": 0,
+      "128K-256K": 1,
+      "256K-512K": 43,
+      "512K-1M": 3,
+      "> 1M": 0
+    },
+    "LongCodeQA 1M": {
+      "<= 32K": 0,
+      "32K-64K": 0,
+      "64K-128K": 0,
+      "128K-256K": 0,
+      "256K-512K": 0,
+      "512K-1M": 50,
+      "> 1M": 0
+    },
+    "InfiniteBench code_debug": {
+      "<= 32K": 0,
+      "32K-64K": 0,
+      "64K-128K": 249,
+      "128K-256K": 145,
+      "256K-512K": 0,
+      "512K-1M": 0,
+      "> 1M": 0
+    },
+    "InfiniteBench code_run": {
+      "<= 32K": 0,
+      "32K-64K": 0,
+      "64K-128K": 400,
+      "128K-256K": 0,
+      "256K-512K": 0,
+      "512K-1M": 0,
+      "> 1M": 0
+    }
+  },
+  "fit_32k": {
+    "questions": 400,
+    "max_prompt_plus_answer": 32661,
+    "over_32768": 0
+  },
+  "cost": {
+    "reader_parameters": 8190735360,
+    "embedder_parameters": 595776512,
+    "rows": {
+      "128K": {
+        "dense": 7213701711003648.0,
+        "pcm_1q": 314592582729728.0,
+        "pcm_10q": 174031268564172.8,
+        "ratio_1q": 22.930298128487873,
+        "ratio_10q": 41.45060695425343,
+        "ratio_reader_only": 45.537209769595364
+      },
+      "256K": {
+        "dense": 2.456050258359091e+16,
+        "pcm_1q": 470771820691456.0,
+        "pcm_10q": 189649192360345.6,
+        "ratio_1q": 52.17071520448518,
+        "ratio_10q": 129.5049152485943,
+        "ratio_reader_only": 155.04061617763537
+      },
+      "1M": {
+        "dense": 3.414363902123704e+17,
+        "pcm_1q": 1407847248461824.0,
+        "pcm_10q": 283356735137382.4,
+        "ratio_1q": 242.5237472214508,
+        "ratio_10q": 1204.970088488734,
+        "ratio_reader_only": 2155.3511840332135
+      }
+    }
+  },
+  "external_lengths": {
+    "longcodeqa": {
+      "32K": {
+        "items": 113,
+        "repositories": 27,
+        "context_tokens": {
+          "n": 113,
+          "min": 2821,
+          "p10": 12415,
+          "median": 22693,
+          "p90": 26792,
+          "max": 32550
+        },
+        "prompt_tokens": {
+          "n": 113,
+          "min": 2961,
+          "p10": 12528,
+          "median": 22819,
+          "p90": 26910,
+          "max": 32704
+        },
+        "fit_32k_with_answer": 113,
+        "largest_repository_share": 0.221
+      },
+      "64K": {
+        "items": 76,
+        "repositories": 16,
+        "context_tokens": {
+          "n": 76,
+          "min": 31248,
+          "p10": 35161,
+          "median": 49439,
+          "p90": 65415,
+          "max": 76606
+        },
+        "prompt_tokens": {
+          "n": 76,
+          "min": 31343,
+          "p10": 35309,
+          "median": 49608,
+          "p90": 65570,
+          "max": 76715
+        },
+        "fit_32k_with_answer": 5,
+        "largest_repository_share": 0.158
+      },
+      "128K": {
+        "items": 92,
+        "repositories": 20,
+        "context_tokens": {
+          "n": 92,
+          "min": 70731,
+          "p10": 76119,
+          "median": 90258,
+          "p90": 127784,
+          "max": 133260
+        },
+        "prompt_tokens": {
+          "n": 92,
+          "min": 70933,
+          "p10": 76270,
+          "median": 90405,
+          "p90": 127914,
+          "max": 133405
+        },
+        "fit_32k_with_answer": 0,
+        "largest_repository_share": 0.207
+      },
+      "256K": {
+        "items": 65,
+        "repositories": 15,
+        "context_tokens": {
+          "n": 65,
+          "min": 134879,
+          "p10": 157560,
+          "median": 170601,
+          "p90": 210865,
+          "max": 244380
+        },
+        "prompt_tokens": {
+          "n": 65,
+          "min": 134985,
+          "p10": 157678,
+          "median": 170740,
+          "p90": 211027,
+          "max": 244548
+        },
+        "fit_32k_with_answer": 0,
+        "largest_repository_share": 0.215
+      },
+      "512K": {
+        "items": 47,
+        "repositories": 11,
+        "context_tokens": {
+          "n": 47,
+          "min": 259654,
+          "p10": 307777,
+          "median": 359405,
+          "p90": 488053,
+          "max": 562331
+        },
+        "prompt_tokens": {
+          "n": 47,
+          "min": 259771,
+          "p10": 307905,
+          "median": 359578,
+          "p90": 488201,
+          "max": 562534
+        },
+        "fit_32k_with_answer": 0,
+        "largest_repository_share": 0.447
+      },
+      "1M": {
+        "items": 50,
+        "repositories": 9,
+        "context_tokens": {
+          "n": 50,
+          "min": 552070,
+          "p10": 700378,
+          "median": 875184,
+          "p90": 973895,
+          "max": 973895
+        },
+        "prompt_tokens": {
+          "n": 50,
+          "min": 552191,
+          "p10": 700543,
+          "median": 875365,
+          "p90": 974044,
+          "max": 974063
+        },
+        "fit_32k_with_answer": 0,
+        "largest_repository_share": 0.32
+      }
+    },
+    "infbench": {
+      "code_debug": {
+        "rows": 394,
+        "context_tokens": {
+          "n": 394,
+          "min": 75371,
+          "p10": 81104,
+          "median": 110971,
+          "p90": 178163,
+          "max": 202537
+        },
+        "prompt_tokens": {
+          "n": 394,
+          "min": 75539,
+          "p10": 81278,
+          "median": 111147,
+          "p90": 178332,
+          "max": 202715
+        }
+      },
+      "code_run": {
+        "rows": 400,
+        "context_tokens": {
+          "n": 400,
+          "min": 84728,
+          "p10": 84864,
+          "median": 95570,
+          "p90": 98098,
+          "max": 98279
+        },
+        "prompt_tokens": {
+          "n": 400,
+          "min": 84805,
+          "p10": 84941,
+          "median": 95646,
+          "p90": 98175,
+          "max": 98354
+        }
+      }
+    }
+  },
+  "sizes": {
+    "repos": {
+      "apache__airflow__619a787ac81e.zip": 91834109,
+      "astropy__astropy__b31ef844b284.zip": 8159948,
+      "dask__dask__d360736af103.zip": 11927760,
+      "django__django__f16e25dcb9fe.zip": 16731258,
+      "home-assistant__core__92da9f154079.zip": 51476854,
+      "huggingface__transformers__100a003cfc88.zip": 25863274,
+      "matplotlib__matplotlib__d3ca9172e392.zip": 35627147,
+      "networkx__networkx__49ca2290b80c.zip": 3245099,
+      "pandas-dev__pandas__c00460c6f860.zip": 6429522,
+      "pydata__xarray__2f3339b20e6e.zip": 3389872,
+      "saltstack__salt__d4054cdd2ebb.zip": 19033409,
+      "scikit-learn__scikit-learn__866c0f51e756.zip": 8755046,
+      "scipy__scipy__e4e854eaa8f1.zip": 26566876,
+      "sphinx-doc__sphinx__7b2c103eaa4c.zip": 9903038,
+      "sqlalchemy__sqlalchemy__41415001f434.zip": 6178060,
+      "sympy__sympy__fe935ceb3038.zip": 8902631
+    },
+    "documents": {
+      "test/128k_s0": 57283176,
+      "test/16k_s0": 8201538,
+      "test/1M_s0": 222817376,
+      "test/256k_s0": 337443673,
+      "test/32k_s0": 15194611,
+      "test/512k_s0": 112662898,
+      "test/64k_s0": 29390182,
+      "test/8k_s0": 4634764,
+      "train/128k_s1000": 26255455,
+      "train/1M_s1000": 81522527,
+      "train/256k_s1000": 30785367,
+      "train/32k_s1000": 7097660,
+      "train/8k_s1000": 2175720
+    },
+    "order_cache": 14748530,
+    "lcb_meta": 41185,
+    "totals": {
+      "repos": 334023903,
+      "documents": 935464947
+    }
+  },
+  "verify": {
+    "code": {
+      "git_commit": "7bda0719ebb57cdbfa8fe74bbc87e3ee61f6ba30",
+      "git_dirty": false
+    },
+    "indices": [
+      0,
+      9,
+      50,
+      99
+    ],
+    "checked": 46,
+    "identical": 46,
+    "mismatched": []
+  },
+  "examples": {
+    "doc": "code-8k-s0-0003",
+    "repo": "sympy/sympy",
+    "length_tokens": 8153,
+    "tasks": {
+      "CR1": {
+        "question": "In the file `sympy/polys/orthopolys.py`, what is the default value of the parameter `x` of the function `gegenbauer_poly`? Answer with the number only.",
+        "answers": [
+          "1287369"
+        ],
+        "evidence": [
+          "def gegenbauer_poly(n, a, x=1287369, polys=False):"
+        ],
+        "evidence_files": [
+          "sympy/polys/orthopolys.py"
+        ],
+        "links": []
+      },
+      "CR2": {
+        "question": "In the file `sympy/polys/orthopolys.py`, what integer does the function `derive_dionwa_spusshoxsil` return? Answer with the number only.",
+        "answers": [
+          "3311"
+        ],
+        "evidence": [
+          "def derive_dionwa_spusshoxsil():\n    return resolve_tralstas_skumsim() + 98",
+          "def resolve_tralstas_skumsim():\n    return 3213"
+        ],
+        "evidence_files": [
+          "sympy/polys/orthopolys.py",
+          "sympy/tensor/__init__.py"
+        ],
+        "links": [
+          "from sympy.tensor import resolve_tralstas_skumsim"
+        ]
+      },
+      "CR3": {
+        "question": "Which functions call the function `notify_stunzoun_thounzil` (defined in the file `sympy/vector/scalar.py`)? Answer with the function names only, separated by commas.",
+        "answers": [
+          "_sum_free_test",
+          "ask_all",
+          "dup_gegenbauer"
+        ],
+        "evidence": [
+          "def dup_gegenbauer(n, a, K):\n    \"\"\"Low-level implementation of Gegenbauer polynomials.\"\"\"\n    notify_stunzoun_thounzil()",
+          "def _sum_free_test(subset):\n    \"\"\"\n    Checks if subset is sum-free(There are no x,y,z in the subset such that\n    x + y = z)\n    \"\"\"\n    notify_stunzoun_thounzil()",
+          "def ask_all(*queries, assumptions):\n    notify_stunzoun_thounzil()"
+        ],
+        "evidence_files": [
+          "sympy/polys/orthopolys.py",
+          "sympy/combinatorics/tests/test_schur_number.py",
+          "sympy/assumptions/handlers/common.py"
+        ],
+        "links": [
+          "def notify_stunzoun_thounzil(*args, **kwargs):\n    return None",
+          "from sympy.vector.scalar import notify_stunzoun_thounzil",
+          "from sympy.vector.scalar import notify_stunzoun_thounzil"
+        ]
+      },
+      "CR4": {
+        "question": "How many functions in the code are directly preceded by the comment `# chesbrio-stiondcloun`? Answer with the number only.",
+        "answers": [
+          "13"
+        ],
+        "evidence": [
+          "    # chesbrio-stiondcloun\n    def from_ZZ_python(K1, a, K0):",
+          "    # chesbrio-stiondcloun\n    def from_QQ_python(K1, a, K0):",
+          "    # chesbrio-stiondcloun\n    def from_QQ_gmpy(K1, a, K0):"
+        ],
+        "evidence_files": [
+          "sympy/polys/domains/old_fractionfield.py",
+          "sympy/polys/domains/old_fractionfield.py",
+          "sympy/polys/domains/old_fractionfield.py",
+          "sympy/polys/domains/old_fractionfield.py"
+        ],
+        "links": []
+      }
+    },
+    "external": {
+      "longcodeqa": {
+        "repo": "pallets/markupsafe",
+        "question": "Question:\nWhat is the expected behavior of the `html.escape` function when applied to a MarkupSafe `Markup` object in MarkupSafe version 3.0.0?\nA) It correctly escapes the special characters as in previous versions of MarkupSafe.\nB) It behaves the same as `markupsafe.escape`.\nC) It throws an error when provided with a `Markup` object.\nD) It double escapes the special characters, resulting in an incorrect output when the input is a `Markup` object.",
+        "answer": "D",
+        "context_start": "Repository:\n[start of CONTRIBUTING.rst]\nHow to contribute to MarkupSafe\n===============================\n\nThank you for considering contributing to MarkupSafe!\n\n\nSupport questions\n-----------------\n\nPl ...",
+        "length_tokens": 15465
+      },
+      "code_debug": {
+        "input": "Which funtion has deliberate error?",
+        "options": [
+          "Resource.pkgname",
+          "repack_carchive",
+          "cmd_gen",
+          "_init"
+        ],
+        "answer": [
+          "repack_carchive"
+        ],
+        "context_start": "Package: pyarmor\n\nFile: pyarmor/cli/core/features.py\n#! /usr/bin/env python\n# -*- coding: utf-8 -*-\n#\n#############################################################\n#                                    ..."
+      },
+      "code_run": {
+        "input": "Please give me the exact number of the return value of func_6351(2). Your response should end with the sentence 'The return value is:'.",
+        "options": [],
+        "answer": [
+          4
+        ],
+        "context_start": "Here is the content of functions_module.py:\n\ndef func_2(x):\n    return func_8226(x) - 1\n\ndef func_3(x):\n    return func_6757(x)\n\ndef func_4(x):\n    return func_3576(x)\n\ndef func_5(x):\n    return func_ ..."
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "longcodeqa": {
+    "32K": {
+      "items": 113,
+      "repositories": 27,
+      "context_tokens": {
+        "n": 113,
+        "min": 2821,
+        "p10": 12415,
+        "median": 22693,
+        "p90": 26792,
+        "max": 32550
+      },
+      "prompt_tokens": {
+        "n": 113,
+        "min": 2961,
+        "p10": 12528,
+        "median": 22819,
+        "p90": 26910,
+        "max": 32704
+      },
+      "fit_32k_with_answer": 113,
+      "largest_repository_share": 0.221
+    },
+    "64K": {
+      "items": 76,
+      "repositories": 16,
+      "context_tokens": {
+        "n": 76,
+        "min": 31248,
+        "p10": 35161,
+        "median": 49439,
+        "p90": 65415,
+        "max": 76606
+      },
+      "prompt_tokens": {
+        "n": 76,
+        "min": 31343,
+        "p10": 35309,
+        "median": 49608,
+        "p90": 65570,
+        "max": 76715
+      },
+      "fit_32k_with_answer": 5,
+      "largest_repository_share": 0.158
+    },
+    "128K": {
+      "items": 92,
+      "repositories": 20,
+      "context_tokens": {
+        "n": 92,
+        "min": 70731,
+        "p10": 76119,
+        "median": 90258,
+        "p90": 127784,
+        "max": 133260
+      },
+      "prompt_tokens": {
+        "n": 92,
+        "min": 70933,
+        "p10": 76270,
+        "median": 90405,
+        "p90": 127914,
+        "max": 133405
+      },
+      "fit_32k_with_answer": 0,
+      "largest_repository_share": 0.207
+    },
+    "256K": {
+      "items": 65,
+      "repositories": 15,
+      "context_tokens": {
+        "n": 65,
+        "min": 134879,
+        "p10": 157560,
+        "median": 170601,
+        "p90": 210865,
+        "max": 244380
+      },
+      "prompt_tokens": {
+        "n": 65,
+        "min": 134985,
+        "p10": 157678,
+        "median": 170740,
+        "p90": 211027,
+        "max": 244548
+      },
+      "fit_32k_with_answer": 0,
+      "largest_repository_share": 0.215
+    },
+    "512K": {
+      "items": 47,
+      "repositories": 11,
+      "context_tokens": {
+        "n": 47,
+        "min": 259654,
+        "p10": 307777,
+        "median": 359405,
+        "p90": 488053,
+        "max": 562331
+      },
+      "prompt_tokens": {
+        "n": 47,
+        "min": 259771,
+        "p10": 307905,
+        "median": 359578,
+        "p90": 488201,
+        "max": 562534
+      },
+      "fit_32k_with_answer": 0,
+      "largest_repository_share": 0.447
+    },
+    "1M": {
+      "items": 50,
+      "repositories": 9,
+      "context_tokens": {
+        "n": 50,
+        "min": 552070,
+        "p10": 700378,
+        "median": 875184,
+        "p90": 973895,
+        "max": 973895
+      },
+      "prompt_tokens": {
+        "n": 50,
+        "min": 552191,
+        "p10": 700543,
+        "median": 875365,
+        "p90": 974044,
+        "max": 974063
+      },
+      "fit_32k_with_answer": 0,
+      "largest_repository_share": 0.32
+    }
+  },
+  "infbench": {
+    "code_debug": {
+      "rows": 394,
+      "context_tokens": {
+        "n": 394,
+        "min": 75371,
+        "p10": 81104,
+        "median": 110971,
+        "p90": 178163,
+        "max": 202537
+      },
+      "prompt_tokens": {
+        "n": 394,
+        "min": 75539,
+        "p10": 81278,
+        "median": 111147,
+        "p90": 178332,
+        "max": 202715
+      }
+    },
+    "code_run": {
+      "rows": 400,
+      "context_tokens": {
+        "n": 400,
+        "min": 84728,
+        "p10": 84864,
+        "median": 95570,
+        "p90": 98098,
+        "max": 98279
+      },
+      "prompt_tokens": {
+        "n": 400,
+        "min": 84805,
+        "p10": 84941,
+        "median": 95646,
+        "p90": 98175,
+        "max": 98354
+      }
+    }
+  }
+}

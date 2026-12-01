@@ -1,0 +1,41 @@
+{
+  "repos": {
+    "apache__airflow__619a787ac81e.zip": 91834109,
+    "astropy__astropy__b31ef844b284.zip": 8159948,
+    "dask__dask__d360736af103.zip": 11927760,
+    "django__django__f16e25dcb9fe.zip": 16731258,
+    "home-assistant__core__92da9f154079.zip": 51476854,
+    "huggingface__transformers__100a003cfc88.zip": 25863274,
+    "matplotlib__matplotlib__d3ca9172e392.zip": 35627147,
+    "networkx__networkx__49ca2290b80c.zip": 3245099,
+    "pandas-dev__pandas__c00460c6f860.zip": 6429522,
+    "pydata__xarray__2f3339b20e6e.zip": 3389872,
+    "saltstack__salt__d4054cdd2ebb.zip": 19033409,
+    "scikit-learn__scikit-learn__866c0f51e756.zip": 8755046,
+    "scipy__scipy__e4e854eaa8f1.zip": 26566876,
+    "sphinx-doc__sphinx__7b2c103eaa4c.zip": 9903038,
+    "sqlalchemy__sqlalchemy__41415001f434.zip": 6178060,
+    "sympy__sympy__fe935ceb3038.zip": 8902631
+  },
+  "documents": {
+    "test/128k_s0": 57283176,
+    "test/16k_s0": 8201538,
+    "test/1M_s0": 222817376,
+    "test/256k_s0": 337443673,
+    "test/32k_s0": 15194611,
+    "test/512k_s0": 112662898,
+    "test/64k_s0": 29390182,
+    "test/8k_s0": 4634764,
+    "train/128k_s1000": 26255455,
+    "train/1M_s1000": 81522527,
+    "train/256k_s1000": 30785367,
+    "train/32k_s1000": 7097660,
+    "train/8k_s1000": 2175720
+  },
+  "order_cache": 14748530,
+  "lcb_meta": 41185,
+  "totals": {
+    "repos": 334023903,
+    "documents": 935464947
+  }
+}

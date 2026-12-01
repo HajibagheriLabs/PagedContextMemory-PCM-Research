@@ -1,0 +1,15 @@
+{
+  "code": {
+    "git_commit": "7bda0719ebb57cdbfa8fe74bbc87e3ee61f6ba30",
+    "git_dirty": false
+  },
+  "indices": [
+    0,
+    9,
+    50,
+    99
+  ],
+  "checked": 46,
+  "identical": 46,
+  "mismatched": []
+}

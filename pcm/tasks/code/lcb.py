@@ -1,8 +1,8 @@
 """LongCodeBench's LongCodeQA (`Steefano/LCB`; specification, section 6.2; structure documented in D0).
 
 Data: LongCodeQA.zip in the local hub cache, one JSON file per bucket (LQA/32K.json ... LQA/1M.json). Every item has
-`prompt` = `prompt_goal` + "\\nRepository: " + `repo_text` + "\\nQuestion: " + `question` (checked on all 443 items in
-D0), so the context is `repo_text` and the official prompt is rebuilt around it, token for token.
+`prompt` = `prompt_goal` + "\\nRepository: " + `repo_text` + "\\nQuestion: " + `question` + "\\n" (checked on all 443
+items), so the context is `repo_text` and the official prompt is rebuilt around it, token for token.
 
 Prompt: as LongCodeBench sends it to chat models (src/long_code_bench/models/*.py): the whole prompt as one user
 message, no system message; thinking off. Answer: LongCodeBench's own parser (LongCodeQAEvaluator._parse_final_answer:
