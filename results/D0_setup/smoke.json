@@ -1,0 +1,107 @@
+{
+  "reader": "reader_8b",
+  "gguf_sha256": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6",
+  "quant": "Q8_0",
+  "llamacpp_tag": "b11681",
+  "server_args": [
+    "-c",
+    "32768",
+    "-ngl",
+    "all",
+    "--fit",
+    "off",
+    "-fa",
+    "on",
+    "-ctk",
+    "f16",
+    "-ctv",
+    "f16",
+    "-np",
+    "1",
+    "-b",
+    "2048",
+    "-ub",
+    "512",
+    "-cram",
+    "0",
+    "--seed",
+    "0",
+    "--no-context-shift",
+    "--no-webui",
+    "--host",
+    "127.0.0.1",
+    "-lv",
+    "4"
+  ],
+  "prompt_text": "<|im_start|>user\nWhat is the capital of France?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "prompt_tokens": 19,
+  "answer": "The capital of France is Paris.",
+  "answer_ids": [
+    785,
+    6722,
+    315,
+    9625,
+    374,
+    12095,
+    13
+  ],
+  "stop": "stop_id",
+  "timings": {
+    "prompt_tokens": 19,
+    "new_tokens": 7,
+    "prefill_s": 0.035595,
+    "decode_s": 0.08918999999999999,
+    "total_s": 0.12679339999999684,
+    "prompt_n": 19,
+    "cached_tokens": 0,
+    "prompt_tok_per_s": 533.7828346677904,
+    "gen_tok_per_s": 78.48413499271219
+  },
+  "server_ready_s": 15.316339000000198,
+  "vram": {
+    "peak_device_used_gib": 13.0341796875,
+    "baseline_device_used_gib": 0.6650390625,
+    "peak_server_gib": 12.369140625
+  },
+  "preflight": {
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "free_vram_gib": 22.7880859375,
+    "total_vram_gib": 23.9993896484375,
+    "free_ram_gib": 10.078140258789062,
+    "free_disk_gib": 75.13557052612305
+  },
+  "env": {
+    "timestamp_utc": "2026-12-01T01:28:48+00:00",
+    "git_commit": "883216e322872c14afa6c026e992bc3bf27caf08",
+    "git_dirty": false,
+    "python": "3.11.15",
+    "platform": "Windows-10-10.0.19044-SP0",
+    "packages": {
+      "torch": "2.14.1+cu126",
+      "transformers": "5.19.0",
+      "accelerate": "1.14.0",
+      "datasets": "5.0.0",
+      "huggingface_hub": "1.33.0",
+      "sentence-transformers": "5.6.0",
+      "peft": "0.19.1",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.0.6",
+      "pyarrow": "26.0.0",
+      "spacy": "3.8.18",
+      "en-core-web-sm": "3.8.0"
+    },
+    "cuda_build": "12.6",
+    "ram_total_gib": 15.85,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "vram_total_gib": 24.0
+      }
+    ]
+  },
+  "timestamp_utc": "2026-12-01T01:28:48+00:00"
+}

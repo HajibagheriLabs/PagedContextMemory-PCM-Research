@@ -1,0 +1,269 @@
+{
+  "free": {
+    "project": {
+      "path": "C:\\Users\\Hadi\\Desktop\\Transformer-Evaluation",
+      "drive": "C:",
+      "free_gib": 75.1,
+      "total_gib": 465.1
+    },
+    "hf_cache": {
+      "path": "C:\\Users\\Hadi\\hf\\hub",
+      "drive": "C:",
+      "free_gib": 75.1,
+      "total_gib": 465.1
+    },
+    "gguf_gguf_c": {
+      "path": "C:\\Users\\Hadi\\hf\\gguf",
+      "drive": "C:",
+      "free_gib": 75.1,
+      "total_gib": 465.1
+    },
+    "gguf_gguf_d": {
+      "path": "D:\\hf\\gguf",
+      "drive": "D:",
+      "free_gib": 71.9,
+      "total_gib": 931.5
+    },
+    "gguf_hf_d": {
+      "path": "D:\\hf\\tokenizers",
+      "drive": "D:",
+      "free_gib": 71.9,
+      "total_gib": 931.5
+    }
+  },
+  "caches": [
+    {
+      "cache": "data/cache/index/tok-41e00eccf531/emb-97b0c614be4d-bfloat16/u128s32/graph/ent-default-c20",
+      "files": 6158,
+      "bytes": 18576409964,
+      "what": "text-graph edges (Phase A, parked)",
+      "gib": 17.3
+    },
+    {
+      "cache": "data/cache/index/tok-41e00eccf531/emb-97b0c614be4d-bfloat16/u128s32/<shard>",
+      "files": 6848,
+      "bytes": 15270664532,
+      "what": "per-document unit embeddings and BM25 inputs (reused by every reader)",
+      "gib": 14.22
+    },
+    {
+      "cache": "data/synth",
+      "files": 51,
+      "bytes": 2454726572,
+      "what": "synthetic test and train sets (make_data.py)",
+      "gib": 2.29
+    },
+    {
+      "cache": "data/cache/index/tok-41e00eccf531/emb-97b0c614be4d-bfloat16/u128s32/graph/ent-spacy-c20",
+      "files": 1000,
+      "bytes": 1297375680,
+      "what": "text-graph edges (Phase A, parked)",
+      "gib": 1.21
+    },
+    {
+      "cache": "data/cache/index/tok-41e00eccf531/emb-97b0c614be4d-bfloat16/u128s32/graph/sem-k5-m0.5",
+      "files": 6158,
+      "bytes": 715741424,
+      "what": "text-graph edges (Phase A, parked)",
+      "gib": 0.67
+    },
+    {
+      "cache": "data/cache/codecs",
+      "files": 2,
+      "bytes": 119989192,
+      "what": "codecs",
+      "gib": 0.11
+    },
+    {
+      "cache": "data/cache/pg19",
+      "files": 301,
+      "bytes": 114908248,
+      "what": "pg19",
+      "gib": 0.11
+    },
+    {
+      "cache": "data/cache/kvstore",
+      "files": 0,
+      "bytes": 0,
+      "what": "kvstore",
+      "gib": 0.0
+    }
+  ],
+  "ten_largest": [
+    {
+      "cache": "data/cache/index/tok-41e00eccf531/emb-97b0c614be4d-bfloat16/u128s32/graph/ent-default-c20",
+      "files": 6158,
+      "bytes": 18576409964,
+      "what": "text-graph edges (Phase A, parked)",
+      "gib": 17.3
+    },
+    {
+      "cache": "data/cache/index/tok-41e00eccf531/emb-97b0c614be4d-bfloat16/u128s32/<shard>",
+      "files": 6848,
+      "bytes": 15270664532,
+      "what": "per-document unit embeddings and BM25 inputs (reused by every reader)",
+      "gib": 14.22
+    },
+    {
+      "cache": "data/synth",
+      "files": 51,
+      "bytes": 2454726572,
+      "what": "synthetic test and train sets (make_data.py)",
+      "gib": 2.29
+    },
+    {
+      "cache": "data/cache/index/tok-41e00eccf531/emb-97b0c614be4d-bfloat16/u128s32/graph/ent-spacy-c20",
+      "files": 1000,
+      "bytes": 1297375680,
+      "what": "text-graph edges (Phase A, parked)",
+      "gib": 1.21
+    },
+    {
+      "cache": "data/cache/index/tok-41e00eccf531/emb-97b0c614be4d-bfloat16/u128s32/graph/sem-k5-m0.5",
+      "files": 6158,
+      "bytes": 715741424,
+      "what": "text-graph edges (Phase A, parked)",
+      "gib": 0.67
+    },
+    {
+      "cache": "data/cache/codecs",
+      "files": 2,
+      "bytes": 119989192,
+      "what": "codecs",
+      "gib": 0.11
+    },
+    {
+      "cache": "data/cache/pg19",
+      "files": 301,
+      "bytes": 114908248,
+      "what": "pg19",
+      "gib": 0.11
+    },
+    {
+      "cache": "data/cache/kvstore",
+      "files": 0,
+      "bytes": 0,
+      "what": "kvstore",
+      "gib": 0.0
+    }
+  ],
+  "plan": [
+    {
+      "item": "Qwen3-8B Q8_0",
+      "spec_gb": 8.7,
+      "on_disk": true
+    },
+    {
+      "item": "Qwen3-8B BF16 GGUF (E17 reference)",
+      "spec_gb": 16.4,
+      "on_disk": true
+    },
+    {
+      "item": "Qwen3-8B Q6_K",
+      "spec_gb": 6.7,
+      "on_disk": true
+    },
+    {
+      "item": "Qwen3-8B Q4_K_M",
+      "spec_gb": 5.0,
+      "on_disk": true
+    },
+    {
+      "item": "Qwen3-8B UD-Q4_K_XL",
+      "spec_gb": 5.1,
+      "on_disk": true
+    },
+    {
+      "item": "Qwen3-8B IQ4_XS",
+      "spec_gb": 4.6,
+      "on_disk": true
+    },
+    {
+      "item": "Qwen3-4B Q8_0",
+      "spec_gb": 4.3,
+      "on_disk": true
+    },
+    {
+      "item": "Qwen3-4B-Instruct-2507 Q8_0",
+      "spec_gb": 4.3,
+      "on_disk": true
+    },
+    {
+      "item": "Qwen3-14B Q4_K_M",
+      "spec_gb": 9.0,
+      "on_disk": true
+    },
+    {
+      "item": "Qwen3-1.7B BF16 GGUF",
+      "spec_gb": 3.4,
+      "on_disk": true
+    },
+    {
+      "item": "HF config and tokenizer of every reader",
+      "spec_gb": 0.05,
+      "on_disk": true
+    },
+    {
+      "item": "llama.cpp Windows CUDA release",
+      "spec_gb": 0.3,
+      "on_disk": true
+    },
+    {
+      "item": "Code repositories (16 pinned archives)",
+      "spec_gb": 3.0,
+      "on_disk": null
+    },
+    {
+      "item": "LongCodeBench data",
+      "spec_gb": 0.3,
+      "on_disk": true
+    },
+    {
+      "item": "BABILong 512K and 1M, qa1-qa5",
+      "spec_gb": 3.5,
+      "on_disk": true
+    },
+    {
+      "item": "New synthetic and code documents, new index caches",
+      "spec_gb": 12.0,
+      "on_disk": null
+    }
+  ],
+  "still_to_come_gb": 15.0,
+  "project_drive_free_after_plan_gib": 61.1,
+  "threshold_gb": 25,
+  "env": {
+    "timestamp_utc": "2026-12-01T01:45:27+00:00",
+    "git_commit": "56a2698ecc14fc5170f2334c8cb0440b73a79100",
+    "git_dirty": false,
+    "python": "3.11.15",
+    "platform": "Windows-10-10.0.19044-SP0",
+    "packages": {
+      "torch": "2.14.1+cu126",
+      "transformers": "5.19.0",
+      "accelerate": "1.14.0",
+      "datasets": "5.0.0",
+      "huggingface_hub": "1.33.0",
+      "sentence-transformers": "5.6.0",
+      "peft": "0.19.1",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.0.6",
+      "pyarrow": "26.0.0",
+      "spacy": "3.8.18",
+      "en-core-web-sm": "3.8.0"
+    },
+    "cuda_build": "12.6",
+    "ram_total_gib": 15.85,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "vram_total_gib": 24.0
+      }
+    ]
+  },
+  "timestamp_utc": "2026-12-01T01:45:27+00:00"
+}

@@ -1,0 +1,311 @@
+{
+  "what": "llama-server throughput per reader, f16 KV, flash attention, one slot, prompt caching off; prompt = PG-19 validation text; 128 tokens generated with end-of-text ignored; second of two calls",
+  "llamacpp": "b11681",
+  "readers": {
+    "reader_1p7b_gguf": {
+      "quant": "BF16",
+      "gguf_sha256": "d5aa00916758513c1a3f4808c640e52c96422a219c871391ee23779cc8635ccd",
+      "kv": "f16",
+      "ctx_size": 32768,
+      "server_ready_s": 25.644779299999982,
+      "vram": {
+        "peak_device_used_gib": 7.498046875,
+        "baseline_device_used_gib": 0.431640625,
+        "peak_server_gib": 7.06640625
+      },
+      "cells": {
+        "512": {
+          "prompt_tokens": 512,
+          "generated": 128,
+          "prompt_tok_per_s": 12001.593961698038,
+          "gen_tok_per_s": 169.87375838333685,
+          "prefill_s": 0.042661000000000004,
+          "decode_s": 0.747614,
+          "first_call": {
+            "prompt_tok_per_s": 2057.059289109237,
+            "gen_tok_per_s": 168.99804121955373
+          }
+        },
+        "8192": {
+          "prompt_tokens": 8192,
+          "generated": 128,
+          "prompt_tok_per_s": 11182.747554115243,
+          "gen_tok_per_s": 144.6052561164038,
+          "prefill_s": 0.732557,
+          "decode_s": 0.8782530000000001,
+          "first_call": {
+            "prompt_tok_per_s": 11172.97101192311,
+            "gen_tok_per_s": 144.5473221754941
+          }
+        },
+        "32640": {
+          "prompt_tokens": 32640,
+          "generated": 128,
+          "prompt_tok_per_s": 7380.000379852961,
+          "gen_tok_per_s": 96.65115174687445,
+          "prefill_s": 4.422764,
+          "decode_s": 1.314004,
+          "first_call": {
+            "prompt_tok_per_s": 7392.2467923333525,
+            "gen_tok_per_s": 96.80763484465042
+          }
+        }
+      }
+    },
+    "reader_1p7b_q8": {
+      "quant": "Q8_0",
+      "gguf_sha256": "057a7c30d799d95c6bacfa47ac669e3f067bf865641183e732724b8b0911c901",
+      "kv": "f16",
+      "ctx_size": 32768,
+      "server_ready_s": 15.399407999999994,
+      "vram": {
+        "peak_device_used_gib": 5.9814453125,
+        "baseline_device_used_gib": 0.431640625,
+        "peak_server_gib": 5.5498046875
+      },
+      "cells": {
+        "512": {
+          "prompt_tokens": 512,
+          "generated": 128,
+          "prompt_tok_per_s": 14902.348866315453,
+          "gen_tok_per_s": 242.88276985805703,
+          "prefill_s": 0.034357,
+          "decode_s": 0.522886,
+          "first_call": {
+            "prompt_tok_per_s": 857.4706291188317,
+            "gen_tok_per_s": 232.28336375574764
+          }
+        },
+        "8192": {
+          "prompt_tokens": 8192,
+          "generated": 128,
+          "prompt_tok_per_s": 13404.830124213946,
+          "gen_tok_per_s": 193.0742590965341,
+          "prefill_s": 0.6111230000000001,
+          "decode_s": 0.657778,
+          "first_call": {
+            "prompt_tok_per_s": 1735.784818620869,
+            "gen_tok_per_s": 168.56781071560354
+          }
+        },
+        "32640": {
+          "prompt_tokens": 32640,
+          "generated": 128,
+          "prompt_tok_per_s": 8194.624336477702,
+          "gen_tok_per_s": 116.71077782679016,
+          "prefill_s": 3.983099,
+          "decode_s": 1.08816,
+          "first_call": {
+            "prompt_tok_per_s": 3391.718553864315,
+            "gen_tok_per_s": 109.90989119786204
+          }
+        }
+      }
+    },
+    "reader_4b": {
+      "quant": "Q8_0",
+      "gguf_sha256": "8c2f07f26af9747e41988551106f149b03eb9b5cb6df636027b6bf6278473300",
+      "kv": "f16",
+      "ctx_size": 32768,
+      "server_ready_s": 28.137353400000165,
+      "vram": {
+        "peak_device_used_gib": 9.30078125,
+        "baseline_device_used_gib": 0.431640625,
+        "peak_server_gib": 8.869140625
+      },
+      "cells": {
+        "512": {
+          "prompt_tokens": 512,
+          "generated": 128,
+          "prompt_tok_per_s": 8294.85621709194,
+          "gen_tok_per_s": 132.08308546087636,
+          "prefill_s": 0.061725,
+          "decode_s": 0.9615159999999999,
+          "first_call": {
+            "prompt_tok_per_s": 7506.450856204551,
+            "gen_tok_per_s": 128.61619105681999
+          }
+        },
+        "8192": {
+          "prompt_tokens": 8192,
+          "generated": 128,
+          "prompt_tok_per_s": 6640.467945475533,
+          "gen_tok_per_s": 111.38064642871552,
+          "prefill_s": 1.2336479999999999,
+          "decode_s": 1.140234,
+          "first_call": {
+            "prompt_tok_per_s": 6636.610726972978,
+            "gen_tok_per_s": 111.66710190458355
+          }
+        },
+        "32640": {
+          "prompt_tokens": 32640,
+          "generated": 128,
+          "prompt_tok_per_s": 3821.932152976113,
+          "gen_tok_per_s": 75.58115660594186,
+          "prefill_s": 8.540183,
+          "decode_s": 1.6803130000000002,
+          "first_call": {
+            "prompt_tok_per_s": 3831.38164505254,
+            "gen_tok_per_s": 75.57890765269171
+          }
+        }
+      }
+    },
+    "reader_8b": {
+      "quant": "Q8_0",
+      "gguf_sha256": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6",
+      "kv": "f16",
+      "ctx_size": 32768,
+      "server_ready_s": 15.34671440000011,
+      "vram": {
+        "peak_device_used_gib": 12.8232421875,
+        "baseline_device_used_gib": 0.4287109375,
+        "peak_server_gib": 12.39453125
+      },
+      "cells": {
+        "512": {
+          "prompt_tokens": 512,
+          "generated": 128,
+          "prompt_tok_per_s": 4862.344371741422,
+          "gen_tok_per_s": 83.66425731172907,
+          "prefill_s": 0.105299,
+          "decode_s": 1.5179719999999999,
+          "first_call": {
+            "prompt_tok_per_s": 3112.1782208309273,
+            "gen_tok_per_s": 83.11110383979843
+          }
+        },
+        "8192": {
+          "prompt_tokens": 8192,
+          "generated": 128,
+          "prompt_tok_per_s": 4290.45410622959,
+          "gen_tok_per_s": 74.87280466451676,
+          "prefill_s": 1.909355,
+          "decode_s": 1.69621,
+          "first_call": {
+            "prompt_tok_per_s": 4286.962755964436,
+            "gen_tok_per_s": 74.71836471504652
+          }
+        },
+        "32640": {
+          "prompt_tokens": 32640,
+          "generated": 128,
+          "prompt_tok_per_s": 2896.9235718961136,
+          "gen_tok_per_s": 56.81747007464115,
+          "prefill_s": 11.267125,
+          "decode_s": 2.235228,
+          "first_call": {
+            "prompt_tok_per_s": 2899.9769174631383,
+            "gen_tok_per_s": 56.26237938475538
+          }
+        }
+      }
+    },
+    "reader_14b": {
+      "quant": "Q4_K_M",
+      "gguf_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+      "kv": "f16",
+      "ctx_size": 32768,
+      "server_ready_s": 66.40295749999996,
+      "vram": {
+        "peak_device_used_gib": 13.84375,
+        "baseline_device_used_gib": 0.4267578125,
+        "peak_server_gib": 13.4169921875
+      },
+      "cells": {
+        "512": {
+          "prompt_tokens": 512,
+          "generated": 128,
+          "prompt_tok_per_s": 2765.2656707389524,
+          "gen_tok_per_s": 72.64635810078396,
+          "prefill_s": 0.18515399999999999,
+          "decode_s": 1.748195,
+          "first_call": {
+            "prompt_tok_per_s": 2206.0787811414734,
+            "gen_tok_per_s": 71.86692734932703
+          }
+        },
+        "8192": {
+          "prompt_tokens": 8192,
+          "generated": 128,
+          "prompt_tok_per_s": 2457.5220965495396,
+          "gen_tok_per_s": 67.83068393091098,
+          "prefill_s": 3.333439,
+          "decode_s": 1.872309,
+          "first_call": {
+            "prompt_tok_per_s": 2411.8789750220963,
+            "gen_tok_per_s": 67.8011706646223
+          }
+        },
+        "32640": {
+          "prompt_tokens": 32640,
+          "generated": 128,
+          "prompt_tok_per_s": 1597.1956688985977,
+          "gen_tok_per_s": 51.76128997285997,
+          "prefill_s": 20.435817999999998,
+          "decode_s": 2.4535709999999997,
+          "first_call": {
+            "prompt_tok_per_s": 1602.1512021361623,
+            "gen_tok_per_s": 51.80861001986677
+          }
+        }
+      }
+    },
+    "reader_4b_2507": {
+      "quant": "Q8_0",
+      "gguf_sha256": "ae916ede1c010a26955ee8ae2e908bf8815a3f135ec860439ab924701c69d5f1",
+      "kv": "f16",
+      "ctx_size": 32768,
+      "server_ready_s": 27.180797999999868,
+      "vram": {
+        "peak_device_used_gib": 9.2822265625,
+        "baseline_device_used_gib": 0.4296875,
+        "peak_server_gib": 8.8525390625
+      },
+      "cells": {
+        "512": {
+          "prompt_tokens": 512,
+          "generated": 128,
+          "prompt_tok_per_s": 8462.53016429209,
+          "gen_tok_per_s": 135.1853369680803,
+          "prefill_s": 0.060502,
+          "decode_s": 0.939451,
+          "first_call": {
+            "prompt_tok_per_s": 7505.2404755273465,
+            "gen_tok_per_s": 135.2567481934704
+          }
+        },
+        "8192": {
+          "prompt_tokens": 8192,
+          "generated": 128,
+          "prompt_tok_per_s": 6765.813809627245,
+          "gen_tok_per_s": 114.81367638816062,
+          "prefill_s": 1.2107929999999998,
+          "decode_s": 1.1061400000000001,
+          "first_call": {
+            "prompt_tok_per_s": 6762.027320505402,
+            "gen_tok_per_s": 114.61545611987873
+          }
+        },
+        "32640": {
+          "prompt_tokens": 32640,
+          "generated": 128,
+          "prompt_tok_per_s": 3877.864380247413,
+          "gen_tok_per_s": 77.32859538390908,
+          "prefill_s": 8.417004,
+          "decode_s": 1.6423420000000002,
+          "first_call": {
+            "prompt_tok_per_s": 3891.054758370149,
+            "gen_tok_per_s": 77.39829589673239
+          }
+        }
+      }
+    }
+  },
+  "run": {
+    "git_commit": "883216e322872c14afa6c026e992bc3bf27caf08",
+    "git_dirty": false,
+    "timestamp_utc": "2026-12-01T01:28:06+00:00"
+  }
+}

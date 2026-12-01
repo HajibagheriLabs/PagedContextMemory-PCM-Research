@@ -1,0 +1,368 @@
+{
+  "tests": {
+    "T6": {
+      "per_reader": {
+        "reader_8b": {
+          "prompts": 200,
+          "segment_identical": 200,
+          "joined_identical": 200,
+          "tokens_compared": 7205129,
+          "mismatches": [],
+          "tasks": [
+            "babilong:qa1@8k",
+            "babilong:qa2@8k",
+            "babilong:qa3@8k",
+            "babilong:qa4@8k",
+            "babilong:qa5@8k",
+            "infbench:kv_retrieval@full",
+            "infbench:longbook_choice_eng@full",
+            "infbench:number_string@full",
+            "infbench:passkey@full",
+            "synth:S1@8k",
+            "synth:S2_multikey@8k",
+            "synth:S2_multivalue@8k"
+          ]
+        },
+        "reader_1p7b_gguf": {
+          "prompts": 20,
+          "segment_identical": 20,
+          "joined_identical": 20,
+          "tokens_compared": 699039,
+          "mismatches": [],
+          "tasks": [
+            "babilong:qa1@8k",
+            "babilong:qa2@8k",
+            "babilong:qa3@8k",
+            "babilong:qa4@8k",
+            "babilong:qa5@8k",
+            "infbench:kv_retrieval@full",
+            "infbench:longbook_choice_eng@full",
+            "infbench:passkey@full",
+            "synth:S1@8k",
+            "synth:S2_multikey@8k",
+            "synth:S2_multivalue@8k"
+          ]
+        },
+        "reader_4b": {
+          "prompts": 20,
+          "segment_identical": 20,
+          "joined_identical": 20,
+          "tokens_compared": 699039,
+          "mismatches": [],
+          "tasks": [
+            "babilong:qa1@8k",
+            "babilong:qa2@8k",
+            "babilong:qa3@8k",
+            "babilong:qa4@8k",
+            "babilong:qa5@8k",
+            "infbench:kv_retrieval@full",
+            "infbench:longbook_choice_eng@full",
+            "infbench:passkey@full",
+            "synth:S1@8k",
+            "synth:S2_multikey@8k",
+            "synth:S2_multivalue@8k"
+          ]
+        },
+        "reader_14b": {
+          "prompts": 20,
+          "segment_identical": 20,
+          "joined_identical": 20,
+          "tokens_compared": 699039,
+          "mismatches": [],
+          "tasks": [
+            "babilong:qa1@8k",
+            "babilong:qa2@8k",
+            "babilong:qa3@8k",
+            "babilong:qa4@8k",
+            "babilong:qa5@8k",
+            "infbench:kv_retrieval@full",
+            "infbench:longbook_choice_eng@full",
+            "infbench:passkey@full",
+            "synth:S1@8k",
+            "synth:S2_multikey@8k",
+            "synth:S2_multivalue@8k"
+          ]
+        },
+        "reader_4b_2507": {
+          "prompts": 20,
+          "segment_identical": 20,
+          "joined_identical": 20,
+          "tokens_compared": 698959,
+          "mismatches": [],
+          "tasks": [
+            "babilong:qa1@8k",
+            "babilong:qa2@8k",
+            "babilong:qa3@8k",
+            "babilong:qa4@8k",
+            "babilong:qa5@8k",
+            "infbench:kv_retrieval@full",
+            "infbench:longbook_choice_eng@full",
+            "infbench:passkey@full",
+            "synth:S1@8k",
+            "synth:S2_multikey@8k",
+            "synth:S2_multivalue@8k"
+          ]
+        }
+      },
+      "rule": "ids of each segment (prefix, context, suffix) from the HF tokenizer equal llama-server /tokenize of the same text (parse_special on, no BOS); the joined prompt is compared too",
+      "run": {
+        "git_commit": "883216e322872c14afa6c026e992bc3bf27caf08",
+        "git_dirty": false,
+        "timestamp_utc": "2026-12-01T01:19:08+00:00"
+      }
+    },
+    "T7": {
+      "reader": "reader_8b",
+      "max_new_tokens": 128,
+      "prompts": [
+        "S2_multivalue-8k-s0-0000",
+        "S2_multivalue-8k-s0-0001",
+        "S2_multikey-8k-s0-0000",
+        "S2_multikey-8k-s0-0001",
+        "babilong-qa2-8k-000",
+        "babilong-qa2-8k-001"
+      ],
+      "identical": {
+        "S2_multivalue-8k-s0-0000": true,
+        "S2_multivalue-8k-s0-0001": true,
+        "S2_multikey-8k-s0-0000": true,
+        "S2_multikey-8k-s0-0001": true,
+        "babilong-qa2-8k-000": true,
+        "babilong-qa2-8k-001": true,
+        "shared_prefix": true
+      },
+      "all_identical": true,
+      "cached_tokens_second_call": {
+        "S2_multivalue-8k-s0-0000": 8258,
+        "S2_multivalue-8k-s0-0001": 8258,
+        "S2_multikey-8k-s0-0000": 8255,
+        "S2_multikey-8k-s0-0001": 8255,
+        "babilong-qa2-8k-000": 7853,
+        "babilong-qa2-8k-001": 7750,
+        "shared_prefix": 8232
+      },
+      "new_tokens": {
+        "S2_multivalue-8k-s0-0000": {
+          "off_1": 31,
+          "off_2": 31,
+          "on_1": 31,
+          "on_2": 31
+        },
+        "S2_multivalue-8k-s0-0001": {
+          "off_1": 31,
+          "off_2": 31,
+          "on_1": 31,
+          "on_2": 31
+        },
+        "S2_multikey-8k-s0-0000": {
+          "off_1": 7,
+          "off_2": 7,
+          "on_1": 7,
+          "on_2": 7
+        },
+        "S2_multikey-8k-s0-0001": {
+          "off_1": 7,
+          "off_2": 7,
+          "on_1": 7,
+          "on_2": 7
+        },
+        "babilong-qa2-8k-000": {
+          "off_1": 7,
+          "off_2": 7,
+          "on_1": 7,
+          "on_2": 7
+        },
+        "babilong-qa2-8k-001": {
+          "off_1": 7,
+          "off_2": 7,
+          "on_1": 7,
+          "on_2": 7
+        },
+        "shared_prefix": {
+          "off_1": 20,
+          "on_after_doc": 20
+        }
+      },
+      "run": {
+        "git_commit": "883216e322872c14afa6c026e992bc3bf27caf08",
+        "git_dirty": false,
+        "timestamp_utc": "2026-12-01T01:20:15+00:00"
+      }
+    },
+    "T8": {
+      "reader": "reader_8b",
+      "kv": "f16",
+      "example": "babilong-qa1-32k-000",
+      "prompt_tokens": 31428,
+      "prediction": "The most recent location of Mary is bathroom.",
+      "answers": [
+        "bathroom"
+      ],
+      "stop": "stop_id",
+      "timings": {
+        "prompt_tokens": 31428,
+        "new_tokens": 9,
+        "prefill_s": 10.588834,
+        "decode_s": 0.165066,
+        "total_s": 10.78603679999992,
+        "prompt_n": 31428,
+        "cached_tokens": 0,
+        "prompt_tok_per_s": 2968.032174269613,
+        "gen_tok_per_s": 54.523645087419574
+      },
+      "vram": {
+        "peak_device_used_gib": 12.826171875,
+        "baseline_device_used_gib": 0.431640625,
+        "peak_server_gib": 12.39453125
+      },
+      "server_ready_s": 4.087121400000115,
+      "run": {
+        "git_commit": "883216e322872c14afa6c026e992bc3bf27caf08",
+        "git_dirty": false,
+        "timestamp_utc": "2026-12-01T01:20:32+00:00"
+      }
+    },
+    "T9": {
+      "reader": "reader_8b",
+      "kv": "q8_0",
+      "example": "S1-128k-s0-0000",
+      "prompt_tokens": 100000,
+      "yarn_factor": 3.1,
+      "ctx_size": 101580,
+      "command_args": [
+        "-m",
+        "C:\\Users\\Hadi\\hf\\gguf\\Qwen3-8B\\Qwen3-8B-Q8_0.gguf",
+        "-c",
+        "101580",
+        "-ngl",
+        "all",
+        "--fit",
+        "off",
+        "-fa",
+        "on",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0",
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-cram",
+        "0",
+        "--seed",
+        "0",
+        "--no-context-shift",
+        "--no-webui",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "52614",
+        "-lv",
+        "4",
+        "--log-file",
+        "C:\\Users\\Hadi\\Desktop\\Transformer-Evaluation\\logs\\D0_setup\\llama-server-reader_8b-20261201-045034-52614.log",
+        "--rope-scaling",
+        "yarn",
+        "--rope-scale",
+        "3.1",
+        "--yarn-orig-ctx",
+        "32768"
+      ],
+      "log_lines": [
+        "0.00.274.598 I llama_model_loader: - kv  12:                       qwen3.rope.freq_base f32              = 1000000.000000",
+        "0.00.562.377 I print_info: n_ctx_train           = 40960",
+        "0.00.562.433 I print_info: rope type             = 2",
+        "0.00.562.433 I print_info: rope scaling          = linear",
+        "0.00.562.435 I print_info: freq_scale_train      = 1",
+        "0.00.562.436 I print_info: n_ctx_orig_yarn       = 40960",
+        "0.00.562.436 I print_info: rope_yarn_log_mul     = 0.0000",
+        "0.00.562.437 I print_info: rope_finetuned        = unknown",
+        "0.03.713.892 I llama_context: n_ctx                 = 101632",
+        "0.03.713.892 I llama_context: n_ctx_seq             = 101632",
+        "0.03.713.900 I llama_context: freq_scale            = 0.322581",
+        "0.03.713.902 W llama_context: n_ctx_seq (101632) > n_ctx_train (40960) -- possible training context overflow",
+        "0.03.975.195 I llama_init_from_model: custom YaRN scaling detected, re-adjusting n_ctx_train(40960)...",
+        "0.03.975.199 I llama_init_from_model: n_ctx_train adjusted to 101580",
+        "0.04.094.635 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 101580, kv_unified = 'false'",
+        "0.04.094.660 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 101580",
+        "0.04.646.970 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 101580, n_keep = 0, task.n_tokens = 100000",
+        "0.00.274.598 I llama_model_loader: - kv  12:                       qwen3.rope.freq_base f32              = 1000000.000000",
+        "0.00.562.377 I print_info: n_ctx_train           = 40960",
+        "0.00.562.433 I print_info: rope type             = 2",
+        "0.00.562.433 I print_info: rope scaling          = linear",
+        "0.00.562.435 I print_info: freq_scale_train      = 1",
+        "0.00.562.436 I print_info: n_ctx_orig_yarn       = 40960",
+        "0.00.562.436 I print_info: rope_yarn_log_mul     = 0.0000",
+        "0.00.562.437 I print_info: rope_finetuned        = unknown",
+        "0.03.713.892 I llama_context: n_ctx                 = 101632",
+        "0.03.713.892 I llama_context: n_ctx_seq             = 101632",
+        "0.03.713.900 I llama_context: freq_scale            = 0.322581",
+        "0.03.713.902 W llama_context: n_ctx_seq (101632) > n_ctx_train (40960) -- possible training context overflow",
+        "0.03.975.195 I llama_init_from_model: custom YaRN scaling detected, re-adjusting n_ctx_train(40960)...",
+        "0.03.975.199 I llama_init_from_model: n_ctx_train adjusted to 101580",
+        "0.04.094.635 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 101580, kv_unified = 'false'",
+        "0.04.094.660 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 101580",
+        "0.04.646.970 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 101580, n_keep = 0, task.n_tokens = 100000"
+      ],
+      "freq_scale": [
+        0.322581,
+        0.322581
+      ],
+      "prediction": "2283060",
+      "answers": [
+        "2283060"
+      ],
+      "needle_in_prompt": true,
+      "stop": "stop_id",
+      "timings": {
+        "prompt_tokens": 100000,
+        "new_tokens": 7,
+        "prefill_s": 67.930244,
+        "decode_s": 0.31394900000000003,
+        "total_s": 68.36109439999996,
+        "prompt_n": 100000,
+        "cached_tokens": 0,
+        "prompt_tok_per_s": 1472.0983484175324,
+        "gen_tok_per_s": 22.29661505531153
+      },
+      "vram": {
+        "peak_device_used_gib": 16.134765625,
+        "baseline_device_used_gib": 0.4365234375,
+        "peak_server_gib": 15.6982421875
+      },
+      "run": {
+        "git_commit": "883216e322872c14afa6c026e992bc3bf27caf08",
+        "git_dirty": false,
+        "timestamp_utc": "2026-12-01T01:21:47+00:00"
+      }
+    },
+    "T10": {
+      "file": "results/D0_setup/throughput.json",
+      "readers": [
+        "reader_1p7b_gguf",
+        "reader_1p7b_q8",
+        "reader_4b",
+        "reader_8b",
+        "reader_14b",
+        "reader_4b_2507"
+      ],
+      "run": {
+        "git_commit": "883216e322872c14afa6c026e992bc3bf27caf08",
+        "git_dirty": false,
+        "timestamp_utc": "2026-12-01T01:28:06+00:00"
+      }
+    }
+  },
+  "llamacpp": {
+    "tag": "b11681",
+    "commit": "5e03a1ff450cae37a774684de55d14fb48b1f90b",
+    "version": "0.7.0-dev (build 11681, commit 5e03a1ff4)",
+    "build": "prebuilt Windows x64, CUDA 12.4 (release assets llama-b11681-bin-win-cuda-12.4-x64.zip + cudart 12.4)",
+    "dir": "third_party/llama.cpp/b11681",
+    "source_dir": "third_party/llama.cpp/b11681-src/llama.cpp-b11681",
+    "all_quants": null
+  }
+}

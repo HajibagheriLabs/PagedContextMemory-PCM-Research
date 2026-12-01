@@ -1,0 +1,1073 @@
+{
+  "tokenizer": "Qwen3 (reader_8b; shared by every Qwen3 reader)",
+  "env": {
+    "timestamp_utc": "2026-12-01T01:29:49+00:00",
+    "git_commit": "883216e322872c14afa6c026e992bc3bf27caf08",
+    "git_dirty": false,
+    "python": "3.11.15",
+    "platform": "Windows-10-10.0.19044-SP0",
+    "packages": {
+      "torch": "2.14.1+cu126",
+      "transformers": "5.19.0",
+      "accelerate": "1.14.0",
+      "datasets": "5.0.0",
+      "huggingface_hub": "1.33.0",
+      "sentence-transformers": "5.6.0",
+      "peft": "0.19.1",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.0.6",
+      "pyarrow": "26.0.0",
+      "spacy": "3.8.18",
+      "en-core-web-sm": "3.8.0"
+    },
+    "cuda_build": "12.6",
+    "ram_total_gib": 15.85,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "vram_total_gib": 24.0
+      }
+    ]
+  },
+  "lcb": {
+    "repo": "Steefano/LCB",
+    "revision": "989d5eff750d65a72c522e47f8f745ef2e22906b",
+    "files": {
+      "LongCodeQA.zip": 138448454,
+      "LongSWE_Bench.zip": 168170220
+    },
+    "long_code_qa": {
+      "32K": {
+        "file": "LQA/32K.json",
+        "bytes_uncompressed": 19181798,
+        "items": 113,
+        "fields": [
+          "correct_letter",
+          "is_hard",
+          "prompt",
+          "prompt_goal",
+          "question",
+          "repo",
+          "repo_text"
+        ],
+        "prompt_composed_as_goal_repo_question": 113,
+        "joiners": {
+          "'\\nRepository: '": 113,
+          "'\\nQuestion: '": 113
+        },
+        "options_per_question": {
+          "4": 113
+        },
+        "correct_letter": {
+          "A": 32,
+          "B": 18,
+          "C": 25,
+          "D": 38
+        },
+        "repositories": 27,
+        "top_repositories": {
+          "micheles/decorator": 25,
+          "litl/backoff": 15,
+          "pallets/itsdangerous": 6,
+          "pexpect/ptyprocess": 6,
+          "agronholm/exceptiongroup": 5,
+          "theskumar/python-dotenv": 5,
+          "tkem/cachetools": 4,
+          "annotated-types/annotated-types": 4
+        },
+        "prompt_chars": {
+          "n": 113,
+          "min": 11827,
+          "p10": 51181,
+          "median": 89120,
+          "p90": 110247,
+          "max": 136107,
+          "mean": 80598.1
+        },
+        "prompt_qwen3_tokens": {
+          "n": 113,
+          "min": 2947,
+          "p10": 12510,
+          "median": 22805,
+          "p90": 26916,
+          "max": 32690,
+          "mean": 20247.9
+        },
+        "question_qwen3_tokens": {
+          "n": 113,
+          "min": 38,
+          "p10": 54,
+          "median": 96,
+          "p90": 128,
+          "max": 143,
+          "mean": 94.2
+        },
+        "is_hard_values": {
+          "str": 113
+        },
+        "is_hard_example_tail": "ot be certain of the correct answer.\n\nTherefore, the question requires a detailed, up-to-date understanding of the repository, specifically the changes or behavior in version 3.0.0 of MarkupSafe.\n\nYes",
+        "example": {
+          "repo": "pallets/markupsafe",
+          "question": "Question:\nWhat is the expected behavior of the `html.escape` function when applied to a MarkupSafe `Markup` object in MarkupSafe version 3.0.0?\nA) It correctly escapes the special characters as in previous versions of MarkupSafe.\nB) It behaves the same as `markupsafe.escape`.\nC) It throws an error when provided with a `Markup` object.\nD) It double escapes the special characters, resulting in an incorrect output when the input is a `Markup` object.\n",
+          "correct_letter": "D",
+          "prompt_goal": "You are going to be provided the content of a\nrepository and a question about it. Provide the answer to the question by\nstating ONLY the letter associated to the question."
+        },
+        "seconds": 6.2
+      },
+      "64K": {
+        "file": "LQA/64K.json",
+        "bytes_uncompressed": 31998101,
+        "items": 76,
+        "fields": [
+          "correct_letter",
+          "is_hard",
+          "prompt",
+          "prompt_goal",
+          "question",
+          "repo",
+          "repo_text"
+        ],
+        "prompt_composed_as_goal_repo_question": 76,
+        "joiners": {
+          "'\\nRepository: '": 76,
+          "'\\nQuestion: '": 76
+        },
+        "options_per_question": {
+          "4": 76
+        },
+        "correct_letter": {
+          "A": 19,
+          "B": 19,
+          "C": 22,
+          "D": 16
+        },
+        "repositories": 16,
+        "top_repositories": {
+          "python-hyper/h11": 12,
+          "requests/toolbelt": 11,
+          "requests/requests-oauthlib": 10,
+          "msgpack/msgpack-python": 10,
+          "jaraco/keyring": 6,
+          "aio-libs/propcache": 5,
+          "gitpython-developers/gitdb": 5,
+          "fsspec/s3fs": 3
+        },
+        "prompt_chars": {
+          "n": 76,
+          "min": 119165,
+          "p10": 137030,
+          "median": 211986.5,
+          "p90": 268524,
+          "max": 269966,
+          "mean": 201071.1
+        },
+        "prompt_qwen3_tokens": {
+          "n": 76,
+          "min": 31329,
+          "p10": 35295,
+          "median": 49594.0,
+          "p90": 65557,
+          "max": 76701,
+          "mean": 50708.9
+        },
+        "question_qwen3_tokens": {
+          "n": 76,
+          "min": 36,
+          "p10": 58,
+          "median": 97.0,
+          "p90": 132,
+          "max": 149,
+          "mean": 95.0
+        },
+        "is_hard_values": {
+          "str": 76
+        },
+        "is_hard_example_tail": "g, and the most accurate answer involves understanding the specific anecdote or reasoning behind the name, it is likely that repository-specific knowledge is needed to confirm the correct answer.\n\nYes",
+        "example": {
+          "repo": "benjaminp/six",
+          "question": "Question:\nWhy is the tool named 'six'?\nA) The tool is named 'six' because it supports compatibility between Python 2 and 3, which are two major Python versions.\nB) The tool 'six' was named after the six most common Python modules it handles.\nC) The name 'six' comes from the fact that 2*3 equals 6, and multiplication is considered more powerful than addition, plus 'five' was already taken by another project.\nD) The name 'six' refers to the six developers who originally created the tool.\n",
+          "correct_letter": "C",
+          "prompt_goal": "You are going to be provided the content of a\nrepository and a question about it. Provide the answer to the question by\nstating ONLY the letter associated to the question."
+        },
+        "seconds": 11.1
+      },
+      "128K": {
+        "file": "LQA/128K.json",
+        "bytes_uncompressed": 66899588,
+        "items": 92,
+        "fields": [
+          "correct_letter",
+          "is_hard",
+          "prompt",
+          "prompt_goal",
+          "question",
+          "repo",
+          "repo_text"
+        ],
+        "prompt_composed_as_goal_repo_question": 92,
+        "joiners": {
+          "'\\nRepository: '": 92,
+          "'\\nQuestion: '": 92
+        },
+        "options_per_question": {
+          "4": 92
+        },
+        "correct_letter": {
+          "A": 19,
+          "B": 22,
+          "C": 21,
+          "D": 30
+        },
+        "repositories": 20,
+        "top_repositories": {
+          "sdispater/tomlkit": 19,
+          "yaml/pyyaml": 17,
+          "dateutil/dateutil": 9,
+          "sybrenstuvel/python-rsa": 9,
+          "python-jsonschema/jsonschema": 7,
+          "encode/httpx": 5,
+          "aio-libs/yarl": 3,
+          "more-itertools/more-itertools": 3
+        },
+        "prompt_chars": {
+          "n": 92,
+          "min": 206178,
+          "p10": 215576,
+          "median": 354529.0,
+          "p90": 491503,
+          "max": 537828,
+          "mean": 345335.3
+        },
+        "prompt_qwen3_tokens": {
+          "n": 92,
+          "min": 70919,
+          "p10": 76256,
+          "median": 90391.0,
+          "p90": 128001,
+          "max": 133391,
+          "mean": 93295.1
+        },
+        "question_qwen3_tokens": {
+          "n": 92,
+          "min": 46,
+          "p10": 63,
+          "median": 103.5,
+          "p90": 137,
+          "max": 204,
+          "mean": 101.8
+        },
+        "is_hard_values": {
+          "str": 92
+        },
+        "is_hard_example_tail": "der functionality.\n\nTherefore, to accurately answer the question about the intended use of `utils.iana_name()`, one would need to consult the `charset_normalizer` repository or its documentation.\n\nYes",
+        "example": {
+          "repo": "jawah/charset_normalizer",
+          "question": "Question:\nWhat is the intended use of the `utils.iana_name()` function in the charset_normalizer library?\nA) To replace spaces in character encoding names with underscores.\nB) To convert character encoding names to uppercase.\nC) To correctly return the IANA standardized name of character encodings for use in HTTP headers.\nD) To return the Python normalized name of character encodings rather than the IANA standardized name.\n",
+          "correct_letter": "D",
+          "prompt_goal": "You are going to be provided the content of a\nrepository and a question about it. Provide the answer to the question by\nstating ONLY the letter associated to the question."
+        },
+        "seconds": 24.1
+      },
+      "256K": {
+        "file": "LQA/256K.json",
+        "bytes_uncompressed": 93804067,
+        "items": 65,
+        "fields": [
+          "correct_letter",
+          "is_hard",
+          "prompt",
+          "prompt_goal",
+          "question",
+          "repo",
+          "repo_text"
+        ],
+        "prompt_composed_as_goal_repo_question": 65,
+        "joiners": {
+          "'\\nRepository: '": 65,
+          "'\\nQuestion: '": 65
+        },
+        "options_per_question": {
+          "4": 65
+        },
+        "correct_letter": {
+          "A": 13,
+          "B": 17,
+          "C": 19,
+          "D": 16
+        },
+        "repositories": 15,
+        "top_repositories": {
+          "pallets/click": 14,
+          "oauthlib/oauthlib": 10,
+          "pypa/distlib": 8,
+          "kjd/idna": 5,
+          "wbond/asn1crypto": 5,
+          "paramiko/paramiko": 5,
+          "pallets/flask": 4,
+          "AzureAD/microsoft-authentication-library-for-python": 4
+        },
+        "prompt_chars": {
+          "n": 65,
+          "min": 374212,
+          "p10": 524026,
+          "median": 654656,
+          "p90": 910382,
+          "max": 975740,
+          "mean": 689734.4
+        },
+        "prompt_qwen3_tokens": {
+          "n": 65,
+          "min": 134971,
+          "p10": 157662,
+          "median": 170726,
+          "p90": 211018,
+          "max": 244534,
+          "mean": 176929.8
+        },
+        "question_qwen3_tokens": {
+          "n": 65,
+          "min": 43,
+          "p10": 52,
+          "median": 92,
+          "p90": 114,
+          "max": 128,
+          "mean": 88.3
+        },
+        "is_hard_values": {
+          "str": 65
+        },
+        "is_hard_example_tail": "itory.\n\nTherefore, answering this question accurately requires a detailed, up-to-date understanding of the repository, particularly how it implements the `uts46` parameter in relation to UTS #46.\n\nYes",
+        "example": {
+          "repo": "kjd/idna",
+          "question": "Question:\nWhat is the effect of setting `uts46=True` in the idna library?\nA) It makes the library automatically compatible with the latest Unicode standard, including support for emojis.\nB) It applies the full Unicode IDNA Compatibility Processing outlined by UTS #46.\nC) It applies only the preprocessing for IDNA2008 (section 4.4 of UTS #46) while still enforcing IDNA-2008 restrictions.\nD) It removes all restrictions imposed by IDNA-2008 and allows any Unicode character.\n",
+          "correct_letter": "C",
+          "prompt_goal": "You are going to be provided the content of a\nrepository and a question about it. Provide the answer to the question by\nstating ONLY the letter associated to the question."
+        },
+        "seconds": 35.3
+      },
+      "512K": {
+        "file": "LQA/512K.json",
+        "bytes_uncompressed": 150792144,
+        "items": 47,
+        "fields": [
+          "correct_letter",
+          "is_hard",
+          "prompt",
+          "prompt_goal",
+          "question",
+          "repo",
+          "repo_text"
+        ],
+        "prompt_composed_as_goal_repo_question": 47,
+        "joiners": {
+          "'\\nRepository: '": 47,
+          "'\\nQuestion: '": 47
+        },
+        "options_per_question": {
+          "4": 47
+        },
+        "correct_letter": {
+          "A": 16,
+          "B": 13,
+          "C": 4,
+          "D": 14
+        },
+        "repositories": 11,
+        "top_repositories": {
+          "sqlalchemy/alembic": 21,
+          "psycopg/psycopg2": 7,
+          "googleapis/python-bigquery": 5,
+          "gitpython-developers/GitPython": 3,
+          "urllib3/urllib3": 2,
+          "giampaolo/psutil": 2,
+          "pallets/werkzeug": 2,
+          "googleapis/python-storage": 2
+        },
+        "prompt_chars": {
+          "n": 47,
+          "min": 982418,
+          "p10": 1225777,
+          "median": 1546623,
+          "p90": 2007446,
+          "max": 2007753,
+          "mean": 1539240.6
+        },
+        "prompt_qwen3_tokens": {
+          "n": 47,
+          "min": 259757,
+          "p10": 307882,
+          "median": 359564,
+          "p90": 488195,
+          "max": 562520,
+          "mean": 384093.0
+        },
+        "question_qwen3_tokens": {
+          "n": 47,
+          "min": 40,
+          "p10": 53,
+          "median": 105,
+          "p90": 138,
+          "max": 157,
+          "mean": 99.6
+        },
+        "is_hard_values": {
+          "str": 47
+        },
+        "is_hard_example_tail": " is not possible to definitively state which library is responsible for the 'OverwhelmedTraffic' exception.\n\nTherefore, an accurate answer to this question requires repository-specific knowledge.\n\nYes",
+        "example": {
+          "repo": "urllib3/urllib3",
+          "question": "Question:\nWhich library is responsible for the 'OverwhelmedTraffic' exception in the given code example?\nA) niquests\nB) requests\nC) http.client\nD) urllib3\n",
+          "correct_letter": "A",
+          "prompt_goal": "You are going to be provided the content of a\nrepository and a question about it. Provide the answer to the question by\nstating ONLY the letter associated to the question."
+        },
+        "seconds": 59.7
+      },
+      "1M": {
+        "file": "LQA/1M.json",
+        "bytes_uncompressed": 265566008,
+        "items": 50,
+        "fields": [
+          "correct_letter",
+          "is_hard",
+          "prompt",
+          "prompt_goal",
+          "question",
+          "repo",
+          "repo_text"
+        ],
+        "prompt_composed_as_goal_repo_question": 50,
+        "joiners": {
+          "'\\nRepository: '": 50,
+          "'\\nQuestion: '": 50
+        },
+        "options_per_question": {
+          "4": 50
+        },
+        "correct_letter": {
+          "A": 12,
+          "B": 17,
+          "C": 10,
+          "D": 11
+        },
+        "repositories": 9,
+        "top_repositories": {
+          "rapidfuzz/RapidFuzz": 16,
+          "indygreg/PyOxidizer": 14,
+          "pydantic/pydantic": 7,
+          "stub42/pytz": 4,
+          "psf/requests": 2,
+          "python-cffi/cffi": 2,
+          "nedbat/coveragepy": 2,
+          "chardet/chardet": 2
+        },
+        "prompt_chars": {
+          "n": 50,
+          "min": 1250135,
+          "p10": 1785925,
+          "median": 2056865.5,
+          "p90": 3691644,
+          "max": 3691767,
+          "mean": 2546067.2
+        },
+        "prompt_qwen3_tokens": {
+          "n": 50,
+          "min": 552177,
+          "p10": 700530,
+          "median": 875351.0,
+          "p90": 974031,
+          "max": 974049,
+          "mean": 867545.6
+        },
+        "question_qwen3_tokens": {
+          "n": 50,
+          "min": 45,
+          "p10": 76,
+          "median": 96.5,
+          "p90": 128,
+          "max": 169,
+          "mean": 100.2
+        },
+        "is_hard_values": {
+          "str": 50
+        },
+        "is_hard_example_tail": "ld require checking the latest documentation or repository updates. This is because the question hints at potential changes or specific details that may not be covered by general knowledge alone.\n\nYes",
+        "example": {
+          "repo": "psf/requests",
+          "question": "Question:\nWhich exceptions are actually raised by the `requests` library for invalid URLs, as per the updated documentation?\nA) `URLRequired`, `InvalidURL`, and `MissingSchema`\nB) `URLRequired`, `MissingSchema`, and `InvalidSchema`\nC) `InvalidSchema`, `InvalidURL`, and `URLRequired`\nD) `MissingSchema`, `InvalidSchema`, and `InvalidURL`\n",
+          "correct_letter": "D",
+          "prompt_goal": "You are going to be provided the content of a\nrepository and a question about it. Provide the answer to the question by\nstating ONLY the letter associated to the question."
+        },
+        "seconds": 132.8
+      }
+    },
+    "long_swe_bench": {
+      "1M": {
+        "rows": 100,
+        "columns": [
+          "instance_id",
+          "num_files",
+          "retrieval_strategy",
+          "text",
+          "repo",
+          "base_commit",
+          "problem_statement",
+          "hints_text",
+          "created_at",
+          "patch",
+          "test_patch",
+          "version",
+          "FAIL_TO_PASS",
+          "PASS_TO_PASS",
+          "environment_setup_commit",
+          "num_tokens"
+        ],
+        "num_tokens_o200k": {
+          "n": 100,
+          "min": 519674,
+          "p10": 568947,
+          "median": 726041.0,
+          "p90": 955158,
+          "max": 986692,
+          "mean": 743013.1
+        }
+      },
+      "512K": {
+        "rows": 100,
+        "columns": [
+          "instance_id",
+          "num_files",
+          "retrieval_strategy",
+          "text",
+          "repo",
+          "base_commit",
+          "problem_statement",
+          "hints_text",
+          "created_at",
+          "patch",
+          "test_patch",
+          "version",
+          "FAIL_TO_PASS",
+          "PASS_TO_PASS",
+          "environment_setup_commit",
+          "num_tokens"
+        ],
+        "num_tokens_o200k": {
+          "n": 100,
+          "min": 260993,
+          "p10": 285659,
+          "median": 370836.0,
+          "p90": 481518,
+          "max": 507487,
+          "mean": 378937.1
+        }
+      },
+      "128K": {
+        "rows": 100,
+        "columns": [
+          "instance_id",
+          "num_files",
+          "retrieval_strategy",
+          "text",
+          "repo",
+          "base_commit",
+          "problem_statement",
+          "hints_text",
+          "created_at",
+          "patch",
+          "test_patch",
+          "version",
+          "FAIL_TO_PASS",
+          "PASS_TO_PASS",
+          "environment_setup_commit",
+          "num_tokens"
+        ],
+        "num_tokens_o200k": {
+          "n": 100,
+          "min": 64707,
+          "p10": 74273,
+          "median": 101353.0,
+          "p90": 122577,
+          "max": 127250,
+          "mean": 99541.2
+        }
+      },
+      "32K": {
+        "rows": 100,
+        "columns": [
+          "instance_id",
+          "num_files",
+          "retrieval_strategy",
+          "text",
+          "repo",
+          "base_commit",
+          "problem_statement",
+          "hints_text",
+          "created_at",
+          "patch",
+          "test_patch",
+          "version",
+          "FAIL_TO_PASS",
+          "PASS_TO_PASS",
+          "environment_setup_commit",
+          "num_tokens"
+        ],
+        "num_tokens_o200k": {
+          "n": 100,
+          "min": 2246,
+          "p10": 5231,
+          "median": 17579.5,
+          "p90": 28663,
+          "max": 31930,
+          "mean": 16814.1
+        }
+      },
+      "256K": {
+        "rows": 100,
+        "columns": [
+          "instance_id",
+          "num_files",
+          "retrieval_strategy",
+          "text",
+          "repo",
+          "base_commit",
+          "problem_statement",
+          "hints_text",
+          "created_at",
+          "patch",
+          "test_patch",
+          "version",
+          "FAIL_TO_PASS",
+          "PASS_TO_PASS",
+          "environment_setup_commit",
+          "num_tokens"
+        ],
+        "num_tokens_o200k": {
+          "n": 100,
+          "min": 128877,
+          "p10": 138318,
+          "median": 188446.0,
+          "p90": 243013,
+          "max": 254100,
+          "mean": 188979.8
+        }
+      },
+      "64K": {
+        "rows": 100,
+        "columns": [
+          "instance_id",
+          "num_files",
+          "retrieval_strategy",
+          "text",
+          "repo",
+          "base_commit",
+          "problem_statement",
+          "hints_text",
+          "created_at",
+          "patch",
+          "test_patch",
+          "version",
+          "FAIL_TO_PASS",
+          "PASS_TO_PASS",
+          "environment_setup_commit",
+          "num_tokens"
+        ],
+        "num_tokens_o200k": {
+          "n": 100,
+          "min": 32116,
+          "p10": 36308,
+          "median": 47362.0,
+          "p90": 61206,
+          "max": 63911,
+          "mean": 47538.8
+        }
+      }
+    },
+    "tokenizer_behind_lengths": "The bucket names count tokens with tiktoken's o200k_base encoding (third_party/long-code-bench at c4039249, src/long_code_bench/data/count_tokens.py: count_repo_tokens and count_tokens). Qwen3 token counts are measured here."
+  },
+  "infbench_code": {
+    "repo": "xinrongzhang2022/InfiniteBench",
+    "revision": "90f0394333616266d9fe85824ceaf505093cbaa5",
+    "code_debug": {
+      "file": "code_debug.jsonl",
+      "bytes": 199894374,
+      "rows": 394,
+      "fields": [
+        "answer",
+        "context",
+        "id",
+        "input",
+        "options"
+      ],
+      "options_per_row": {
+        "4": 394
+      },
+      "answer_form": {
+        "list[1]": 394
+      },
+      "context_chars": {
+        "n": 394,
+        "min": 234573,
+        "p10": 319028,
+        "median": 430756.0,
+        "p90": 699680,
+        "max": 848224,
+        "mean": 485370.0
+      },
+      "context_qwen3_tokens": {
+        "n": 394,
+        "min": 75371,
+        "p10": 81103,
+        "median": 110971.5,
+        "p90": 178163,
+        "max": 202537,
+        "mean": 119298.2
+      },
+      "distinct_inputs": 1,
+      "example": {
+        "id": 0,
+        "context": "Package: pyarmor\n\nFile: pyarmor/cli/core/features.py\n#! /usr/bin/env python\n# -*- coding: utf-8 -*-\n#\n#############################################################\n#                                                           #\n#      Copyright @ 2023 -  Dashingsoft corp.                #\n#      All rights reserved.                                 #\n#                                                 ",
+        "input": "Which funtion has deliberate error?",
+        "answer": [
+          "repack_carchive"
+        ],
+        "options": [
+          "Resource.pkgname",
+          "repack_carchive",
+          "cmd_gen",
+          "_init"
+        ]
+      }
+    },
+    "code_run": {
+      "file": "code_run.jsonl",
+      "bytes": 83354486,
+      "rows": 400,
+      "fields": [
+        "answer",
+        "context",
+        "id",
+        "input",
+        "options"
+      ],
+      "options_per_row": {
+        "0": 400
+      },
+      "answer_form": {
+        "list[1]": 400
+      },
+      "context_chars": {
+        "n": 400,
+        "min": 181445,
+        "p10": 181591,
+        "median": 198195.0,
+        "p90": 201959,
+        "max": 202143,
+        "mean": 194978.2
+      },
+      "context_qwen3_tokens": {
+        "n": 400,
+        "min": 84728,
+        "p10": 84865,
+        "median": 95570.0,
+        "p90": 98099,
+        "max": 98279,
+        "mean": 93415.2
+      },
+      "distinct_inputs": 399,
+      "example": {
+        "id": 0,
+        "context": "\nHere is the content of functions_module.py:\n\ndef func_2(x):\n    return func_8226(x) - 1\n\ndef func_3(x):\n    return func_6757(x)\n\ndef func_4(x):\n    return func_3576(x)\n\ndef func_5(x):\n    return func_4900(x) - 6\n\ndef func_8(x):\n    return x + 12\n\ndef func_10(x):\n    return x + 8\n\ndef func_14(x):\n    return x - 1\n\ndef func_17(x):\n    return func_8507(x) + 10\n\ndef func_19(x):\n    return func_927(x)",
+        "input": "Please give me the exact number of the return value of func_6351(2). Your response should end with the sentence 'The return value is:'.",
+        "answer": [
+          4
+        ],
+        "options": []
+      }
+    }
+  },
+  "babilong_long": {
+    "repo": "RMT-team/babilong",
+    "lengths": {
+      "512k": {
+        "qa1": {
+          "bytes": 204728302,
+          "rows": 100,
+          "fields": [
+            "input",
+            "question",
+            "target"
+          ],
+          "input_chars": {
+            "n": 100,
+            "min": 1720679,
+            "p10": 1914007,
+            "median": 2026213.0,
+            "p90": 2072622,
+            "max": 2118752,
+            "mean": 2002245.1
+          },
+          "input_qwen3_tokens_first_rows": {
+            "n": 10,
+            "min": 488323,
+            "p10": 494743,
+            "median": 499841.0,
+            "p90": 503460,
+            "max": 503460,
+            "mean": 498830.3
+          }
+        },
+        "qa2": {
+          "bytes": 205882273,
+          "rows": 100,
+          "fields": [
+            "input",
+            "question",
+            "target"
+          ],
+          "input_chars": {
+            "n": 100,
+            "min": 1754119,
+            "p10": 1953847,
+            "median": 2031893.0,
+            "p90": 2075522,
+            "max": 2114036,
+            "mean": 2013243.3
+          },
+          "input_qwen3_tokens_first_rows": {
+            "n": 10,
+            "min": 485868,
+            "p10": 490380,
+            "median": 495469.0,
+            "p90": 505254,
+            "max": 505254,
+            "mean": 495672.1
+          }
+        },
+        "qa3": {
+          "bytes": 205594742,
+          "rows": 100,
+          "fields": [
+            "input",
+            "question",
+            "target"
+          ],
+          "input_chars": {
+            "n": 100,
+            "min": 1737418,
+            "p10": 1918219,
+            "median": 2027097.0,
+            "p90": 2082449,
+            "max": 2108094,
+            "mean": 2011585.2
+          },
+          "input_qwen3_tokens_first_rows": {
+            "n": 10,
+            "min": 488335,
+            "p10": 490953,
+            "median": 498683.0,
+            "p90": 505284,
+            "max": 505284,
+            "mean": 497260.2
+          }
+        },
+        "qa4": {
+          "bytes": 205495809,
+          "rows": 100,
+          "fields": [
+            "input",
+            "question",
+            "target"
+          ],
+          "input_chars": {
+            "n": 100,
+            "min": 1766621,
+            "p10": 1902168,
+            "median": 2036630.5,
+            "p90": 2093228,
+            "max": 2104139,
+            "mean": 2012337.7
+          },
+          "input_qwen3_tokens_first_rows": {
+            "n": 10,
+            "min": 489308,
+            "p10": 491162,
+            "median": 497974.0,
+            "p90": 507240,
+            "max": 507240,
+            "mean": 497872.3
+          }
+        },
+        "qa5": {
+          "bytes": 206546003,
+          "rows": 100,
+          "fields": [
+            "input",
+            "question",
+            "target"
+          ],
+          "input_chars": {
+            "n": 100,
+            "min": 1804085,
+            "p10": 1964441,
+            "median": 2029888.5,
+            "p90": 2088761,
+            "max": 2119015,
+            "mean": 2021540.2
+          },
+          "input_qwen3_tokens_first_rows": {
+            "n": 10,
+            "min": 493181,
+            "p10": 493872,
+            "median": 501100.0,
+            "p90": 503093,
+            "max": 503093,
+            "mean": 499441.6
+          }
+        }
+      },
+      "1M": {
+        "qa1": {
+          "bytes": 401066927,
+          "rows": 100,
+          "fields": [
+            "input",
+            "question",
+            "target"
+          ],
+          "input_chars": {
+            "n": 100,
+            "min": 3471541,
+            "p10": 3749810,
+            "median": 3952910.5,
+            "p90": 4043973,
+            "max": 4097655,
+            "mean": 3925664.9
+          },
+          "input_qwen3_tokens_first_rows": {
+            "n": 10,
+            "min": 956557,
+            "p10": 965263,
+            "median": 975407.5,
+            "p90": 990822,
+            "max": 990822,
+            "mean": 972597.7
+          }
+        },
+        "qa2": {
+          "bytes": 400992826,
+          "rows": 100,
+          "fields": [
+            "input",
+            "question",
+            "target"
+          ],
+          "input_chars": {
+            "n": 100,
+            "min": 3666685,
+            "p10": 3750007,
+            "median": 3953710.0,
+            "p90": 4038771,
+            "max": 4077837,
+            "mean": 3925328.9
+          },
+          "input_qwen3_tokens_first_rows": {
+            "n": 10,
+            "min": 956173,
+            "p10": 969264,
+            "median": 977341.5,
+            "p90": 984064,
+            "max": 984064,
+            "mean": 975291.8
+          }
+        },
+        "qa3": {
+          "bytes": 401334609,
+          "rows": 100,
+          "fields": [
+            "input",
+            "question",
+            "target"
+          ],
+          "input_chars": {
+            "n": 100,
+            "min": 3710330,
+            "p10": 3794101,
+            "median": 3957767.0,
+            "p90": 4022418,
+            "max": 4091295,
+            "mean": 3929680.8
+          },
+          "input_qwen3_tokens_first_rows": {
+            "n": 10,
+            "min": 961591,
+            "p10": 972577,
+            "median": 979195.5,
+            "p90": 985181,
+            "max": 985181,
+            "mean": 977388.5
+          }
+        },
+        "qa4": {
+          "bytes": 400990490,
+          "rows": 100,
+          "fields": [
+            "input",
+            "question",
+            "target"
+          ],
+          "input_chars": {
+            "n": 100,
+            "min": 3525183,
+            "p10": 3758382,
+            "median": 3963522.5,
+            "p90": 4027821,
+            "max": 4095942,
+            "mean": 3927508.9
+          },
+          "input_qwen3_tokens_first_rows": {
+            "n": 10,
+            "min": 947906,
+            "p10": 962407,
+            "median": 974776.5,
+            "p90": 983533,
+            "max": 983533,
+            "mean": 972180.3
+          }
+        },
+        "qa5": {
+          "bytes": 399860133,
+          "rows": 100,
+          "fields": [
+            "input",
+            "question",
+            "target"
+          ],
+          "input_chars": {
+            "n": 100,
+            "min": 3517194,
+            "p10": 3725161,
+            "median": 3958838.0,
+            "p90": 4039256,
+            "max": 4082911,
+            "mean": 3914376.8
+          },
+          "input_qwen3_tokens_first_rows": {
+            "n": 10,
+            "min": 964732,
+            "p10": 967277,
+            "median": 975885.5,
+            "p90": 983413,
+            "max": 983413,
+            "mean": 973949.7
+          }
+        }
+      }
+    },
+    "revision": "ee0d588794c7ac098062ee0d247c733d62e94fe2"
+  },
+  "seconds": 790.8
+}
