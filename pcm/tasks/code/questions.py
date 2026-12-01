@@ -182,7 +182,10 @@ def generate_document(repo, split: str, length_name: str, seed: int, index: int,
     width = max(24, int(0.004 * target))
     modules = {f.path: f.module for f in repo.files}
     problems: list[str] = []
-    for attempt in range(int(d["max_attempts"])):
+    # Phase 0 is the procedure of D-064. Phase 1 runs only when every phase-0 attempt failed: its length adjustment may
+    # also drop unedited files before the last edited one, with more steps (documents found in phase 0 are unchanged).
+    n_att = int(d["max_attempts"])
+    for phase, attempt in [(0, a) for a in range(n_att)] + [(1, a) for a in range(n_att)]:
         idx = repo.fill(start, aim - 4 * width, aim + width)  # close enough: adjust_run fits the length later
         if idx is None:
             problems.append(f"attempt {attempt}: the order ends before {aim} tokens from file {start}")
@@ -191,7 +194,8 @@ def generate_document(repo, split: str, length_name: str, seed: int, index: int,
         files = [(repo.files[i].path, repo.files[i].text) for i in idx]
         doc = I.Doc(files, {p: modules[p] for p, _ in files}, {p: repo.unique_module[p] for p, _ in files}, d["header"],
                     tokens=[repo.files[i].tokens for i in idx])
-        rng = np.random.default_rng(stable_int(*base, "inject", attempt))
+        rng = np.random.default_rng(stable_int(*base, "inject", attempt) if phase == 0 else
+                                    stable_int(*base, "inject-fallback", attempt))
         touched, words, ints = set(), set(), set()
         margin = 0.015
         res = {
@@ -226,14 +230,14 @@ def generate_document(repo, split: str, length_name: str, seed: int, index: int,
         # Length: the injections stay; unedited files after the last edited one are removed, or files that follow
         # in the order are added, until the context is within [lo, hi].
         idx = list(idx)
-        for _ in range(8):
+        for _ in range(8 if phase == 0 else 24):
             new_files = [(repo.files[i].path, edited.get(repo.files[i].path, repo.files[i].text)) for i in idx]
             text, regions = assemble(new_files, d["header"])
             ids, starts, ends = tokenize_with_offsets(tokenizer, text)
             n = len(ids)
             if lo <= n <= hi:
                 break
-            idx = adjust_run(repo, idx, set(edited), n, lo, hi)
+            idx = adjust_run(repo, idx, set(edited), n, lo, hi, anywhere=phase == 1)
             if idx is None:
                 break
         if not lo <= n <= hi:
@@ -261,17 +265,20 @@ def generate_document(repo, split: str, length_name: str, seed: int, index: int,
         if check or wrong:
             problems.append(f"attempt {attempt}: {'; '.join(check + wrong)}")
             continue
-        return {
+        out = {
             "id": did, "split": split, "seed": seed, "index": index, "length_name": length_name, "length_nominal": target,
             "length_tokens": n, "tokenizer": tokenizer_tag(tokenizer), "repo": repo.name, "commit": repo.commit,
             "archive": repo.archive.name, "start_file": start, "n_files": len(new_files),
-            "files": [[r["path"], r["start"]] for r in regions], "questions": questions, "attempts": attempt + 1,
-            "context": text,
+            "files": [[r["path"], r["start"]] for r in regions], "questions": questions,
+            "attempts": attempt + 1 + phase * n_att, "context": text,
         }
+        if phase:
+            out["fallback"] = True
+        return out
     raise GenerationError(f"{did}: {problems[-3:]}")
 
 
-def adjust_run(repo, idx: list[int], edited: set[str], n: int, lo: int, hi: int) -> list[int] | None:
+def adjust_run(repo, idx: list[int], edited: set[str], n: int, lo: int, hi: int, anywhere: bool = False) -> list[int] | None:
     """One step towards [lo, hi], by whole unedited files at the end of the run (file tokens are those of the file's
     block alone, close to what it adds to the document). Too long: drop unedited files after the last edited one,
     from the end, each no larger than what is still in excess (the best single fit when none is). Too short: add the
@@ -281,7 +288,8 @@ def adjust_run(repo, idx: list[int], edited: set[str], n: int, lo: int, hi: int)
     slack = max(1, (hi - lo) // 4)
     last_edit = max((k for k, i in enumerate(idx) if repo.files[i].path in edited), default=-1)
     if n > hi:
-        tail = list(range(last_edit + 1, len(idx)))
+        tail = [k for k in range(len(idx)) if repo.files[idx[k]].path not in edited] if anywhere else \
+            list(range(last_edit + 1, len(idx)))
         if not tail:
             return None
         excess, drop = n - mid, set()
