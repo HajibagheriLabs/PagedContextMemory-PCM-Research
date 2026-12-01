@@ -37,9 +37,9 @@ documents:
   seed_limit: 1000
   length_tolerance: 0.01      # measured context tokens within +-1% of the target
   native_window: 32768        # the 32K cell keeps prompt and answer inside the native window:
-  prompt_reserve: 400         #   context <= native_window - prompt_reserve (wrapper <= 200, answer <= 128, margin)
+  prompt_reserve: 300         #   context <= native_window - prompt_reserve (prompt wrapper + answer budget, checked on every 32K document)
   header: "# ==== file: {path} ===="
-  max_attempts: 40              # a run of files without room for an injection moves to another start file
+  max_attempts: 400             # a run of files without room for an injection moves to another start file (cheap below 64K)
 
 # ---------------- injected tasks CR1-CR4 ----------------
 tasks:
