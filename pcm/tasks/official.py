@@ -23,6 +23,7 @@ from pcm.tasks.common import REPO_ROOT
 THIRD_PARTY = REPO_ROOT / "third_party"
 BABILONG_DIR = THIRD_PARTY / "babilong" / "babilong"
 INFBENCH_DIR = THIRD_PARTY / "InfiniteBench" / "src"
+LCB_DIR = THIRD_PARTY / "long-code-bench" / "src" / "long_code_bench"
 
 
 # How each template set of InfiniteBench's MODEL_TO_PROMPT_TEMPLATE is recognised by content.
@@ -94,6 +95,8 @@ INFBENCH_SCORERS = {
     "number_string": "get_score_one_number_string",
     "kv_retrieval": "get_score_one_kv_retrieval",
     "longbook_choice_eng": "get_score_one_longbook_choice_eng",
+    "code_debug": "get_score_one_code_debug",
+    "code_run": "get_score_one_code_run",
 }
 
 
@@ -119,3 +122,24 @@ def infbench() -> SimpleNamespace:
         source={"eval_utils": str(INFBENCH_DIR / "eval_utils.py"), "compute_scores": str(INFBENCH_DIR / "compute_scores.py")},
     )
 
+
+
+def extract_method(path: Path, class_name: str, method: str, namespace: dict):
+    """Compile one method of a class in a source file, verbatim, as a plain function of the namespace."""
+    tree = ast.parse(Path(path).read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, ast.ClassDef) and node.name == class_name:
+            for sub in node.body:
+                if isinstance(sub, ast.FunctionDef) and sub.name == method:
+                    exec(compile(ast.Module(body=[sub], type_ignores=[]), str(path), "exec"), namespace)
+                    return namespace[method]
+    raise LookupError(f"{Path(path).name}: {class_name}.{method} not found")
+
+
+@lru_cache(maxsize=1)
+def longcodeqa() -> SimpleNamespace:
+    """LongCodeBench's LongCodeQA answer parser (LongCodeQAEvaluator._parse_final_answer of
+    src/long_code_bench/inference/codeqa_eval.py), compiled verbatim; called with self=None."""
+    path = LCB_DIR / "inference" / "codeqa_eval.py"
+    parse = extract_method(path, "LongCodeQAEvaluator", "_parse_final_answer", {"re": re, "Optional": Optional})
+    return SimpleNamespace(parse_final_answer=lambda response: parse(None, response), source={"codeqa_eval": str(path)})

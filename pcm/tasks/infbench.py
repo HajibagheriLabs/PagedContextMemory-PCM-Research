@@ -41,12 +41,15 @@ from pcm.tasks.common import (
 from pcm.tasks.official import infbench as official
 
 TASKS = ("passkey", "number_string", "kv_retrieval", "longbook_choice_eng")
+# Code.Debug and Code.Run (specification v2, section 6.2): same files, prompts and scorers; answer budgets and chance
+# from configs/code_tasks.yaml (D-060), since the official budget of 5 tokens cuts chat answers.
+CODE_TASKS = ("code_debug", "code_run")
 SCORER_MODEL_NAME = "pcm"  # the official scorers take a model name; only math_calc (unused) reads it
 
 
 def data_file(task: str) -> Path:
     a = load_assets()["datasets"]["infbench"]
-    root = dataset_path(a["repo"], a["files"])
+    root = dataset_path(a["repo"], a["files"] if task in TASKS else [f"{task}.jsonl"])
     path = root / f"{task}.jsonl"
     if not path.is_file():
         raise FileNotFoundError(path)
@@ -54,7 +57,7 @@ def data_file(task: str) -> Path:
 
 
 def iter_rows(task: str) -> Iterator[dict]:
-    if task not in TASKS:
+    if task not in TASKS + CODE_TASKS:
         raise ValueError(f"unsupported InfiniteBench task {task!r}")
     with data_file(task).open("r", encoding="utf-8") as f:
         for line in f:
@@ -149,6 +152,11 @@ def load(task: str, tokenizer, cfg: dict | None = None, n: int | None = None, se
     wanted = set(select) if select is not None else None
     meta = ensure_meta(task, tokenizer, cfg, limit=None if wanted is not None else n)
     off = official()
+    code_cfg = None
+    if task in CODE_TASKS:
+        from pcm.tasks.code.questions import load_code_config
+
+        code_cfg = load_code_config()["external"]["infbench"]
     out = []
     for k, row in enumerate(iter_rows(task)):
         if wanted is None and n is not None and k >= n:
@@ -172,7 +180,7 @@ def load(task: str, tokenizer, cfg: dict | None = None, n: int | None = None, se
             "prompt_tokens": m["prompt_tokens"],
             "evidence": m["evidence"],
             "depth_decile": m["evidence"][0]["decile"] if m["evidence"] else None,
-            "max_new_tokens": off.max_new_tokens[task],
-            "chance": cfg["infbench"]["chance"][task],
+            "max_new_tokens": off.max_new_tokens[task] if task in TASKS else code_cfg["max_new_tokens"][task],
+            "chance": cfg["infbench"]["chance"][task] if task in TASKS else code_cfg["chance"][task],
         })
     return out

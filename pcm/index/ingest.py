@@ -33,8 +33,9 @@ def doc_hash(ids: np.ndarray) -> str:
 
 
 class IndexCache:
-    def __init__(self, root: Path, tokenizer_tag: str, embedder_tag: str, unit: int, snap: int):
-        self.dir = Path(root) / tokenizer_tag / embedder_tag / f"u{unit}s{snap}"
+    def __init__(self, root: Path, tokenizer_tag: str, embedder_tag: str, unit: int, snap: int, cut: str = ""):
+        # cut: "" for Phase A's text units; "code" for the code units of pcm/index/code_units.py (another directory)
+        self.dir = Path(root) / tokenizer_tag / embedder_tag / f"{cut + '-' if cut else ''}u{unit}s{snap}"
         self.log = JsonlLog(self.dir / "ingest.jsonl", id_field="doc")
 
     def path(self, key: str) -> Path:

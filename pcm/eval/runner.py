@@ -2,8 +2,10 @@
 
     run(method_config, task, length, n, seed, exp=...)
 
-task:   "synth:<S1|S2_multikey|...>", "babilong:<qa1..qa10>" or "infbench:<passkey|...>"
-length: a grid name ("8k" ... "256k"; BABILong also "0k".."4k"); "full" for InfiniteBench
+task:   "synth:<S1|S2_multikey|...>", "babilong:<qa1..qa10>", "infbench:<passkey|...|code_debug|code_run>",
+        "code:<CR1..CR4>" (own code suite, configs/code_tasks.yaml) or "lcb:longcodeqa"
+length: a grid name ("8k" ... "256k"; BABILong also "0k".."4k"; code "8k".."1M"); "full" for InfiniteBench;
+        the bucket ("32K" ... "1M") for LongCodeQA
 method_config: a dict with at least "method" (a key of METHODS) and "name".
 
 Each example appends one row to results/<exp>/runs.jsonl (prediction, score,
@@ -82,7 +84,7 @@ def parse_task(task: str) -> tuple[str, str]:
     if ":" not in task:
         raise ValueError(f"task must be '<benchmark>:<name>', got {task!r}")
     bench, name = task.split(":", 1)
-    if bench not in ("synth", "babilong", "infbench"):
+    if bench not in ("synth", "babilong", "infbench", "code", "lcb"):
         raise ValueError(f"unknown benchmark {bench!r}")
     return bench, name
 
@@ -104,7 +106,18 @@ def load_examples(task: str, length: str, n: int | None, seed: int, cfg: dict | 
     """
     cfg = cfg or load_task_config()
     bench, name = parse_task(task)
+    if bench == "code":
+        from pcm.tasks.code import questions
+
+        return questions.load_examples(name, length, n, seed, split=split)
     tok = get_tokenizer(cfg["tokenizer"])
+    if bench == "lcb":
+        from pcm.tasks.code import lcb
+        from pcm.tasks.code.questions import load_code_config
+
+        if seed != 0 or split != "test":
+            raise ValueError("LongCodeQA has one fixed test set; use seed 0")
+        return lcb.load(length, tok, load_code_config(), n=n)
     if bench == "synth":
         from pcm.tasks.synth import data_file
 
@@ -148,6 +161,14 @@ def prompt_for(example: dict, cfg: dict | None = None) -> tuple[str, str, str]:
         from pcm.tasks.babilong import prompt_parts
 
         return prompt_parts(example["task"], example["question"], cfg)
+    if bench == "code":
+        from pcm.tasks.code.questions import prompt_parts
+
+        return prompt_parts(example)
+    if bench == "lcb":
+        from pcm.tasks.code.lcb import prompt_parts
+
+        return prompt_parts(example)
     from pcm.tasks.infbench import prompt_parts
 
     return prompt_parts(example["row"], example["task"], cfg)
@@ -504,6 +525,15 @@ class UnitMethod(Native):
     def prepare_more(self, example: dict, units) -> dict:
         return {}
 
+    def expand(self, prepared: dict, spans: list, kept) -> tuple:
+        """(token ids of the kept context, number of gap markers): Phase A's text expansion."""
+        import numpy as np
+        import torch
+
+        from pcm.expand import expand_text
+
+        return expand_text(torch.from_numpy(prepared["units"].ids.astype(np.int64)), spans, self.gap_ids)
+
     def _answer(self, prepared: dict, spans: list, kept, order, timings: dict, extra: dict | None = None) -> dict:
         """Expand `spans`, answer (or reuse the stored answer of an identical prompt) and describe the selection.
 
@@ -517,7 +547,7 @@ class UnitMethod(Native):
         from pcm.index import select as S
 
         ex, units = prepared["example"], prepared["units"]
-        body, gaps = expand_text(torch.from_numpy(units.ids.astype(np.int64)), spans, self.gap_ids)
+        body, gaps = self.expand(prepared, spans, kept)
         ids = torch.cat([prepared["prefix"], body, prepared["suffix"]])
         max_new = self.max_new(ex)
         if len(ids) + max_new > self.window_size():
@@ -593,13 +623,16 @@ class Retrieve(UnitMethod):
                 _INDEX_MODELS[key] = Embedder(key[1], dtype=getattr(torch, dtype_name), batch_size=int(self.config.get("embed_batch", 128)))
             self.embedder = _INDEX_MODELS[key]
             self.open_cache()
-        if self.ranker == "hybrid_rerank":
+        if self.ranker == "hybrid_rerank" or self.needs_reranker():
             key = ("reranker", self.config.get("reranker", "reranker"), dtype_name)
             if key not in _INDEX_MODELS:
                 from pcm.index.rerank import Reranker
 
                 _INDEX_MODELS[key] = Reranker(key[1], dtype=getattr(torch, dtype_name), batch_size=int(self.config.get("rerank_batch", 32)))
             self.reranker = _INDEX_MODELS[key]
+
+    def needs_reranker(self) -> bool:
+        return False
 
     def open_cache(self) -> None:
         from pcm.index.ingest import IndexCache
@@ -695,9 +728,24 @@ class PCMText(Retrieve):
         self.setup_index_models()
         self.setup_pages()
 
+    code = False   # PCMCode: code units, per-file pages, headers counted against the budget
+    SELECTIONS = ("pages", "forced_recall", "adaptive")
+
     def check_config(self) -> None:
         if self.config.get("ranker", "hybrid") != "hybrid":
             raise ValueError("PCM scores units by hybrid retrieval (section 4.3, query step 1)")
+        if "bypass" in self.config:
+            raise ValueError("PCM is never bypassed (specification v2, section 5.2 rule 1): the native run is method N0")
+        mode = self.config.get("selection", "pages")
+        if mode not in self.SELECTIONS:
+            raise ValueError(f"selection must be one of {self.SELECTIONS}, not {mode!r}")
+        if mode == "adaptive":
+            a = self.config.get("adaptive") or {}
+            missing = [k for k in ("theta", "max_budget") if k not in a]
+            if missing:
+                raise ValueError(f"the adaptive budget needs {missing}")
+            if int(a.get("min_budget", 2048)) > int(a["max_budget"]):
+                raise ValueError("min_budget exceeds max_budget")
         g = self.config.get("graph") or {}
         self.graph_cfg = g
         if g:
@@ -723,10 +771,86 @@ class PCMText(Retrieve):
         # Beside the document's embeddings: same tokenizer, embedder and unit cut.
         self.graph_cache = GraphCache(self.cache.dir)
 
+    def needs_reranker(self) -> bool:
+        return self.config.get("selection", "pages") == "adaptive"
+
     def reader_key(self) -> tuple:
         if self.config.get("selection_only"):
             return ("selection-only", self.config["reader"])
         return super().reader_key()
+
+    # Pages, cost and fill. Text: Phase A's pages of per_page units counted from the first unit; cost = unit tokens.
+    def page_of(self, units):
+        import numpy as np
+
+        return np.arange(units.n_units, dtype=np.int64) // self.per_page
+
+    def page_rank(self, order, units):
+        from pcm.index import select as S
+
+        return S.page_order(order, self.per_page)
+
+    def units_of_page_fn(self, units):
+        from pcm.index import select as S
+
+        return lambda p: S.units_of_pages([p], self.per_page, units.n_units)
+
+    def cost_fn(self, prepared):
+        sizes = prepared["units"].sizes
+        return lambda kept: int(sizes[list(kept)].sum()) if len(kept) else 0
+
+    def fill_by_mode(self, mode: str, prepared: dict, order, pages, timings: dict) -> tuple:
+        """(kept units, pages added, record) for the token-counted fills: code pages, FR-PCM, the adaptive budget."""
+        import numpy as np
+
+        from pcm.index import select as S
+        from pcm.index.code_units import fill_pages_tokens
+
+        units, ex = prepared["units"], prepared["example"]
+        cost, unit_fn = self.cost_fn(prepared), self.units_of_page_fn(units)
+        if mode == "pages":
+            kept, added = fill_pages_tokens(pages, unit_fn, self.budget, cost)
+            return kept, added, {"fill": "tokens", "kept_cost": cost(kept)}
+        if mode == "forced_recall":
+            gold = sorted(set(u for it in S.evidence_units(ex.get("evidence") or [], units.bounds) for u in it))
+            if not gold:
+                raise Skip("the example has no evidence span: no forced recall")
+            tight = sorted(int(u) for u in S.oracle_order(gold, units.n_units, 1))
+            start = tight if cost(tight) <= self.budget else gold
+            kept, added = fill_pages_tokens(pages, unit_fn, self.budget, cost, start)
+            return kept, added, {"fill": "forced_recall", "gold_units": len(gold), "tight_units": len(tight),
+                                 "neighbours_dropped": start is gold, "over_budget": cost(start) > self.budget,
+                                 "kept_cost": cost(kept)}
+        a = self.config["adaptive"]
+        theta, max_b, min_b = float(a["theta"]), int(a["max_budget"]), int(a.get("min_budget", 2048))
+        top = np.asarray(order[: int(a.get("rerank_top", 64))], dtype=np.int64)
+        t = time.perf_counter()
+        scores = self.reranker.score(prepared["query"], [prepared["texts"][int(u)] for u in top])
+        self.sync()
+        timings["rerank_s"] = time.perf_counter() - t
+        page_of = self.page_of(units)
+        best: dict = {}
+        for u, s in zip(top, scores):
+            pg = int(page_of[int(u)])
+            best[pg] = max(best.get(pg, float("-inf")), float(s))
+        by_score = sorted(best, key=lambda pg: (-best[pg], pg))
+        above = [pg for pg in by_score if best[pg] > theta]
+        kept, added = fill_pages_tokens(above, unit_fn, max_b, cost)
+        if cost(kept) < min_b:  # at least min_budget: the other reranked pages, then the rest of the page ranking
+            done = set(added)
+            rest = [pg for pg in by_score if pg not in done] + [int(pg) for pg in pages if int(pg) not in best]
+            for pg in rest:
+                have = set(kept)
+                new = [int(u) for u in unit_fn(pg) if int(u) not in have]
+                if new and cost(sorted(have | set(new))) > max_b:
+                    break
+                kept = sorted(have | set(new))
+                added.append(pg)
+                if cost(kept) >= min_b:
+                    break
+        return kept, added, {"fill": "adaptive", "theta": theta, "reranked": int(len(top)), "pages_scored": len(best),
+                             "pages_above": len(above), "max_score": float(np.max(scores)) if len(scores) else None,
+                             "kept_cost": cost(kept), "min_budget": min_b, "max_budget": max_b}
 
     def _setup_tokenizer_only(self) -> None:
         from transformers import AutoTokenizer
@@ -848,17 +972,127 @@ class PCMText(Retrieve):
             timings["graph_s"] = time.perf_counter() - t
             extra["graph"]["extractor"] = g.get("extractor", "default") if need_ent else None
             extra["graph"]["moved_in_top_seeds"] = int(np.sum(order[:seeds] != base[:seeds]))
-        pages = S.page_order(order, self.per_page)
-        kept_pages = S.fill_pages(pages, self.page, self.budget)
-        kept = S.units_of_pages(kept_pages, self.per_page, units.n_units)
+        mode = self.config.get("selection", "pages")
+        pages = self.page_rank(order, units)
+        if mode == "pages" and not self.code:  # Phase A: the budget's nominal number of pages (D-041)
+            kept_pages = S.fill_pages(pages, self.page, self.budget)
+            kept = S.units_of_pages(kept_pages, self.per_page, units.n_units)
+        else:
+            kept, kept_pages, info = self.fill_by_mode(mode, prepared, order, pages, timings)
+            kept = np.asarray(kept, dtype=np.int64)
+            extra.update(info)
         spans = S.spans_of(kept, units.bounds)
         self.sync()
         timings["select_s"] = time.perf_counter() - t0 + prepared.get("bm25_s", 0.0) + prepared.get("q_ent_s", 0.0)
         items = S.evidence_units(ex.get("evidence") or [], units.bounds)
-        extra.update({"n_pages": int(-(-units.n_units // self.per_page)), "kept_pages": int(len(kept_pages))})
+        page_of = self.page_of(units)
+        # No bypass (section 5.2 rule 1): a document that fits the budget is kept whole by the selection itself.
+        extra.update({"n_pages": int(page_of.max()) + 1 if units.n_units else 0, "kept_pages": int(len(kept_pages)),
+                      "whole_document": bool(len(kept) == units.n_units)})
+        if mode != "pages":
+            extra["selection"] = mode
         if items:
-            extra["evidence_page_ranks"] = S.item_page_ranks(pages, items, self.per_page)
+            pos = {int(pg): i + 1 for i, pg in enumerate(pages)}
+            extra["evidence_page_ranks"] = [int(max(pos[int(page_of[u])] for u in it)) if len(it) else 0 for it in items]
         return {"spans": spans, "kept": kept, "kept_pages": kept_pages, "order": order, "timings": timings, "extra": extra}
+
+
+class PCMCode(PCMText):
+    """PCM on code (specification v2, section 5.3): code units (about 128 tokens, ending on a line end, moved to a
+    def or class line within +-32), pages of up to `page // unit` consecutive units of one file, identifier-split BM25,
+    hybrid ranking, pages filled in rank order while the expansion's tokens (units, file headers, gap markers `# [...]`)
+    stay within the budget. The index cache lives beside Phase A's under its own cut tag ("code-u128s32"). The code
+    graph (pcm/index/code_graph.py) is built and cached at ingest (build_code_graph, default true) and used by no
+    selection before D7. config as PCMText; selection "pages" (default), "forced_recall" or "adaptive".
+    """
+
+    code = True
+
+    def check_config(self) -> None:
+        super().check_config()
+        if self.config.get("graph"):
+            raise ValueError("the text graph is parked (D-055); the code graph is used from D7 on")
+
+    def setup_units(self) -> None:
+        from pcm.index.code_units import Expander
+
+        super().setup_units()
+        self.expander = Expander(self.tokenizer)
+
+    def open_cache(self) -> None:
+        from pcm.index.ingest import IndexCache
+        from pcm.tasks.common import repo_path, tokenizer_tag
+
+        self.cache = IndexCache(repo_path(self.config.get("index_cache", "data/cache/index")), tokenizer_tag(self.tokenizer),
+                                self.embedder.tag, self.unit, self.snap, cut="code")
+
+    def prepare(self, example, prompt):
+        from pcm.index.code_units import cut_code
+        from pcm.models import chat_segments, encode_text
+
+        tok = self.prep_tokenizer
+        system, before, after = prompt
+        chat = chat_segments(tok, system, before, after, example["context"])
+        units = cut_code(tok, chat.context, self.unit, self.snap, self.page // self.unit)
+        if units.n_tokens != example["length_tokens"]:
+            raise RuntimeError(f"context tokenizes to {units.n_tokens} tokens, the data says {example['length_tokens']}")
+        out = {"example": example, "units": units, "prefix": encode_text(tok, chat.prefix), "suffix": encode_text(tok, chat.suffix)}
+        out.update(self.prepare_more(example, units))
+        return out
+
+    def prepare_more(self, example, units):
+        from pcm.index.bm25 import BM25
+        from pcm.index.code_units import code_terms
+        from pcm.index.ingest import doc_hash
+
+        texts = units.texts(example["context"])
+        query = query_text(example)
+        t = time.perf_counter()
+        b = self.config.get("bm25") or {}
+        bm = BM25([code_terms(x) for x in texts], k1=b.get("k1", 1.5), b=b.get("b", 0.75), epsilon=b.get("epsilon", 0.25))
+        out = {"texts": texts, "query": query, "bm25": bm.scores(code_terms(query)), "bm25_s": time.perf_counter() - t}
+        out["doc"] = doc_hash(units.ids)
+        out["emb"] = self.cache.load(out["doc"], units.bounds)
+        return out
+
+    def page_of(self, units):
+        return units.page_of
+
+    def page_rank(self, order, units):
+        from pcm.index.code_units import page_rank_of
+
+        return page_rank_of(order, units.page_of)
+
+    def units_of_page_fn(self, units):
+        return units.units_of_page
+
+    def cost_fn(self, prepared):
+        units, context = prepared["units"], prepared["example"]["context"]
+        return lambda kept: self.expander.cost(kept, units, context)
+
+    def select(self, prepared) -> dict:
+        out = super().select(prepared)
+        if self.config.get("build_code_graph", True):
+            from pcm.index import code_graph
+
+            t = time.perf_counter()
+            _, built = code_graph.load_or_build(self.graph_cache, prepared["doc"], prepared["units"], prepared["example"]["context"])
+            if built:
+                out["timings"]["code_graph_s"] = time.perf_counter() - t
+        return out
+
+    def expand(self, prepared: dict, spans: list, kept) -> tuple:
+        import torch
+
+        ids, gaps, _, extra = self.expander.expand(kept, prepared["units"], prepared["example"]["context"])
+        return torch.from_numpy(ids), gaps
+
+
+def require_backend(config: dict) -> None:
+    """Phase D methods carry a backend block (specification v2, section 5.2 rule 2); refuse one that does not."""
+    b = config.get("backend")
+    if not isinstance(b, dict) or b.get("type") not in ("hf", "llamacpp"):
+        raise ValueError(f"method {config.get('name')!r} has no backend block (type hf or llamacpp)")
 
 
 class PCMKV(PCMText):
@@ -1055,7 +1289,7 @@ class Oracle(UnitMethod):
 
 
 METHODS = {"native": Native, "truncate": Truncate, "dense_yarn": DenseYarn, "retrieve": Retrieve, "oracle": Oracle,
-           "pcm": PCMText, "pcm_kv": PCMKV, "echo_answer": EchoAnswer}
+           "pcm": PCMText, "pcm_code": PCMCode, "pcm_kv": PCMKV, "echo_answer": EchoAnswer}
 
 
 def make_method(config: dict) -> Method:

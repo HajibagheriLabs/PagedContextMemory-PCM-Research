@@ -1,0 +1,92 @@
+# Own code suite (specification, section 6.2) and the external code tasks. Read by pcm/tasks/code/ and
+# scripts/make_code_data.py. The rule that chose the repositories and the generator settings are DEVIATIONS.md D-064.
+
+tokenizer: reader             # configs/assets.yaml key (Qwen3, cached); every reader of configs/readers.yaml has the same tokenizer (tag tok-41e00eccf531, tested)
+
+# ---------------- repositories ----------------
+repos:
+  dir: data/repos             # git-ignored; one zip archive per pinned commit
+  pinned: configs/code_repos.yaml
+  candidates: [django/django, sympy/sympy, scikit-learn/scikit-learn, pandas-dev/pandas, scipy/scipy, astropy/astropy,
+               sqlalchemy/sqlalchemy, home-assistant/core, huggingface/transformers, apache/airflow, saltstack/salt,
+               matplotlib/matplotlib, pydata/xarray, dask/dask, sphinx-doc/sphinx, networkx/networkx]
+  rule:
+    licenses: [MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0]   # read from the archive's license file
+    min_usable_tokens: 1050000                                 # Qwen3 tokens of usable .py source
+    n_test: 12
+    n_train: 4
+    min_test: 8
+    min_train: 3
+
+# ---------------- documents ----------------
+documents:
+  data_dir: data/code         # data/code/<split>/<length>_s<seed>.jsonl, one document (with its four questions) per line
+  lengths:                    # target context tokens (the grid of section 6.3)
+    8k: 8192
+    16k: 16384
+    32k: 32768
+    64k: 65536
+    128k: 131072
+    256k: 262144
+    512k: 524288
+    1M: 1048576
+  n_test: {8k: 100, 16k: 100, 32k: 100, 64k: 100, 128k: 100, 256k: 300, 512k: 50, 1M: 50}
+  n_train: {8k: 50, 32k: 50, 128k: 50, 256k: 30, 1M: 20}
+  test_seed: 0
+  train_seed: 1000            # train seeds >= seed_limit, as in the synthetic tasks
+  seed_limit: 1000
+  length_tolerance: 0.01      # measured context tokens within +-1% of the target
+  native_window: 32768        # the 32K cell keeps prompt and answer inside the native window:
+  prompt_reserve: 400         #   context <= native_window - prompt_reserve (wrapper <= 200, answer <= 128, margin)
+  header: "# ==== file: {path} ===="
+  max_attempts: 40              # a run of files without room for an injection moves to another start file
+
+# ---------------- injected tasks CR1-CR4 ----------------
+tasks:
+  CR1:
+    family: CR1
+    question: "In the file `{path}`, what is the default value of the parameter `{param}` of the {kind} `{qualname}`? Answer with the number only."
+    scoring: last_int
+    max_new_tokens: 48
+    chance: 0.0
+    value_digits: [5, 7]
+  CR2:
+    family: CR2
+    question: "In the file `{path}`, what integer does the function `{name}` return? Answer with the number only."
+    scoring: last_int
+    max_new_tokens: 48
+    chance: 0.0
+    hops: [2, 3, 4]           # k definitions in k different files
+    last_constant: [1000, 9999]
+    step_constant: [11, 99]
+  CR3:
+    family: CR3
+    question: "Which functions call the function `{name}` (defined in the file `{path}`)? Answer with the function names only, separated by commas."
+    scoring: name_set
+    max_new_tokens: 96
+    chance: 0.0
+    callers: [2, 3, 4]        # calls inserted in k existing functions in k different files
+  CR4:
+    family: CR4
+    question: "How many functions in the code are directly preceded by the comment `# {marker}`? Answer with the number only."
+    scoring: last_int
+    max_new_tokens: 48
+    chance: 0.0909            # about 1/11: n is drawn uniformly from 5..15
+    count: [5, 15]
+  prompt:
+    system: "You are a helpful assistant."
+    before: "Below is the source code of a Python repository. Read it carefully: I will ask you a question about it afterwards.\n\n<code>\n"
+    after: "\n</code>\n\n{question}"
+
+# ---------------- external code tasks ----------------
+external:
+  longcodeqa:
+    repo: Steefano/LCB
+    archive: LongCodeQA.zip
+    buckets: [32K, 64K, 128K, 256K, 512K, 1M]
+    max_new_tokens: 64        # D-060
+    chance: 0.25
+  infbench:
+    tasks: [code_debug, code_run]
+    max_new_tokens: {code_debug: 512, code_run: 256}   # D-060 (official: 5)
+    chance: {code_debug: 0.25, code_run: 0.0}

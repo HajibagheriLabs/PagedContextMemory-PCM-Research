@@ -1,0 +1,77 @@
+{
+  "qualifying": [
+    "home-assistant/core",
+    "huggingface/transformers",
+    "apache/airflow",
+    "sympy/sympy",
+    "saltstack/salt",
+    "pandas-dev/pandas",
+    "scipy/scipy",
+    "sqlalchemy/sqlalchemy",
+    "django/django",
+    "scikit-learn/scikit-learn",
+    "astropy/astropy",
+    "networkx/networkx",
+    "pydata/xarray",
+    "dask/dask"
+  ],
+  "test": [
+    "home-assistant/core",
+    "huggingface/transformers",
+    "apache/airflow",
+    "sympy/sympy",
+    "saltstack/salt",
+    "pandas-dev/pandas",
+    "scipy/scipy",
+    "sqlalchemy/sqlalchemy",
+    "django/django",
+    "scikit-learn/scikit-learn",
+    "astropy/astropy"
+  ],
+  "train": [
+    "networkx/networkx",
+    "pydata/xarray",
+    "dask/dask"
+  ],
+  "unused_qualifying": [],
+  "left_out": {
+    "matplotlib/matplotlib": "license other (GitHub: None)",
+    "sphinx-doc/sphinx": "1,036,010 usable tokens < 1,050,000"
+  },
+  "tokens": {
+    "django/django": 4174148,
+    "sympy/sympy": 8451582,
+    "scikit-learn/scikit-learn": 3798993,
+    "pandas-dev/pandas": 6573540,
+    "scipy/scipy": 6551896,
+    "astropy/astropy": 3786112,
+    "sqlalchemy/sqlalchemy": 4734312,
+    "home-assistant/core": 27764722,
+    "huggingface/transformers": 18246976,
+    "apache/airflow": 14746514,
+    "saltstack/salt": 8187092,
+    "matplotlib/matplotlib": 2761511,
+    "pydata/xarray": 1793516,
+    "dask/dask": 1603437,
+    "sphinx-doc/sphinx": 1036010,
+    "networkx/networkx": 1901302
+  },
+  "licenses": {
+    "django/django": "BSD-3-Clause",
+    "sympy/sympy": "BSD-3-Clause",
+    "scikit-learn/scikit-learn": "BSD-3-Clause",
+    "pandas-dev/pandas": "BSD-3-Clause",
+    "scipy/scipy": "BSD-3-Clause",
+    "astropy/astropy": "BSD-3-Clause",
+    "sqlalchemy/sqlalchemy": "MIT",
+    "home-assistant/core": "Apache-2.0",
+    "huggingface/transformers": "Apache-2.0",
+    "apache/airflow": "Apache-2.0",
+    "saltstack/salt": "Apache-2.0",
+    "matplotlib/matplotlib": "other",
+    "pydata/xarray": "Apache-2.0",
+    "dask/dask": "BSD-3-Clause",
+    "sphinx-doc/sphinx": "BSD-2-Clause",
+    "networkx/networkx": "BSD-3-Clause"
+  }
+}

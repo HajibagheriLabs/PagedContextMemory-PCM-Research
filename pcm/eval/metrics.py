@@ -72,6 +72,14 @@ def score(prediction: str, example: Mapping) -> float:
         from pcm.tasks.infbench import score as infbench_score
 
         return infbench_score(prediction, example)
+    if bench == "code":
+        from pcm.tasks.code.questions import score as code_score
+
+        return code_score(prediction, example)
+    if bench == "lcb":
+        from pcm.tasks.code.lcb import score as lcb_score
+
+        return lcb_score(prediction, example)
     raise ValueError(f"unknown benchmark {bench!r}")
 
 
@@ -102,6 +110,55 @@ def paired_bootstrap(a: Sequence[float], b: Sequence[float], n_resamples: int = 
     q = (1 - ci) / 2
     lo, hi = float(np.quantile(diffs, q)), float(np.quantile(diffs, 1 - q))
     return {"n": int(d.size), "diff": float(d.mean()), "lo": lo, "hi": hi, "p_le_0": float((diffs <= 0).mean()), "excludes_0": bool(lo > 0 or hi < 0)}
+
+
+def _cluster_index(clusters: Sequence) -> tuple[np.ndarray, int]:
+    """Cluster number of every item (clusters numbered by first appearance) and the number of clusters."""
+    ids: dict = {}
+    out = np.empty(len(clusters), dtype=np.int64)
+    for i, c in enumerate(clusters):
+        out[i] = ids.setdefault(c, len(ids))
+    return out, len(ids)
+
+
+def cluster_bootstrap(values: Sequence[float], clusters: Sequence, n_resamples: int = 10_000, seed: int = 0, ci: float = 0.95) -> dict:
+    """Mean over items and its percentile interval when items come in clusters (rule 5.5.6: questions on one document,
+    LongCodeQA items on one repository): every resample draws clusters with replacement and keeps all their items; the
+    statistic is the mean over the drawn items. With one item per cluster this equals bootstrap_ci draw for draw."""
+    x = np.asarray(values, dtype=float)
+    if x.size == 0:
+        return {"n": 0, "clusters": 0, "mean": None, "lo": None, "hi": None}
+    idx, k = _cluster_index(clusters)
+    sums = np.bincount(idx, weights=x, minlength=k)
+    sizes = np.bincount(idx, minlength=k).astype(float)
+    rng = np.random.default_rng(seed)
+    draw = rng.integers(0, k, size=(n_resamples, k))
+    means = sums[draw].sum(axis=1) / sizes[draw].sum(axis=1)
+    a = (1 - ci) / 2
+    return {"n": int(x.size), "clusters": int(k), "mean": float(x.mean()), "lo": float(np.quantile(means, a)),
+            "hi": float(np.quantile(means, 1 - a))}
+
+
+def paired_cluster_bootstrap(a: Sequence[float], b: Sequence[float], clusters: Sequence, n_resamples: int = 10_000,
+                             seed: int = 0, ci: float = 0.95) -> dict:
+    """Mean of a - b over paired items, resampling clusters (as cluster_bootstrap); same fields as paired_bootstrap.
+    With one item per cluster this equals paired_bootstrap draw for draw."""
+    xa, xb = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+    if xa.shape != xb.shape or len(clusters) != xa.size:
+        raise ValueError("paired samples and clusters must have the same length")
+    d = xa - xb
+    if d.size == 0:
+        return {"n": 0, "clusters": 0, "diff": None, "lo": None, "hi": None, "p_le_0": None, "excludes_0": None}
+    idx, k = _cluster_index(clusters)
+    sums = np.bincount(idx, weights=d, minlength=k)
+    sizes = np.bincount(idx, minlength=k).astype(float)
+    rng = np.random.default_rng(seed)
+    draw = rng.integers(0, k, size=(n_resamples, k))
+    diffs = sums[draw].sum(axis=1) / sizes[draw].sum(axis=1)
+    q = (1 - ci) / 2
+    lo, hi = float(np.quantile(diffs, q)), float(np.quantile(diffs, 1 - q))
+    return {"n": int(d.size), "clusters": int(k), "diff": float(d.mean()), "lo": lo, "hi": hi,
+            "p_le_0": float((diffs <= 0).mean()), "excludes_0": bool(lo > 0 or hi < 0)}
 
 
 def paired_by_id(rows_a: Iterable[Mapping], rows_b: Iterable[Mapping], key: str = "example_id", value: str = "score") -> tuple[list[float], list[float], list[str]]:

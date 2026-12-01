@@ -1,0 +1,160 @@
+# Pinned code repositories (specification, section 6.2; rule 5.5.5). Written by scripts/make_code_data.py
+# --repos from results/D2_code_suite/repos_measure.jsonl by the rule of DEVIATIONS.md D-064.
+# Archives live in data/repos/ (git-ignored) and are never fetched at run time.
+rule: DEVIATIONS.md D-064
+tokenizer: reader
+repos:
+  home-assistant/core:
+    split: test
+    tag: 2026.11.3
+    commit: 92da9f154079459b9e547126f9bd9fce726de16a
+    url: https://github.com/home-assistant/core/archive/92da9f154079459b9e547126f9bd9fce726de16a.zip
+    archive: home-assistant__core__92da9f154079.zip
+    sha256: b3686098c4219461ab89720e7bbc70c054d41f53976601f2a20a4d6624a5ca07
+    bytes: 51476854
+    license: Apache-2.0
+    usable_files: 18525
+    usable_tokens: 27764722
+  huggingface/transformers:
+    split: test
+    tag: v5.25.0
+    commit: 100a003cfc8854ef2d743c259304ae05d4b97b1e
+    url: https://github.com/huggingface/transformers/archive/100a003cfc8854ef2d743c259304ae05d4b97b1e.zip
+    archive: huggingface__transformers__100a003cfc88.zip
+    sha256: 31d98e22e7a2a1b7a1d03eb36aa634e5e28ece8c61f3e0f8ccae2a15dfc0d368
+    bytes: 25863274
+    license: Apache-2.0
+    usable_files: 4903
+    usable_tokens: 18246976
+  apache/airflow:
+    split: test
+    tag: 3.4.0
+    commit: 619a787ac81e8b7c8a9102fc78e3f0b00625d04e
+    url: https://github.com/apache/airflow/archive/619a787ac81e8b7c8a9102fc78e3f0b00625d04e.zip
+    archive: apache__airflow__619a787ac81e.zip
+    sha256: 3daac7e1602b1ce0f8c6a125ab246cc135bc7d641709bc5dce4e1446aecac2a0
+    bytes: 91834109
+    license: Apache-2.0
+    usable_files: 7622
+    usable_tokens: 14746514
+  sympy/sympy:
+    split: test
+    tag: 1.14.0
+    commit: fe935ceb303891d1f8bea4c03b19fd9ec9464b02
+    url: https://github.com/sympy/sympy/archive/fe935ceb303891d1f8bea4c03b19fd9ec9464b02.zip
+    archive: sympy__sympy__fe935ceb3038.zip
+    sha256: e19edca805c080442a5bfc43fa765404bc12679cf645420ada70100b718d6540
+    bytes: 8902631
+    license: BSD-3-Clause
+    usable_files: 1572
+    usable_tokens: 8451582
+  saltstack/salt:
+    split: test
+    tag: v3008.5
+    commit: d4054cdd2ebb28e75bd39d1e06b0dcd295a7d629
+    url: https://github.com/saltstack/salt/archive/d4054cdd2ebb28e75bd39d1e06b0dcd295a7d629.zip
+    archive: saltstack__salt__d4054cdd2ebb.zip
+    sha256: 3376a2d942ee3470f6f8c53d86979306fe8f76bf08c0e99114dda859e401c5ec
+    bytes: 19033409
+    license: Apache-2.0
+    usable_files: 3033
+    usable_tokens: 8187092
+  pandas-dev/pandas:
+    split: test
+    tag: v3.1.2
+    commit: c00460c6f8607524c07f0b506fb232256e1dded2
+    url: https://github.com/pandas-dev/pandas/archive/c00460c6f8607524c07f0b506fb232256e1dded2.zip
+    archive: pandas-dev__pandas__c00460c6f860.zip
+    sha256: 778395b87fad98c3b6181714e5b0d31c5b87ad05324bc6f90b25930c7dad40e9
+    bytes: 6429522
+    license: BSD-3-Clause
+    usable_files: 1441
+    usable_tokens: 6573540
+  scipy/scipy:
+    split: test
+    tag: v1.18.1
+    commit: e4e854eaa8f18d807cd3496028e257e36caa93cc
+    url: https://github.com/scipy/scipy/archive/e4e854eaa8f18d807cd3496028e257e36caa93cc.zip
+    archive: scipy__scipy__e4e854eaa8f1.zip
+    sha256: 39922ac43c2137cbaf2182505fff2020f0be96ce3cf38ae9128555251b7ab6cd
+    bytes: 26566876
+    license: BSD-3-Clause
+    usable_files: 1109
+    usable_tokens: 6551896
+  sqlalchemy/sqlalchemy:
+    split: test
+    tag: rel_2_1_9
+    commit: 41415001f434337e669e71944a15b3505c187c1e
+    url: https://github.com/sqlalchemy/sqlalchemy/archive/41415001f434337e669e71944a15b3505c187c1e.zip
+    archive: sqlalchemy__sqlalchemy__41415001f434.zip
+    sha256: da50c36b797ac5345b754dc0d25116079731e9b723f8679242c09bccb785a3a5
+    bytes: 6178060
+    license: MIT
+    usable_files: 677
+    usable_tokens: 4734312
+  django/django:
+    split: test
+    tag: 6.1.3
+    commit: f16e25dcb9fe55734ba4ea2b00ac34405b7df74a
+    url: https://github.com/django/django/archive/f16e25dcb9fe55734ba4ea2b00ac34405b7df74a.zip
+    archive: django__django__f16e25dcb9fe.zip
+    sha256: 950df0800a791a5ccb3d231c6b198ab6eea446a553d780d48ca84212e3262600
+    bytes: 16731258
+    license: BSD-3-Clause
+    usable_files: 2917
+    usable_tokens: 4174148
+  scikit-learn/scikit-learn:
+    split: test
+    tag: 1.9.1
+    commit: 866c0f51e7560ef0303cbcc5f159df5382ea9e3f
+    url: https://github.com/scikit-learn/scikit-learn/archive/866c0f51e7560ef0303cbcc5f159df5382ea9e3f.zip
+    archive: scikit-learn__scikit-learn__866c0f51e756.zip
+    sha256: 65e26b4c4e0d415523e27fda276f71d98b09f969f3a9c11617842a0c9cedb4aa
+    bytes: 8755046
+    license: BSD-3-Clause
+    usable_files: 962
+    usable_tokens: 3798993
+  astropy/astropy:
+    split: test
+    tag: v8.0.3
+    commit: b31ef844b284a16ce40ad44468de233ccf8be052
+    url: https://github.com/astropy/astropy/archive/b31ef844b284a16ce40ad44468de233ccf8be052.zip
+    archive: astropy__astropy__b31ef844b284.zip
+    sha256: de683c0f636aee3d7c884956043e83e2a5f93031cd17d637993201d804584703
+    bytes: 8159948
+    license: BSD-3-Clause
+    usable_files: 997
+    usable_tokens: 3786112
+  networkx/networkx:
+    split: train
+    tag: networkx-3.7
+    commit: 49ca2290b80c1389eb4d8d8e49dcba73f8fec016
+    url: https://github.com/networkx/networkx/archive/49ca2290b80c1389eb4d8d8e49dcba73f8fec016.zip
+    archive: networkx__networkx__49ca2290b80c.zip
+    sha256: 043bf7cd743381babf3949505dd66ce91afde0d5896de9613f6d0b878edd5324
+    bytes: 3245099
+    license: BSD-3-Clause
+    usable_files: 693
+    usable_tokens: 1901302
+  pydata/xarray:
+    split: train
+    tag: v2026.09.0
+    commit: 2f3339b20e6ea0e856a0b89a2c75b00ad275f080
+    url: https://github.com/pydata/xarray/archive/2f3339b20e6ea0e856a0b89a2c75b00ad275f080.zip
+    archive: pydata__xarray__2f3339b20e6e.zip
+    sha256: 56f770bbef93671e4078d9c9505428925d2ed8f1de57b03ff69e3c47f0a213c5
+    bytes: 3389872
+    license: Apache-2.0
+    usable_files: 241
+    usable_tokens: 1793516
+  dask/dask:
+    split: train
+    tag: 2026.11.0
+    commit: d360736af1032b502a2a6092e06783b2d3238e8d
+    url: https://github.com/dask/dask/archive/d360736af1032b502a2a6092e06783b2d3238e8d.zip
+    archive: dask__dask__d360736af103.zip
+    sha256: 51edb0677126f0c3fa31efde94a05490ac9e008b053e6800432c779a656cfa9b
+    bytes: 11927760
+    license: BSD-3-Clause
+    usable_files: 367
+    usable_tokens: 1603437
