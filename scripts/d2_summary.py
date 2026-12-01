@@ -101,6 +101,8 @@ def main() -> int:
     assert not ({d["repo"] for d in test} & {d["repo"] for d in man if d["split"] == "train"}), "train and test share a repository"
 
     out["external_histograms"] = external_histograms(cfg)
+    out["fit_32k"] = fit_32k(cfg)
+    out["cost"] = cost_table()
     for name in ("external_lengths.json", "sizes.json", "verify.json"):
         p = OUT / name
         out[name.removesuffix(".json")] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
@@ -148,6 +150,40 @@ def external_histograms(cfg: dict) -> dict:
         if p.exists():
             c = Counter(_bin(r["prompt_tokens"]) for r in iter_jsonl(p))
             out[f"InfiniteBench {task}"] = {b: c.get(b, 0) for b, _ in BINS}
+    return out
+
+
+def fit_32k(cfg: dict) -> dict:
+    """For every 32K test document and question: chat prompt tokens + answer budget, against the native window."""
+    from pcm.models import chat_segments
+    from pcm.tasks.code.questions import TASKS, data_dir, examples_of, prompt_parts, read_doc
+    from pcm.tasks.common import count_tokens, get_tokenizer
+
+    tok = get_tokenizer(cfg["tokenizer"])
+    worst, over, n = 0, 0, 0
+    for path in sorted(data_dir("test", "32k", 0, cfg).glob("*.json")):
+        d = read_doc(path)
+        for task in TASKS:
+            ex = examples_of(d, task, cfg)
+            system, before, after = prompt_parts(ex, cfg)
+            chat = chat_segments(tok, system, before, after, "")
+            total = count_tokens(tok, chat.prefix) + d["length_tokens"] + count_tokens(tok, chat.suffix) + ex["max_new_tokens"]
+            worst, over, n = max(worst, total), over + (total > 32768), n + 1
+    return {"questions": n, "max_prompt_plus_answer": worst, "over_32768": over}
+
+
+def cost_table() -> dict:
+    """Section 4.5's table from pcm/cost.py (Qwen3-8B, 8,400-token PCM prompt, Qwen3-Embedding-0.6B ingest)."""
+    from pcm import cost as C
+
+    r, e = C.reader_config("reader_8b"), C.reader_config("embedder")
+    out = {"reader_parameters": C.parameters(r), "embedder_parameters": C.parameters(e), "rows": {}}
+    for name, n in (("128K", 131072), ("256K", 262144), ("1M", 1048576)):
+        dense = C.forward_flops(r, n)
+        one = C.question_cost(r, 8400, 0, n, e, 1)["total_flops"]
+        ten = C.question_cost(r, 8400, 0, n, e, 10)["total_flops"]
+        out["rows"][name] = {"dense": dense, "pcm_1q": one, "pcm_10q": ten, "ratio_1q": dense / one, "ratio_10q": dense / ten,
+                             "ratio_reader_only": dense / C.forward_flops(r, 8400)}
     return out
 
 
@@ -205,6 +241,16 @@ def tables(s: dict) -> str:
         L += ["", "Items per Qwen3 prompt-length bin:", "", "| Task | " + " | ".join(b for b, _ in BINS) + " |", "|---|" + "---|" * len(BINS)]
         for t, v in hist.items():
             L.append(f"| {t} | " + " | ".join(str(x) for x in v.values()) + " |")
+    f = s.get("fit_32k")
+    if f:
+        L += ["", f"32K documents: {f['questions']} questions; largest prompt plus answer budget {f['max_prompt_plus_answer']:,} tokens; "
+                  f"{f['over_32768']} above 32,768."]
+    c = s.get("cost")
+    if c:
+        L += ["", f"Cost model (pcm/cost.py): Qwen3-8B {c['reader_parameters']:,} parameters, embedder {c['embedder_parameters']:,}.", "",
+              "| Document | Dense | PCM, 1 question | PCM, 10 questions | Reader only |", "|---|---|---|---|---|"]
+        for k, v in c["rows"].items():
+            L.append(f"| {k} | {v['dense']:.2e} | {v['pcm_1q']:.2e} ({v['ratio_1q']:.0f}x) | {v['pcm_10q']:.2e} ({v['ratio_10q']:.0f}x) | {v['ratio_reader_only']:.0f}x |")
     sz = s.get("sizes") or {}
     if sz:
         L += ["", f"Sizes on disk: archives {sz['totals']['repos'] / 2**30:.2f} GiB, documents {sz['totals']['documents'] / 2**30:.2f} GiB, "
