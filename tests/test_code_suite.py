@@ -473,3 +473,47 @@ def test_every_reader_shares_the_suite_tokenizer(tok):
             pytest.skip(f"{path} not on this machine")
         tags.add(tokenizer_tag(AutoTokenizer.from_pretrained(path)))
     assert tags == {tokenizer_tag(tok)}
+
+
+# ---------------------------------------------------------------- end to end on the GPU (selection only, no reader)
+@pytest.mark.gpu
+@pytest.mark.parametrize("selection", ["pages", "forced_recall", "adaptive"])
+def test_pcm_code_selection_end_to_end(request, tmp_path, docs, cfg, selection):
+    from pcm.health import EXIT_GPU_LOST, gpu_status
+
+    if request.config.getoption("--no-gpu"):
+        pytest.skip("GPU tests skipped on request (--no-gpu)")
+    st = gpu_status()
+    if not st["ok"]:
+        pytest.exit(f"no usable GPU: {st['reason']}", returncode=EXIT_GPU_LOST)
+    from pcm.eval import runner as R
+    from pcm.index import code_graph
+    from pcm.tasks.code.questions import examples_of
+
+    mcfg = {"method": "pcm_code", "name": "pcm-code-test", "reader": "reader", "dtype": "bfloat16", "unit": 128, "snap": 32,
+            "ranker": "hybrid", "embedder": "embedder", "embed_batch": 64, "rrf_k": 60,
+            "bm25": {"k1": 1.5, "b": 0.75, "epsilon": 0.25}, "index_cache": str(tmp_path / "index"), "page": 512,
+            "budget": 2048, "selection_only": True, "selection": selection}
+    if selection == "adaptive":
+        mcfg["adaptive"] = {"theta": 0.0, "min_budget": 2048, "max_budget": 4096, "rerank_top": 64}
+    m = R.make_method(mcfg)
+    m.setup()
+    m.answer_cache = {}
+    d = docs[6]                                   # an 8K document
+    for task in ("CR1", "CR2", "CR3"):
+        ex = examples_of(d, task, cfg)
+        prepared = m.prepare(ex, R.prompt_for(ex))
+        res = m.execute(prepared)
+        sel = res["selection"]
+        assert res["prediction"] is None and res["selection_only"]
+        assert not sel["whole_document"]          # no bypass: an 8K document is selected at a 2K budget
+        cap = 4096 if selection == "adaptive" else 2048
+        assert sel["kept_cost"] <= cap or sel.get("over_budget")
+        body = res["prompt_tokens"] - len(prepared["prefix"]) - len(prepared["suffix"])
+        assert body == sel["kept_cost"]           # headers and gap markers are in the cost
+        if selection == "forced_recall":
+            assert sel["unit_recall"] == 1.0
+        if selection == "adaptive":
+            assert sel["fill"] == "adaptive" and sel["kept_cost"] >= 2048 and "rerank_s" in res["timings"]
+    g = m.graph_cache.load(code_graph.CACHE_NAME, prepared["doc"])
+    assert g is not None and int(g["stats"][0]) > 0   # the code graph was built and cached at ingest
