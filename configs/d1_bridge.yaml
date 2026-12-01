@@ -92,3 +92,10 @@ e16:
   window: 163840              # E2's window (4 x 40,960): no E2 example is dropped; those past 131,072 are counted
   validated_tokens: 131072
   min_free_vram_gib: 16.0    # checked after the reader is loaded (A4: 128K peaked at 19.4 GiB allocated)
+
+# Diagnostic after Gate G4 (D-062, exploratory, decides nothing): the HF reader in float32, and Phase A's own bf16
+# configuration again, on every BF16 E15 pair whose answers differ and on every 10th identical pair.
+diagnostic:
+  exp: E15_diag
+  control_every: 10
+  reader_dtype: float32

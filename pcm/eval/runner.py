@@ -239,7 +239,10 @@ class Native(Method):
             digest = hashlib.sha256(json.dumps(ident, sort_keys=True).encode("utf-8")).hexdigest()[:16]
             return ("llamacpp", ident["reader"], digest)
         factor = self.config.get("yarn_factor")
-        key = (self.config["reader"], self.config.get("dtype", "bfloat16"), None if factor is None else float(factor))
+        # reader_dtype (absent in Phase A): the reader's precision alone; the embedder keeps `dtype`, so the index
+        # cache and the page selection do not change (D1 diagnostic in float32)
+        dtype = self.config.get("reader_dtype", self.config.get("dtype", "bfloat16"))
+        key = (self.config["reader"], dtype, None if factor is None else float(factor))
         if self.config.get("yarn_original") is not None:
             key = key + (int(self.config["yarn_original"]),)
         return key
