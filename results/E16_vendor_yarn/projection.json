@@ -1,0 +1,65 @@
+{
+  "remaining_s": 18850.31626170002,
+  "remaining_h": 5.236198961583339,
+  "cells": [
+    {
+      "label": "e16",
+      "task": "synth:S2_multikey",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 80.979,
+      "remaining_s": 2834.3
+    },
+    {
+      "label": "e16",
+      "task": "synth:S2_multivalue",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 96.082,
+      "remaining_s": 3362.9
+    },
+    {
+      "label": "e16",
+      "task": "babilong:qa1",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 71.456,
+      "remaining_s": 2501.0
+    },
+    {
+      "label": "e16",
+      "task": "babilong:qa2",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 73.943,
+      "remaining_s": 2588.0
+    },
+    {
+      "label": "e16",
+      "task": "babilong:qa3",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 72.272,
+      "remaining_s": 2529.5
+    },
+    {
+      "label": "e16",
+      "task": "babilong:qa4",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 71.286,
+      "remaining_s": 2495.0
+    },
+    {
+      "label": "e16",
+      "task": "babilong:qa5",
+      "length": "128k",
+      "done": 5,
+      "seconds_per_example": 72.562,
+      "remaining_s": 2539.7
+    }
+  ],
+  "unmeasured": [],
+  "stage": "e16",
+  "pilot_elapsed_s": 2309.2
+}

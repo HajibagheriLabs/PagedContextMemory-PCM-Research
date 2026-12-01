@@ -1,7 +1,7 @@
 {
   "env": {
-    "timestamp_utc": "2026-12-01T03:06:28+00:00",
-    "git_commit": "3b55ffb4804661b8b2016ae70ea02bc3ed5d28e3",
+    "timestamp_utc": "2026-12-01T10:32:19+00:00",
+    "git_commit": "4b36b2494fb4878db4f6da277a64eda2aa65430c",
     "git_dirty": false,
     "python": "3.11.15",
     "platform": "Windows-10-10.0.19044-SP0",
@@ -1240,9 +1240,9 @@
     "phase_a_rescore_mismatches": {}
   },
   "e16": {
-    "pairs": 0,
+    "pairs": 280,
     "unmatched_prompts": 0,
-    "missing": 280,
+    "missing": 0,
     "failed": 0,
     "over_validated": {
       "count": 0,
@@ -1250,143 +1250,305 @@
     },
     "families": {
       "S2": {
-        "n": 0,
-        "identical": 0,
-        "identical_rate": null,
-        "acc_new": null,
-        "acc_ref": null,
-        "diff": null,
-        "lo": null,
-        "hi": null,
-        "ci_contains_0": null,
+        "n": 80,
+        "identical": 13,
+        "identical_rate": 0.1625,
+        "acc_new": 0.3375,
+        "acc_ref": 0.3125,
+        "diff": 0.025,
+        "lo": -0.1,
+        "hi": 0.15,
+        "ci_contains_0": true,
         "pt_minus_m1_e2": {
-          "n": 0,
-          "diff": null,
-          "lo": null,
-          "hi": null,
-          "p_le_0": null,
-          "excludes_0": null
+          "n": 80,
+          "diff": 0.55,
+          "lo": 0.425,
+          "hi": 0.675,
+          "p_le_0": 0.0,
+          "excludes_0": true
         },
         "pt_minus_m1_e16": {
-          "n": 0,
-          "diff": null,
-          "lo": null,
-          "hi": null,
-          "p_le_0": null,
-          "excludes_0": null
+          "n": 80,
+          "diff": 0.525,
+          "lo": 0.4,
+          "hi": 0.65,
+          "p_le_0": 0.0,
+          "excludes_0": true
         },
-        "acc_pt": null,
+        "acc_pt": 0.8625,
         "h1_reading_changes": false,
-        "examples": []
+        "examples": [
+          {
+            "task": "synth:S2_multikey",
+            "id": "S2_multikey-128k-s0-0000",
+            "score_ref": 1.0,
+            "score_new": 1.0,
+            "pred_ref": "4391399",
+            "pred_new": "The special magic number for hazel-pelican is: 4391399."
+          },
+          {
+            "task": "synth:S2_multikey",
+            "id": "S2_multikey-128k-s0-0001",
+            "score_ref": 1.0,
+            "score_new": 0.0,
+            "pred_ref": "The special magic number for brisk-badger mentioned in the text is 2753599.",
+            "pred_new": "3906357"
+          },
+          {
+            "task": "synth:S2_multikey",
+            "id": "S2_multikey-128k-s0-0002",
+            "score_ref": 0.0,
+            "score_new": 0.0,
+            "pred_ref": "The special magic number for amber-otter mentioned in the text is **3583387**.",
+            "pred_new": "The special magic number for amber-otter is: 3583387."
+          },
+          {
+            "task": "synth:S2_multikey",
+            "id": "S2_multikey-128k-s0-0004",
+            "score_ref": 1.0,
+            "score_new": 1.0,
+            "pred_ref": "The special magic number for frosty-beacon mentioned in the text is **2049846**.",
+            "pred_new": "The special magic number for frosty-beacon is **2049846**."
+          },
+          {
+            "task": "synth:S2_multikey",
+            "id": "S2_multikey-128k-s0-0005",
+            "score_ref": 0.0,
+            "score_new": 1.0,
+            "pred_ref": "The special magic number for fallow-spindle mentioned in the text is **2359005**.",
+            "pred_new": "The special magic number for fallow-spindle mentioned in the text is **2464323**."
+          },
+          {
+            "task": "synth:S2_multikey",
+            "id": "S2_multikey-128k-s0-0006",
+            "score_ref": 0.0,
+            "score_new": 0.0,
+            "pred_ref": "The special magic number for ivory-spindle mentioned in the text is **3843232**.",
+            "pred_new": "The special magic number for ivory-spindle mentioned in the text is 3880136."
+          },
+          {
+            "task": "synth:S2_multikey",
+            "id": "S2_multikey-128k-s0-0007",
+            "score_ref": 0.0,
+            "score_new": 0.0,
+            "pred_ref": "The special magic number for the tawny-ferret mentioned in the text is **3111087**.",
+            "pred_new": "The special magic number for tawny-ferret is: 3111087."
+          },
+          {
+            "task": "synth:S2_multikey",
+            "id": "S2_multikey-128k-s0-0009",
+            "score_ref": 1.0,
+            "score_new": 0.0,
+            "pred_ref": "The special magic number for hazel-bison mentioned in the text is **2651423**.",
+            "pred_new": "The special magic number for hazel-bison is: 2584622."
+          },
+          {
+            "task": "synth:S2_multikey",
+            "id": "S2_multikey-128k-s0-0010",
+            "score_ref": 1.0,
+            "score_new": 0.0,
+            "pred_ref": "The special magic number for brisk-summit mentioned in the text is **1148847**.",
+            "pred_new": "3378863"
+          },
+          {
+            "task": "synth:S2_multikey",
+            "id": "S2_multikey-128k-s0-0011",
+            "score_ref": 0.0,
+            "score_new": 1.0,
+            "pred_ref": "2782538",
+            "pred_new": "2892696"
+          }
+        ]
       },
       "BABILong": {
-        "n": 0,
-        "identical": 0,
-        "identical_rate": null,
-        "acc_new": null,
-        "acc_ref": null,
-        "diff": null,
-        "lo": null,
-        "hi": null,
-        "ci_contains_0": null,
+        "n": 200,
+        "identical": 64,
+        "identical_rate": 0.32,
+        "acc_new": 0.26,
+        "acc_ref": 0.26,
+        "diff": 0.0,
+        "lo": -0.055,
+        "hi": 0.055,
+        "ci_contains_0": true,
         "pt_minus_m1_e2": {
-          "n": 0,
-          "diff": null,
-          "lo": null,
-          "hi": null,
-          "p_le_0": null,
-          "excludes_0": null
+          "n": 200,
+          "diff": 0.19,
+          "lo": 0.115,
+          "hi": 0.265,
+          "p_le_0": 0.0,
+          "excludes_0": true
         },
         "pt_minus_m1_e16": {
-          "n": 0,
-          "diff": null,
-          "lo": null,
-          "hi": null,
-          "p_le_0": null,
-          "excludes_0": null
+          "n": 200,
+          "diff": 0.19,
+          "lo": 0.11,
+          "hi": 0.275,
+          "p_le_0": 0.0,
+          "excludes_0": true
         },
-        "acc_pt": null,
+        "acc_pt": 0.45,
         "h1_reading_changes": false,
-        "examples": []
+        "examples": [
+          {
+            "task": "babilong:qa1",
+            "id": "babilong-qa1-128k-001",
+            "score_ref": 0.0,
+            "score_new": 0.0,
+            "pred_ref": "The most recent location of Sandra is the hospital.",
+            "pred_new": "The most recent location of Sandra is the umbilical region."
+          },
+          {
+            "task": "babilong:qa1",
+            "id": "babilong-qa1-128k-002",
+            "score_ref": 0.0,
+            "score_new": 0.0,
+            "pred_ref": "The most recent location of Mary is the Pavilion.",
+            "pred_new": "The most recent location of Mary is the Meramec Valley."
+          },
+          {
+            "task": "babilong:qa1",
+            "id": "babilong-qa1-128k-003",
+            "score_ref": 0.0,
+            "score_new": 0.0,
+            "pred_ref": "The most recent location of John is the city.",
+            "pred_new": "The most recent location of John is the battlefield."
+          },
+          {
+            "task": "babilong:qa1",
+            "id": "babilong-qa1-128k-004",
+            "score_ref": 1.0,
+            "score_new": 0.0,
+            "pred_ref": "The most recent location of Sandra is the bedroom of her house.",
+            "pred_new": "The most recent location of Sandra is the Dew Drop Inn."
+          },
+          {
+            "task": "babilong:qa1",
+            "id": "babilong-qa1-128k-005",
+            "score_ref": 0.0,
+            "score_new": 0.0,
+            "pred_ref": "The most recent location of John is balcony.",
+            "pred_new": "The most recent location of John is the United States."
+          },
+          {
+            "task": "babilong:qa1",
+            "id": "babilong-qa1-128k-006",
+            "score_ref": 0.0,
+            "score_new": 0.0,
+            "pred_ref": "The most recent location of Mary is the city jail.",
+            "pred_new": "The most recent location of Mary is the little waiting room from which they had emerged."
+          },
+          {
+            "task": "babilong:qa1",
+            "id": "babilong-qa1-128k-007",
+            "score_ref": 0.0,
+            "score_new": 0.0,
+            "pred_ref": "The most recent location of Sandra is in the United States.",
+            "pred_new": "The most recent location of Sandra is in the kitchen."
+          },
+          {
+            "task": "babilong:qa1",
+            "id": "babilong-qa1-128k-008",
+            "score_ref": 1.0,
+            "score_new": 0.0,
+            "pred_ref": "The most recent location of Mary is the kitchen.",
+            "pred_new": "The most recent location of Mary is the lone house by the bay."
+          },
+          {
+            "task": "babilong:qa1",
+            "id": "babilong-qa1-128k-009",
+            "score_ref": 0.0,
+            "score_new": 0.0,
+            "pred_ref": "The most recent location of John is the Griffin.",
+            "pred_new": "The most recent location of John is the Highlands."
+          },
+          {
+            "task": "babilong:qa1",
+            "id": "babilong-qa1-128k-010",
+            "score_ref": 0.0,
+            "score_new": 0.0,
+            "pred_ref": "The most recent location of Daniel is the house.",
+            "pred_new": "The most recent location of Daniel is the kitchen."
+          }
+        ]
       }
     },
     "tasks": {
       "synth:S2_multikey": {
-        "n": 0,
-        "identical": 0,
-        "identical_rate": null,
-        "acc_new": null,
-        "acc_ref": null,
-        "diff": null,
-        "lo": null,
-        "hi": null,
-        "ci_contains_0": null
+        "n": 40,
+        "identical": 9,
+        "identical_rate": 0.225,
+        "acc_new": 0.35,
+        "acc_ref": 0.35,
+        "diff": 0.0,
+        "lo": -0.175,
+        "hi": 0.175,
+        "ci_contains_0": true
       },
       "synth:S2_multivalue": {
-        "n": 0,
-        "identical": 0,
-        "identical_rate": null,
-        "acc_new": null,
-        "acc_ref": null,
-        "diff": null,
-        "lo": null,
-        "hi": null,
-        "ci_contains_0": null
+        "n": 40,
+        "identical": 4,
+        "identical_rate": 0.1,
+        "acc_new": 0.325,
+        "acc_ref": 0.275,
+        "diff": 0.05,
+        "lo": -0.125,
+        "hi": 0.225,
+        "ci_contains_0": true
       },
       "babilong:qa1": {
-        "n": 0,
-        "identical": 0,
-        "identical_rate": null,
-        "acc_new": null,
-        "acc_ref": null,
-        "diff": null,
-        "lo": null,
-        "hi": null,
-        "ci_contains_0": null
+        "n": 40,
+        "identical": 15,
+        "identical_rate": 0.375,
+        "acc_new": 0.125,
+        "acc_ref": 0.175,
+        "diff": -0.05,
+        "lo": -0.15,
+        "hi": 0.05,
+        "ci_contains_0": true
       },
       "babilong:qa2": {
-        "n": 0,
-        "identical": 0,
-        "identical_rate": null,
-        "acc_new": null,
-        "acc_ref": null,
-        "diff": null,
-        "lo": null,
-        "hi": null,
-        "ci_contains_0": null
+        "n": 40,
+        "identical": 16,
+        "identical_rate": 0.4,
+        "acc_new": 0.2,
+        "acc_ref": 0.175,
+        "diff": 0.025,
+        "lo": -0.075,
+        "hi": 0.15,
+        "ci_contains_0": true
       },
       "babilong:qa3": {
-        "n": 0,
-        "identical": 0,
-        "identical_rate": null,
-        "acc_new": null,
-        "acc_ref": null,
-        "diff": null,
-        "lo": null,
-        "hi": null,
-        "ci_contains_0": null
+        "n": 40,
+        "identical": 11,
+        "identical_rate": 0.275,
+        "acc_new": 0.275,
+        "acc_ref": 0.275,
+        "diff": 0.0,
+        "lo": -0.125,
+        "hi": 0.125,
+        "ci_contains_0": true
       },
       "babilong:qa4": {
-        "n": 0,
-        "identical": 0,
-        "identical_rate": null,
-        "acc_new": null,
-        "acc_ref": null,
-        "diff": null,
-        "lo": null,
-        "hi": null,
-        "ci_contains_0": null
+        "n": 40,
+        "identical": 12,
+        "identical_rate": 0.3,
+        "acc_new": 0.15,
+        "acc_ref": 0.2,
+        "diff": -0.05,
+        "lo": -0.15,
+        "hi": 0.05,
+        "ci_contains_0": true
       },
       "babilong:qa5": {
-        "n": 0,
-        "identical": 0,
-        "identical_rate": null,
-        "acc_new": null,
-        "acc_ref": null,
-        "diff": null,
-        "lo": null,
-        "hi": null,
-        "ci_contains_0": null
+        "n": 40,
+        "identical": 10,
+        "identical_rate": 0.25,
+        "acc_new": 0.55,
+        "acc_ref": 0.475,
+        "diff": 0.075,
+        "lo": -0.1,
+        "hi": 0.25,
+        "ci_contains_0": true
       }
     },
     "ecl90_m1": {
@@ -1409,13 +1571,17 @@
         "why": "M1's curve stops at or below 32K, where it is the native run; E16 changes 128K only"
       }
     },
-    "seconds_per_example": null,
-    "peak_reserved_gib": null,
-    "peak_allocated_gib": null
+    "seconds_per_example": 76.29359669535711,
+    "peak_reserved_gib": 30.33203125,
+    "peak_allocated_gib": 19.38527822494507
   },
   "commits": {
     "E15_bridge": {
       "c9bbc9d|ok": 2800
+    },
+    "E16_vendor_yarn": {
+      "01b09fe|ok": 5,
+      "4b36b24|ok": 275
     }
   }
 }

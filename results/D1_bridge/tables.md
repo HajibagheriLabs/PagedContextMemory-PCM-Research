@@ -50,3 +50,12 @@ Gate G4: FAIL (BF16; per family (S2, BABILong; both conditions pooled): paired-d
 | pcm-text-128k|babilong:qa4 | 100 | 96 | 41.0 | 42.0 | +1.0 [+0.0, +3.0] |
 | pcm-text-128k|babilong:qa5 | 100 | 98 | 68.0 | 68.0 | +0.0 [-3.0, +3.0] |
 
+## E16 (M1 at 128K, original 32,768) against E2 (original 40,960)
+
+| Family | Pairs | Acc. E2 | Acc. E16 | E16 - E2 [95% CI] | P-T - M1 with E2 | P-T - M1 with E16 | H1 reading changes |
+|---|---|---|---|---|---|---|---|
+| S2 | 80 | 31.2 | 33.8 | +2.5 [-10.0, +15.0] | +55.0 [+42.5, +67.5] | +52.5 [+40.0, +65.0] | no |
+| BABILong | 200 | 26.0 | 26.0 | +0.0 [-5.5, +5.5] | +19.0 [+11.5, +26.5] | +19.0 [+11.0, +27.5] | no |
+
+Prompts plus answers above 131,072 tokens: 0 (max 0 over).
+

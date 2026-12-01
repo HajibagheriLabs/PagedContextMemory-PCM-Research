@@ -3,8 +3,10 @@
 Date: 2026-12-01. Machine: local workstation (RTX 3090 24 GB, 16 GB RAM, Windows 10).
 Reader: Qwen3-1.7B, greedy, thinking off. Engines: Phase A's Hugging Face stack (bf16) and llama.cpp b11681.
 
-**Status.** E15 and the diagnostic after it are complete. **Gate G4 FAILS** (section 1). E16 has not run yet: it
-uses the HF stack only (about 6 GPU-hours), and is started by the owner (section 4).
+**Status.** E15, the diagnostic after it and E16 are complete. **Gate G4 FAILS** (section 1). The decision on it,
+delegated by the owner: llama.cpp is accepted as Phase D's engine, with G4 recorded as failed and the measured
+difference stated wherever Phase A and Phase D numbers meet (D-063, section 5). E16 changes no Phase A conclusion
+(section 4).
 
 Every number below is read from a file under `results/`:
 
@@ -12,9 +14,10 @@ Every number below is read from a file under `results/`:
 |---|---|
 | `results/E15_bridge/runs.jsonl` | E15: 2,800 rows (2 engines x 2 conditions x 7 tasks x 100), all on clean commit `c9bbc9d`, none failed |
 | `results/E15_diag/runs.jsonl` | the diagnostic of D-062: 380 rows on clean commit `3b55ffb` |
-| `results/D1_bridge/summary.json`, `tables.md` | E15 and Gate G4 by the reading of D-061, `scripts/d1_summary.py` |
+| `results/E16_vendor_yarn/runs.jsonl` | E16: 280 rows (7 tasks x 40), none failed; 5 on clean commit `01b09fe`, 275 on clean commit `4b36b24` (section 4) |
+| `results/D1_bridge/summary.json`, `tables.md` | E15, Gate G4 and E16 by the reading of D-061, `scripts/d1_summary.py` |
 | `results/D1_bridge/diagnostic.json` | the diagnostic, `scripts/d1_diagnose.py` |
-| Phase A rows used | `results/E0_floor` (`native-1.7B`, `c6b62789d4b7`, 8K), `results/E6_kv` (`pcm-text`, `ca2cfd763dd9`, 128K) |
+| Phase A rows used | `results/E0_floor` (`native-1.7B`, `c6b62789d4b7`, 8K), `results/E6_kv` (`pcm-text`, `ca2cfd763dd9`, 128K), `results/E2_dense` (`m1-yarn-1.7B`, `a435bc8ee970`, 128K) |
 
 How E15 and G4 are read was fixed in D-061 before any row; the diagnostic was fixed in D-062 after E15's result and
 before its own rows.
@@ -113,36 +116,81 @@ llama.cpp took 0.86 s per example with BF16 and 0.78 s with Q8_0 (prompt plus an
 128K; `summary.json`). Peak VRAM of the Python process (embedder only) was 1.1 GiB; the server's memory is not visible
 to it on Windows (D0 measured 7.1 GiB for the 1.7B BF16 server with a 32K context).
 
-## 4. E16: the vendor YaRN recipe on Phase A's reader (not run yet)
+## 4. E16: the vendor YaRN recipe on Phase A's reader
 
 E16 reruns Phase A's dense YaRN at 128K (HF stack, factor 4) with `original_max_position_embeddings` = 32,768 instead
-of the shipped 40,960, on the first 40 examples of S2 multi-key, S2 multi-value and BABILong qa1–qa5 (280 rows), paired
+of the shipped 40,960, on the first 40 examples of S2 multi-key, S2 multi-value and BABILong qa1-qa5 (280 rows), paired
 with E2. It does not use llama.cpp. Facts fixed before the run (D-061):
 
 - In the installed library the change moves YaRN's interpolation ramp down by one of 64 frequency pairs, which lowers
-  the frequencies of the 17 pairs inside the ramp (pairs 24–40, wavelengths of about 1.1K–35K tokens) by 4.4% to 15%;
+  the frequencies of the 17 pairs inside the ramp (pairs 24-40, wavelengths of about 1.1K-35K tokens) by 4.4% to 15%;
   the attention scaling is unchanged (1.1386). Tested in `tests/test_d1.py`.
-- None of the 280 prompts plus answers exceeds 131,072 tokens, the length Qwen validated the recipe to.
 - M1's ECL90 cannot change: in A8 it stops at 16K on S2 and at 8K on BABILong, where M1's curve is the native run. Only
-  P-T − M1 at 128K can change Phase A's reading of H1 (A8: +55.0 [+42.5, +67.5] on S2, +19.0 [+11.5, +26.5] on
-  BABILong).
+  P-T - M1 at 128K can change Phase A's reading of H1.
 
-Projected from E2's own timings (the same computation): about 6.0 hours.
+**Rows.** 280 of 280, none failed, every one paired with the E2 row of the same example and prompt length; no prompt
+plus answer exceeds 131,072 tokens, the length Qwen validated the recipe to (longest prompt 130,894). The first 5 rows
+(the S2 multi-key pilot) are on clean commit `01b09fe`, the other 275 on clean commit `4b36b24`. Between the two only
+`scripts/run_d1.py` changed: the first attempt stopped at the memory check before the second cell, because the check
+counted the first cell's cached GPU memory as used, and the fix returns that memory before each cell. The method (hash
+`770038ceb17c`) and the code that computes an answer are the same in both.
 
-## 5. Decisions for the owner
+| Family | Pairs | Identical answers | E2 (original 40,960) | E16 (original 32,768) | E16 - E2 [95% CI] |
+|---|---|---|---|---|---|
+| S2 | 80 | 13 (16%) | 31.2 | 33.8 | +2.5 [-10.0, +15.0] |
+| BABILong | 200 | 64 (32%) | 26.0 | 26.0 | +0.0 [-5.5, +5.5] |
 
-1. **Gate G4** failed on BABILong's interval (−0.7 [−1.4, −0.1]) with 96.8% identical answers; the diagnostic traces the
-   difference to bfloat16 rounding in Phase A's engine. Options, as the specification leaves them: (a) keep G4 failed and
-   diagnose further before any llama.cpp result is used (the next step would be a bridge against an HF float32
-   reference, which is a change of the gate after seeing data and would be recorded as such); (b) accept llama.cpp with
-   the measured difference stated wherever Phase A and Phase D numbers meet (S2 −0.2, BABILong −0.7 points on the 1.7B);
-   (c) another course the owner names.
-2. **E16** can run whatever G4's outcome, since it does not use llama.cpp.
+By task (40 pairs each; E2 / E16 accuracy, identical answers, difference [95% CI]):
+
+| Task | E2 | E16 | Identical | E16 - E2 |
+|---|---|---|---|---|
+| S2 multi-key | 35.0 | 35.0 | 9 | +0.0 [-17.5, +17.5] |
+| S2 multi-value | 27.5 | 32.5 | 4 | +5.0 [-12.5, +22.5] |
+| BABILong qa1 | 17.5 | 12.5 | 15 | -5.0 [-15.0, +5.0] |
+| qa2 | 17.5 | 20.0 | 16 | +2.5 [-7.5, +15.0] |
+| qa3 | 27.5 | 27.5 | 11 | +0.0 [-12.5, +12.5] |
+| qa4 | 20.0 | 15.0 | 12 | -5.0 [-15.0, +5.0] |
+| qa5 | 47.5 | 55.0 | 10 | +7.5 [-10.0, +25.0] |
+
+**Phase A's reading of H1** (P-T at 128K: E6's `pcm-text` rows on the same 40 examples per task):
+
+| Family | P-T | P-T - M1, M1 = E2 (as in A8) | P-T - M1, M1 = E16 | Reading changes |
+|---|---|---|---|---|
+| S2 | 86.2 | +55.0 [+42.5, +67.5] | +52.5 [+40.0, +65.0] | no |
+| BABILong | 45.0 | +19.0 [+11.5, +26.5] | +19.0 [+11.0, +27.5] | no |
+
+What it means:
+
+- **No Phase A conclusion changes**, by the rule fixed before the run (D-061 (8)): M1's ECL90 cannot move, and P-T - M1
+  at 128K keeps its sign and an interval far from 0 on both families. No correction entry is needed.
+- The recipe changes the answers much more than the accuracy: only 16% of S2 answers and 32% of BABILong answers are
+  the same under the two recipes, yet the accuracy is unchanged within the noise. Under both recipes the 1.7B's dense
+  YaRN at 128K stays far below its native 8K accuracy (references of A3: S2 82.5, BABILong 57.2).
+- What E16 can exclude is limited by its size: with 80 pairs on S2 it rules out a loss of more than 10 points or a gain
+  of more than 15 from the recipe; with 200 pairs on BABILong, a change of more than 5.5 points either way.
+- Cost: 76.3 s per example; peak allocated 19.4 GiB, peak reserved 30.3 GiB. As in E2 (A4), the reserved figure
+  exceeds the 24 GB card because the driver spills to system memory; no row failed.
+
+## 5. Gate G4: the decision (D-063)
+
+The owner delegated the decision on G4. It was taken after E15, the diagnostic and E16, and before any Phase D row:
+
+- **G4 stays recorded as failed** by its rule. It is never reported as passed.
+- **llama.cpp b11681 is accepted as Phase D's engine.** The four causes the specification asks to check are identical
+  in both engines (section 2), so there is nothing in llama.cpp to fix and D1 is not rerun. The diagnostic places the
+  difference in the bfloat16 rounding of Phase A's engine.
+- No bridge against a float32 reference is run: it would change the gate's reference after seeing the data.
+- Wherever a Phase A number and a Phase D number are put side by side, the measured difference on the 1.7B goes with
+  it: S2 -0.2 [-1.8, +1.2] and BABILong -0.7 [-1.4, -0.1] points with the BF16 file; S2 -2.0 [-4.0, -0.2] and BABILong
+  -0.9 [-1.9, +0.0] with the Q8_0 file.
+- No hypothesis test pairs a Phase A row with a Phase D row: H7-H14 compare methods within Phase D, each comparison on
+  one engine.
 
 ## 6. Deviations
 
 D-060 (decisions delegated by the owner for D2: answer budgets of Code.Debug, Code.Run and LongCodeQA; LongCodeQA placed
-by Qwen3 length and resampled by repository), D-061 (how E15, G4 and E16 are read), D-062 (the diagnostic).
+by Qwen3 length and resampled by repository), D-061 (how E15, G4 and E16 are read), D-062 (the diagnostic), D-063 (the
+decision on G4, delegated by the owner).
 
 ## Files added
 
