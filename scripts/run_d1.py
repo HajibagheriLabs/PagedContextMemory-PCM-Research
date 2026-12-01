@@ -129,6 +129,22 @@ def project(todo: list[dict], by_cell: dict) -> dict:
     return {"remaining_s": total, "remaining_h": total / 3600, "cells": per_cell, "unmeasured": unmeasured}
 
 
+def release_cached_memory() -> None:
+    """Return to the driver the memory PyTorch keeps reserved from the previous cell (a dense 128K cell leaves about
+    14 GiB of KV cache in the caching allocator). The runner's preflight measures the device's free memory, which does
+    not count this process's reserved-but-unused blocks; without this the next cell's check fails (as run_a4 does)."""
+    import gc
+
+    gc.collect()
+    try:
+        import torch
+
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:  # noqa: BLE001 - housekeeping only
+        pass
+
+
 def run_cells(todo, cfg, tcfg, session, pilot: bool, retry_failed: bool = False) -> list[dict]:
     summaries = []
     for c in todo:
@@ -139,6 +155,7 @@ def run_cells(todo, cfg, tcfg, session, pilot: bool, retry_failed: bool = False)
             continue
         examples = R.load_examples(c["task"], c["length"], c["n"], cfg["seed"], tcfg)
         inst = session.method_for(c["mcfg"])
+        release_cached_memory()
         summaries.append(R.run(c["mcfg"], c["task"], c["length"], None, seed=cfg["seed"], exp=c["exp"], pilot=pilot,
                                pilot_n=max(0, cfg["pilot_n"] - done) if pilot else cfg["pilot_n"],
                                retry_failed=retry_failed, examples=examples, method=inst, cfg=tcfg, log=log))
