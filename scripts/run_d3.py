@@ -32,7 +32,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import d3_summary as D  # noqa: E402
 from pcm.eval import runner as R  # noqa: E402
-from pcm.runlog import atomic_write_json  # noqa: E402
+from pcm.runlog import JsonlLog, atomic_write_json  # noqa: E402
 from pcm.tasks.common import load_task_config  # noqa: E402
 from run_a4 import Session, read_rows  # noqa: E402
 
@@ -209,6 +209,9 @@ def stage(name: str, args, cfg: dict, tcfg: dict, ccfg: dict) -> int:
     proj.update({"stage": name, "part": args.part, "pilot_elapsed_s": round(time.perf_counter() - t0, 1), **checks})
     tag = name + (f"_{args.part}" if args.part else "") + ("_partial" if (args.tasks or args.readers) else "")
     atomic_write_json(REPO_ROOT / "results" / exp / f"projection_{tag}.json", proj)
+    # every invocation is also appended: a later invocation whose pilot runs nothing must not erase a pilot's record
+    JsonlLog(REPO_ROOT / "results" / exp / "projections.jsonl", id_field="timestamp_utc").append(
+        {**proj, "tag": tag, "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%S")})
     peak = max((checks.get("vram") or {}).values(), default=None)
     log(f"stage {name}: projected {proj['remaining_h']:.2f} h for what is left; peak device memory in the pilot "
         f"{peak if peak is None else round(peak, 2)} GiB" + (f"; not measured: {proj['unmeasured']}" if proj["unmeasured"] else ""))

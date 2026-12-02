@@ -1,0 +1,124 @@
+{
+  "remaining_s": 706.400735899857,
+  "remaining_h": 0.19622242663884915,
+  "cells": [
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "synth:S4_count",
+      "length": "8k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 1.302,
+      "remaining_s": 123.6
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "babilong:qa7",
+      "length": "8k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 1.11,
+      "remaining_s": 105.5
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "code:CR4",
+      "length": "8k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 1.307,
+      "remaining_s": 124.2
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "synth:S4_count",
+      "length": "8k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 1.309,
+      "remaining_s": 124.4
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "babilong:qa7",
+      "length": "8k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 1.105,
+      "remaining_s": 105.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "code:CR4",
+      "length": "8k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 1.303,
+      "remaining_s": 123.8
+    }
+  ],
+  "unmeasured": [],
+  "stage": "e18",
+  "part": "floors",
+  "pilot_elapsed_s": 107.8,
+  "vram": {
+    "n0-4b-c16k": 7.1640625,
+    "n0-4b-2507-c16k": 7.1640625
+  },
+  "throughput": {
+    "n0-4b-c16k synth:S4_count 8k": {
+      "median_prompt_tok_per_s": 6492.796660487918,
+      "reference": 6640.467945475533,
+      "reference_reader": "reader_4b",
+      "reference_cell": 8192,
+      "ratio": 1.0227438641173336,
+      "slow": false
+    },
+    "n0-4b-c16k babilong:qa7 8k": {
+      "median_prompt_tok_per_s": 6589.531757687495,
+      "reference": 6640.467945475533,
+      "reference_reader": "reader_4b",
+      "reference_cell": 8192,
+      "ratio": 1.0077298645277208,
+      "slow": false
+    },
+    "n0-4b-c16k code:CR4 8k": {
+      "median_prompt_tok_per_s": 6458.020904295391,
+      "reference": 6640.467945475533,
+      "reference_reader": "reader_4b",
+      "reference_cell": 8192,
+      "ratio": 1.0282512311254353,
+      "slow": false
+    },
+    "n0-4b-2507-c16k synth:S4_count 8k": {
+      "median_prompt_tok_per_s": 6493.567811041268,
+      "reference": 6765.813809627245,
+      "reference_reader": "reader_4b_2507",
+      "reference_cell": 8192,
+      "ratio": 1.041925487884036,
+      "slow": false
+    },
+    "n0-4b-2507-c16k babilong:qa7 8k": {
+      "median_prompt_tok_per_s": 6590.172961351564,
+      "reference": 6765.813809627245,
+      "reference_reader": "reader_4b_2507",
+      "reference_cell": 8192,
+      "ratio": 1.0266519330077886,
+      "slow": false
+    },
+    "n0-4b-2507-c16k code:CR4 8k": {
+      "median_prompt_tok_per_s": 6461.436703781724,
+      "reference": 6765.813809627245,
+      "reference_reader": "reader_4b_2507",
+      "reference_cell": 8192,
+      "ratio": 1.0471067225137989,
+      "slow": false
+    }
+  }
+}

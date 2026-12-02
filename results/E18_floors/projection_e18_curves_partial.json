@@ -1,0 +1,160 @@
+{
+  "remaining_s": 5163.616850100312,
+  "remaining_h": 1.4343380139167534,
+  "cells": [
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "babilong:qa1",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 4.264,
+      "remaining_s": 405.1
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "code:CR1",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 4.626,
+      "remaining_s": 439.5
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "babilong:qa1",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 10.793,
+      "remaining_s": 1025.3
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "code:CR1",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 11.67,
+      "remaining_s": 1108.6
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "babilong:qa1",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 2.935,
+      "remaining_s": 278.8
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "code:CR1",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 3.215,
+      "remaining_s": 305.4
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "babilong:qa1",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 8.135,
+      "remaining_s": 772.8
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "code:CR1",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 8.717,
+      "remaining_s": 828.1
+    }
+  ],
+  "unmeasured": [],
+  "stage": "e18",
+  "part": "curves",
+  "pilot_elapsed_s": 328.3,
+  "vram": {
+    "n0-8b-q8-c32k": 12.966796875,
+    "n0-4b-2507-c32k": 9.427734375
+  },
+  "throughput": {
+    "n0-8b-q8-c32k babilong:qa1 16k": {
+      "median_prompt_tok_per_s": 3696.28401201513,
+      "reference": 4290.45410622959,
+      "reference_reader": "reader_8b",
+      "reference_cell": 8192,
+      "ratio": 1.1607479545086505,
+      "slow": false
+    },
+    "n0-8b-q8-c32k code:CR1 16k": {
+      "median_prompt_tok_per_s": 3631.5190918947214,
+      "reference": 4290.45410622959,
+      "reference_reader": "reader_8b",
+      "reference_cell": 8192,
+      "ratio": 1.181448864142161,
+      "slow": false
+    },
+    "n0-8b-q8-c32k babilong:qa1 32k": {
+      "median_prompt_tok_per_s": 2931.809767445289,
+      "reference": 2896.9235718961136,
+      "reference_reader": "reader_8b",
+      "reference_cell": 32640,
+      "ratio": 0.988100798374932,
+      "slow": false
+    },
+    "n0-8b-q8-c32k code:CR1 32k": {
+      "median_prompt_tok_per_s": 2871.2079680981205,
+      "reference": 2896.9235718961136,
+      "reference_reader": "reader_8b",
+      "reference_cell": 32640,
+      "ratio": 1.0089563710061125,
+      "slow": false
+    },
+    "n0-4b-2507-c32k babilong:qa1 16k": {
+      "median_prompt_tok_per_s": 5374.490374021153,
+      "reference": 6765.813809627245,
+      "reference_reader": "reader_4b_2507",
+      "reference_cell": 8192,
+      "ratio": 1.258875416789539,
+      "slow": false
+    },
+    "n0-4b-2507-c32k code:CR1 16k": {
+      "median_prompt_tok_per_s": 5246.635309964262,
+      "reference": 6765.813809627245,
+      "reference_reader": "reader_4b_2507",
+      "reference_cell": 8192,
+      "ratio": 1.289552905798084,
+      "slow": false
+    },
+    "n0-4b-2507-c32k babilong:qa1 32k": {
+      "median_prompt_tok_per_s": 3901.058335924859,
+      "reference": 3877.864380247413,
+      "reference_reader": "reader_4b_2507",
+      "reference_cell": 32640,
+      "ratio": 0.9940544453119676,
+      "slow": false
+    },
+    "n0-4b-2507-c32k code:CR1 32k": {
+      "median_prompt_tok_per_s": 3796.4476047420485,
+      "reference": 3877.864380247413,
+      "reference_reader": "reader_4b_2507",
+      "reference_cell": 32640,
+      "ratio": 1.0214455153822402,
+      "slow": false
+    }
+  }
+}

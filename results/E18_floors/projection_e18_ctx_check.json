@@ -1,0 +1,51 @@
+{
+  "remaining_s": 60.16213379996043,
+  "remaining_h": 0.016711703833322343,
+  "cells": [
+    {
+      "label": "ctx_check/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "synth:S2_multikey",
+      "length": "8k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 2.088,
+      "remaining_s": 31.3
+    },
+    {
+      "label": "ctx_check/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "babilong:qa1",
+      "length": "8k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 1.922,
+      "remaining_s": 28.8
+    }
+  ],
+  "unmeasured": [],
+  "stage": "e18",
+  "part": "ctx_check",
+  "pilot_elapsed_s": 45.7,
+  "vram": {
+    "n0-8b-q8-c32k": 12.9658203125
+  },
+  "throughput": {
+    "n0-8b-q8-c32k synth:S2_multikey 8k": {
+      "median_prompt_tok_per_s": 4190.3566980232845,
+      "reference": 4290.45410622959,
+      "reference_reader": "reader_8b",
+      "reference_cell": 8192,
+      "ratio": 1.023887562663466,
+      "slow": false
+    },
+    "n0-8b-q8-c32k babilong:qa1 8k": {
+      "median_prompt_tok_per_s": 4225.90580314354,
+      "reference": 4290.45410622959,
+      "reference_reader": "reader_8b",
+      "reference_cell": 8192,
+      "ratio": 1.0152744301678553,
+      "slow": false
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "remaining_s": 1629.881713899871,
+  "remaining_h": 0.45274492052774196,
+  "cells": [
+    {
+      "label": "validity/no_context/8b-q8",
+      "method": "nc-8b-q8-c16k",
+      "task": "code:CR1",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.095,
+      "remaining_s": 9.1
+    },
+    {
+      "label": "validity/no_context/8b-q8",
+      "method": "nc-8b-q8-c16k",
+      "task": "code:CR2",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.062,
+      "remaining_s": 5.9
+    },
+    {
+      "label": "validity/no_context/8b-q8",
+      "method": "nc-8b-q8-c16k",
+      "task": "code:CR3",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.334,
+      "remaining_s": 31.7
+    },
+    {
+      "label": "validity/no_context/8b-q8",
+      "method": "nc-8b-q8-c16k",
+      "task": "code:CR4",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.048,
+      "remaining_s": 4.5
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-code-8b-q8-c32k",
+      "task": "code:CR1",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.521,
+      "remaining_s": 49.5
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-code-8b-q8-c32k",
+      "task": "code:CR2",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.529,
+      "remaining_s": 50.3
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-code-8b-q8-c32k",
+      "task": "code:CR3",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.757,
+      "remaining_s": 71.9
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-code-8b-q8-c32k",
+      "task": "code:CR4",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 1.09,
+      "remaining_s": 103.6
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-8b-q8-c32k",
+      "task": "synth:S2_multikey",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.502,
+      "remaining_s": 47.7
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-8b-q8-c32k",
+      "task": "synth:S2_multivalue",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.74,
+      "remaining_s": 70.3
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-8b-q8-c32k",
+      "task": "babilong:qa1",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.626,
+      "remaining_s": 59.5
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-8b-q8-c32k",
+      "task": "babilong:qa2",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 1.821,
+      "remaining_s": 173.0
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-8b-q8-c32k",
+      "task": "babilong:qa3",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 7.187,
+      "remaining_s": 682.7
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-8b-q8-c32k",
+      "task": "babilong:qa4",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.481,
+      "remaining_s": 45.7
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-8b-q8-c32k",
+      "task": "babilong:qa5",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 2.364,
+      "remaining_s": 224.6
+    }
+  ],
+  "unmeasured": [
+    "validity/oracle/8b-q8 synth:S3_h3 128k"
+  ],
+  "stage": "e18",
+  "part": "validity",
+  "pilot_elapsed_s": 119.5,
+  "vram": {
+    "nc-8b-q8-c16k": 10.7041015625,
+    "m3t-code-8b-q8-c32k": 12.9755859375,
+    "m3t-8b-q8-c32k": 12.9755859375
+  },
+  "throughput": {
+    "m3t-code-8b-q8-c32k code:CR4 128k": {
+      "median_prompt_tok_per_s": 4448.229890397442,
+      "reference": 4290.45410622959,
+      "reference_reader": "reader_8b",
+      "reference_cell": 8192,
+      "ratio": 0.964530658698992,
+      "slow": false
+    },
+    "m3t-8b-q8-c32k babilong:qa2 128k": {
+      "median_prompt_tok_per_s": 4176.955984905136,
+      "reference": 4290.45410622959,
+      "reference_reader": "reader_8b",
+      "reference_cell": 8192,
+      "ratio": 1.0271724484851215,
+      "slow": false
+    },
+    "m3t-8b-q8-c32k babilong:qa3 128k": {
+      "median_prompt_tok_per_s": 3322.6050562351375,
+      "reference": 2896.9235718961136,
+      "reference_reader": "reader_8b",
+      "reference_cell": 32640,
+      "ratio": 0.8718832129806706,
+      "slow": false
+    },
+    "m3t-8b-q8-c32k babilong:qa5 128k": {
+      "median_prompt_tok_per_s": 3958.002698055134,
+      "reference": 4290.45410622959,
+      "reference_reader": "reader_8b",
+      "reference_cell": 8192,
+      "ratio": 1.0839947401596808,
+      "slow": false
+    }
+  },
+  "skipped_requirements": {
+    "validity/oracle/8b-q8 synth:S3_h3 128k": "retention not readable yet (8K rows incomplete)"
+  }
+}

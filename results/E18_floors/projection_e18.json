@@ -1,0 +1,1061 @@
+{
+  "remaining_s": 22312.111043997917,
+  "remaining_h": 6.1978086233327545,
+  "cells": [
+    {
+      "label": "floors/native/8b-q8",
+      "method": "n0-8b-q8-c16k",
+      "task": "synth:S3_h2",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 2.077,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/8b-q8",
+      "method": "n0-8b-q8-c16k",
+      "task": "synth:S3_h4",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 2.088,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/8b-q8",
+      "method": "n0-8b-q8-c16k",
+      "task": "synth:S4_count",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 2.001,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/8b-q8",
+      "method": "n0-8b-q8-c16k",
+      "task": "synth:S4_freq",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 2.024,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/8b-q8",
+      "method": "n0-8b-q8-c16k",
+      "task": "babilong:qa6",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.843,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/8b-q8",
+      "method": "n0-8b-q8-c16k",
+      "task": "babilong:qa7",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.836,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/8b-q8",
+      "method": "n0-8b-q8-c16k",
+      "task": "babilong:qa8",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.848,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/8b-q8",
+      "method": "n0-8b-q8-c16k",
+      "task": "babilong:qa9",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.822,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/8b-q8",
+      "method": "n0-8b-q8-c16k",
+      "task": "babilong:qa10",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.832,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/8b-q8",
+      "method": "n0-8b-q8-c16k",
+      "task": "code:CR3",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 2.79,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/8b-q8",
+      "method": "n0-8b-q8-c16k",
+      "task": "code:CR4",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 2.008,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "synth:S1",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.353,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "synth:S2_multikey",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.351,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "synth:S2_multivalue",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.558,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "synth:S3_h2",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.373,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "synth:S3_h3",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.408,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "synth:S3_h4",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.435,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "synth:S4_count",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.304,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "synth:S4_freq",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.317,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "babilong:qa1",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.259,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "babilong:qa2",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.233,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "babilong:qa3",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.285,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "babilong:qa4",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.183,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "babilong:qa5",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.193,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "babilong:qa6",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.19,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "babilong:qa7",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.186,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "babilong:qa8",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.194,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "babilong:qa9",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.179,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "babilong:qa10",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.184,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "code:CR1",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.341,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "code:CR2",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.345,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "code:CR3",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.781,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b",
+      "method": "n0-4b-c16k",
+      "task": "code:CR4",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.296,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "synth:S1",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.35,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "synth:S2_multikey",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.353,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "synth:S2_multivalue",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.581,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "synth:S3_h2",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.375,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "synth:S3_h3",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.449,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "synth:S3_h4",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.477,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "synth:S4_count",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.302,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "synth:S4_freq",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.32,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "babilong:qa1",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.264,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "babilong:qa2",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.244,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "babilong:qa3",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.28,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "babilong:qa4",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.18,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "babilong:qa5",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.195,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "babilong:qa6",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.205,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "babilong:qa7",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.188,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "babilong:qa8",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.196,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "babilong:qa9",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.184,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "babilong:qa10",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.199,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "code:CR1",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.341,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "code:CR2",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.425,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "code:CR3",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.826,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "floors/native/4b-2507",
+      "method": "n0-4b-2507-c16k",
+      "task": "code:CR4",
+      "length": "8k",
+      "done": 100,
+      "failed": 0,
+      "seconds_per_example": 1.299,
+      "remaining_s": 0.0
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "synth:S2_multikey",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 4.626,
+      "remaining_s": 439.4
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "synth:S2_multivalue",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 4.985,
+      "remaining_s": 473.6
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "babilong:qa1",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 4.264,
+      "remaining_s": 405.1
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "babilong:qa2",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 4.471,
+      "remaining_s": 424.7
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "babilong:qa3",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 4.328,
+      "remaining_s": 411.2
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "babilong:qa4",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 4.256,
+      "remaining_s": 404.3
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "babilong:qa5",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 4.175,
+      "remaining_s": 396.6
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "code:CR1",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 4.626,
+      "remaining_s": 439.5
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "synth:S2_multikey",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 11.552,
+      "remaining_s": 1097.5
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "synth:S2_multivalue",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 12.353,
+      "remaining_s": 1173.5
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "babilong:qa1",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 10.793,
+      "remaining_s": 1025.3
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "babilong:qa2",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 10.912,
+      "remaining_s": 1036.6
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "babilong:qa3",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 10.897,
+      "remaining_s": 1035.2
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "babilong:qa4",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 10.837,
+      "remaining_s": 1029.5
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "babilong:qa5",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 10.422,
+      "remaining_s": 990.1
+    },
+    {
+      "label": "curves/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "code:CR1",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 11.67,
+      "remaining_s": 1108.6
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "synth:S2_multikey",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 3.218,
+      "remaining_s": 305.7
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "synth:S2_multivalue",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 3.497,
+      "remaining_s": 332.2
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "babilong:qa1",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 2.935,
+      "remaining_s": 278.8
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "babilong:qa2",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 3.107,
+      "remaining_s": 295.2
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "babilong:qa3",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 2.988,
+      "remaining_s": 283.9
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "babilong:qa4",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 2.937,
+      "remaining_s": 279.0
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "babilong:qa5",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 2.909,
+      "remaining_s": 276.3
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "code:CR1",
+      "length": "16k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 3.215,
+      "remaining_s": 305.4
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "synth:S2_multikey",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 8.749,
+      "remaining_s": 831.2
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "synth:S2_multivalue",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 9.076,
+      "remaining_s": 862.2
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "babilong:qa1",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 8.135,
+      "remaining_s": 772.8
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "babilong:qa2",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 8.23,
+      "remaining_s": 781.9
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "babilong:qa3",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 8.197,
+      "remaining_s": 778.7
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "babilong:qa4",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 8.165,
+      "remaining_s": 775.7
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "babilong:qa5",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 7.834,
+      "remaining_s": 744.2
+    },
+    {
+      "label": "curves/native/4b-2507",
+      "method": "n0-4b-2507-c32k",
+      "task": "code:CR1",
+      "length": "32k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 8.717,
+      "remaining_s": 828.1
+    },
+    {
+      "label": "validity/no_context/8b-q8",
+      "method": "nc-8b-q8-c16k",
+      "task": "code:CR1",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.095,
+      "remaining_s": 9.1
+    },
+    {
+      "label": "validity/no_context/8b-q8",
+      "method": "nc-8b-q8-c16k",
+      "task": "code:CR2",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.062,
+      "remaining_s": 5.9
+    },
+    {
+      "label": "validity/no_context/8b-q8",
+      "method": "nc-8b-q8-c16k",
+      "task": "code:CR3",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.334,
+      "remaining_s": 31.7
+    },
+    {
+      "label": "validity/no_context/8b-q8",
+      "method": "nc-8b-q8-c16k",
+      "task": "code:CR4",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.048,
+      "remaining_s": 4.5
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-code-8b-q8-c32k",
+      "task": "code:CR1",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.521,
+      "remaining_s": 49.5
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-code-8b-q8-c32k",
+      "task": "code:CR2",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.529,
+      "remaining_s": 50.3
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-code-8b-q8-c32k",
+      "task": "code:CR3",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.757,
+      "remaining_s": 71.9
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-code-8b-q8-c32k",
+      "task": "code:CR4",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 1.09,
+      "remaining_s": 103.6
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-8b-q8-c32k",
+      "task": "synth:S2_multikey",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.502,
+      "remaining_s": 47.7
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-8b-q8-c32k",
+      "task": "synth:S2_multivalue",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.74,
+      "remaining_s": 70.3
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-8b-q8-c32k",
+      "task": "babilong:qa1",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.626,
+      "remaining_s": 59.5
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-8b-q8-c32k",
+      "task": "babilong:qa2",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 1.821,
+      "remaining_s": 173.0
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-8b-q8-c32k",
+      "task": "babilong:qa3",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 7.187,
+      "remaining_s": 682.7
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-8b-q8-c32k",
+      "task": "babilong:qa4",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 0.481,
+      "remaining_s": 45.7
+    },
+    {
+      "label": "validity/oracle/8b-q8",
+      "method": "m3t-8b-q8-c32k",
+      "task": "babilong:qa5",
+      "length": "128k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 2.364,
+      "remaining_s": 224.6
+    },
+    {
+      "label": "ctx_check/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "synth:S2_multikey",
+      "length": "8k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 2.088,
+      "remaining_s": 31.3
+    },
+    {
+      "label": "ctx_check/native/8b-q8",
+      "method": "n0-8b-q8-c32k",
+      "task": "babilong:qa1",
+      "length": "8k",
+      "done": 5,
+      "failed": 0,
+      "seconds_per_example": 1.922,
+      "remaining_s": 28.8
+    }
+  ],
+  "unmeasured": [],
+  "stage": "e18",
+  "part": null,
+  "pilot_elapsed_s": 55.5,
+  "skipped_requirements": {
+    "curves/native/8b-q8 code:CR2 16k": "not retained",
+    "curves/native/8b-q8 synth:S3_h3 16k": "not retained",
+    "curves/native/8b-q8 code:CR2 32k": "not retained",
+    "curves/native/8b-q8 synth:S3_h3 32k": "not retained",
+    "curves/native/4b-2507 code:CR2 16k": "not retained",
+    "curves/native/4b-2507 synth:S3_h3 16k": "not retained",
+    "curves/native/4b-2507 code:CR2 32k": "not retained",
+    "curves/native/4b-2507 synth:S3_h3 32k": "not retained",
+    "validity/oracle/8b-q8 synth:S3_h3 128k": "not retained"
+  }
+}

@@ -426,6 +426,253 @@ def cell_table(cfg: dict, pool: Pool, cells: list[dict]) -> list[dict]:
     return out
 
 
+# ---------------------------------------------------------------- readings beside the gates (decide nothing)
+def stratified_mean(cfg: dict, cells_rows: list[dict]) -> dict:
+    """A family's accuracy as the rule computes it (unweighted mean of its tasks' accuracies), with a bootstrap interval
+    that resamples each task's rows (by cluster) separately and averages the task means."""
+    import numpy as np
+
+    b = bs(cfg)
+    rng = np.random.default_rng(b["seed"])
+    draws = np.zeros(b["n_resamples"])
+    means, n = [], 0
+    for rows in cells_rows:
+        vals, cl = [], []
+        for r in rows.values():
+            s = score_of(r)
+            if s is not None:
+                vals.append(s)
+                cl.append(cluster_of(r))
+        v = np.asarray(vals, dtype=float)
+        idx, k = M._cluster_index(cl)
+        sums, sizes = np.bincount(idx, weights=v, minlength=k), np.bincount(idx, minlength=k).astype(float)
+        d = rng.integers(0, k, size=(b["n_resamples"], k))
+        draws += sums[d].sum(axis=1) / sizes[d].sum(axis=1)
+        means.append(float(v.mean()))
+        n += len(v)
+    draws /= len(cells_rows)
+    a = (1 - b["ci"]) / 2
+    return {"mean": sum(means) / len(means), "lo": float(np.quantile(draws, a)), "hi": float(np.quantile(draws, 1 - a)),
+            "n": n, "tasks": len(cells_rows)}
+
+
+def references(cfg: dict, pool: Pool, fl: dict) -> dict:
+    """Per reader: every family's native 8K accuracy with its interval, retained or not, and ECL90's floor (section 3)."""
+    f = cfg["e18"]["floors"]
+    out = {}
+    for reader, fams in fl.items():
+        out[reader] = {}
+        for fam, v in fams.items():
+            rows = [first_n(pool.cell(method_config(cfg, "native", reader, f["ctx"], t), t, f["length"]), cfg["n"])
+                    for t in cfg["gates"]["families"][fam]]
+            out[reader][fam] = {**stratified_mean(cfg, rows), "retained": bool(v["passes"]), "ecl_floor": v["ecl_floor"],
+                                "threshold": v["threshold"]}
+    return out
+
+
+def curves(cfg: dict, pool: Pool, fl: dict) -> dict:
+    """Native curves per reader and retained core family: accuracy at 8K, 16K, 32K and the ratio to 8K."""
+    f, c = cfg["e18"]["floors"], cfg["e18"]["curves"]
+    core = set(tasks_of(cfg, c["tasks"]))
+    out = {}
+    for reader in c["readers"]:
+        out[reader] = {}
+        for fam, tasks in cfg["gates"]["families"].items():
+            ts = [t for t in tasks if t in core]
+            if not ts or not fl[reader][fam].get("passes"):
+                continue
+            by = {}
+            for length, ctx in [(f["length"], f["ctx"])] + [(L, c["ctx"]) for L in c["lengths"]]:
+                rows = [first_n(pool.cell(method_config(cfg, "native", reader, ctx, t), t, length), cfg["n"]) for t in ts]
+                by[length] = stratified_mean(cfg, rows) if all(complete(r, cfg["n"]) for r in rows) else None
+            for L in c["lengths"]:
+                if by.get(L) and by.get(f["length"]):
+                    by[L]["ratio_to_8k"] = by[L]["mean"] / by[f["length"]]["mean"]
+            out[reader][fam] = {"tasks": ts, "by_length": by}
+    return out
+
+
+def ceilings(cfg: dict, pool: Pool) -> dict:
+    """Evidence-only ceilings: the 8B's tight oracle at 128K per task and family, beside its native 8K accuracy."""
+    v, f = cfg["e18"]["validity"], cfg["e18"]["floors"]
+    reader = v["reader"]
+    ctx = {(c["kind"], c["tasks"]): c["ctx"] for c in v["cells"]}
+    rows_o, rows_n, out = {}, {}, {"reader": reader, "length": v["length"], "tasks": {}, "families": {}}
+    for spec in ("core_text", "code"):
+        for t in tasks_of(cfg, spec):
+            o = first_n(pool.cell(method_config(cfg, "oracle", reader, ctx[("oracle", spec)], t), t, v["length"]), cfg["n"])
+            nat = first_n(pool.cell(method_config(cfg, "native", reader, f["ctx"], t), t, f["length"]), cfg["n"])
+            if not complete(o, cfg["n"]):
+                continue
+            rows_o[t], rows_n[t] = o, nat
+            pt = [r["prompt_tokens"] for r in o.values() if r["status"] == "ok"]
+            out["tasks"][t] = {"oracle": accuracy(cfg, o), "native_8k": accuracy(cfg, nat),
+                               "oracle_prompt_tokens_mean": sum(pt) / len(pt), "oracle_prompt_tokens_max": max(pt)}
+    for fam, tasks in cfg["gates"]["families"].items():
+        if all(t in rows_o for t in tasks):
+            out["families"][fam] = {"oracle": stratified_mean(cfg, [rows_o[t] for t in tasks]),
+                                    "native_8k": stratified_mean(cfg, [rows_n[t] for t in tasks])}
+    return out
+
+
+def ctx_check(cfg: dict, pool: Pool) -> dict:
+    """Exploratory: the same 8K prompts with a 32,768- and a 16,384-token server context (D-065 item 4)."""
+    k, f = cfg["e18"]["ctx_check"], cfg["e18"]["floors"]
+    out, A, B, SAME = {}, [], [], []
+    for t in k["tasks"]:
+        lo = first_n(pool.cell(method_config(cfg, "native", k["reader"], k["ctx"], t), t, k["length"]), k["n"])
+        sh = first_n(pool.cell(method_config(cfg, "native", k["reader"], f["ctx"], t), t, f["length"]), k["n"])
+        a, b, _, same = pairs(lo, sh)
+        out[t] = {"n": len(a), "identical": sum(same) / len(same) if same else None,
+                  "acc_long": sum(a) / len(a) if a else None, "acc_short": sum(b) / len(b) if b else None}
+        A += a
+        B += b
+        SAME += same
+    return {"tasks": out, "n": len(SAME), "identical": sum(SAME) / len(SAME) if SAME else None,
+            "diff": (sum(A) - sum(B)) / len(A) if A else None}
+
+
+def _norm_literal(s: str) -> str:
+    return str(s).strip().strip("`'\".").strip()
+
+
+def classify_cr(task: str, pred: str, ex: dict, correct: bool) -> str:
+    """Error category of one code answer (exploratory, D-065 item 13: typical errors on the CR tasks)."""
+    import itertools
+    import re
+
+    from pcm.tasks.code.questions import last_int, predicted_names
+
+    p = ex["params"]
+    pred = pred or ""
+    if correct:
+        return "correct"
+    v = last_int(pred)
+    if task == "CR1":
+        repl = _norm_literal(p["replaced"])
+        if _norm_literal(pred) == repl or (repl and re.search(rf"(?<![\w.]){re.escape(repl)}(?![\w.])", pred)):
+            return "the repository's original default"
+        return "no integer" if v is None else "another integer"
+    if task == "CR2":
+        steps, last = [int(s) for s in p["steps"]], int(p["last"])
+        if v is None:
+            return "no integer"
+        hops = [last + sum(steps[i:]) for i in range(len(steps) + 1)]
+        if v == last:
+            return "the last constant (no step added)"
+        if v in hops[1:-1]:
+            return "a later function's value (first steps not added)"
+        subsets = {last + sum(c) for r in range(1, len(steps)) for c in itertools.combinations(steps, r)}
+        if v in subsets:
+            return "the last constant plus some of the steps"
+        if v == steps[0]:
+            return "the asked function's own step constant"
+        if v in steps:
+            return "a deeper function's step constant"
+        return "another integer within 100" if abs(v - hops[0]) <= 100 else "another integer"
+    if task == "CR3":
+        gold = set(ex["answers"])
+        names = predicted_names(pred, ex)
+        hit, extra = names & gold, names - gold
+        if not hit:
+            return "none of the callers"
+        if hit == gold:
+            return "all callers plus other names"
+        return "some callers plus other names" if extra else "some callers missing"
+    n = int(p["n"])
+    if v is None:
+        return "no integer"
+    if abs(v - n) == 1:
+        return "off by one"
+    return "undercount by 2 or more" if v < n else "overcount by 2 or more"
+
+
+def cr_errors(cfg: dict, pool: Pool) -> dict:
+    """Typical errors on CR1-CR4: every reader's native 8K rows and the 8B's tight oracle at 128K."""
+    from collections import Counter
+
+    from pcm.tasks.code.questions import load_examples, predicted_names
+
+    f, v = cfg["e18"]["floors"], cfg["e18"]["validity"]
+    octx = next(c["ctx"] for c in v["cells"] if c["kind"] == "oracle" and c["tasks"] == "code")
+    conds = [(r, "native", f["ctx"], f["length"]) for r in f["readers"]] + [(v["reader"], "oracle", octx, v["length"])]
+    exs: dict = {}
+    out = {}
+    for reader, kind, ctx, length in conds:
+        key = f"{reader}/{kind}/{length}"
+        out[key] = {}
+        for t in tasks_of(cfg, "code"):
+            name = t.split(":")[1]
+            if (name, length) not in exs:
+                exs[(name, length)] = {e["id"]: e for e in load_examples(name, length, cfg["n"], cfg["seed"])}
+            rows = first_n(pool.cell(method_config(cfg, kind, reader, ctx, t), t, length), cfg["n"])
+            cats, wrong, preds, rec, prec, cut = Counter(), [], Counter(), [], [], Counter()
+            for r in rows.values():
+                if r["status"] != "ok":
+                    cats[r["status"]] += 1
+                    continue
+                ex = exs[(name, length)][r["example_id"]]
+                c = classify_cr(name, r["prediction"], ex, bool(r["score"]))
+                cats[c] += 1
+                preds[(r["prediction"] or "").strip()[:40]] += 1
+                if name == "CR3":
+                    names, gold = predicted_names(r["prediction"], ex), set(ex["answers"])
+                    rec.append(len(names & gold) / len(gold))
+                    prec.append(len(names & gold) / len(names) if names else 0.0)
+                    if (r.get("timings") or {}).get("stop") == "length":
+                        # an answer cut at the budget that already names a defined non-caller is wrong whatever follows
+                        cut["at_budget"] += 1
+                        cut["already_wrong"] += bool(names - gold)
+                if c != "correct" and len(wrong) < 4:
+                    wrong.append({"example_id": r["example_id"], "prediction": (r["prediction"] or "")[:160],
+                                  "answer": ex["answers"], "category": c,
+                                  **({"replaced": ex["params"]["replaced"]} if name == "CR1" else {}),
+                                  **({"steps": ex["params"]["steps"], "last": ex["params"]["last"]} if name == "CR2" else {})})
+            out[key][t] = {"n": sum(cats.values()), "categories": dict(cats.most_common()), "examples": wrong,
+                           "top_predictions": preds.most_common(3)}
+            if rec:
+                out[key][t].update({"recall_mean": sum(rec) / len(rec), "precision_mean": sum(prec) / len(prec),
+                                    "at_budget": cut["at_budget"], "at_budget_already_wrong": cut["already_wrong"]})
+    return out
+
+
+def throughput(cfg: dict, pool: Pool, cells: list[dict]) -> dict:
+    """Rule 5.5.4 read from the rows: per method, the median prompt tokens/s of answered rows whose prompt holds at least
+    throughput.min_prompt_tokens, against D0's reference for the reader (a weight variant: its base) at the nearest
+    measured prompt length."""
+    import json
+    import statistics
+
+    from pcm.readers import reader_entry
+
+    t_cfg = cfg["throughput"]
+    ref_doc = json.loads((REPO_ROOT / t_cfg["reference"]).read_text(encoding="utf-8"))
+    by: dict = defaultdict(lambda: {"tps": [], "tok": [], "reader": None})
+    for c in cells:
+        b = by[c["mcfg"]["name"]]
+        b["reader"] = c["reader"]
+        for r in pool.cell(c["mcfg"], c["task"], c["length"]).values():
+            t = r.get("timings") or {}
+            if (r["status"] == "ok" and not r.get("reused_from") and t.get("prompt_tok_per_s")
+                    and (r.get("prompt_tokens") or 0) >= int(t_cfg["min_prompt_tokens"])):
+                b["tps"].append(float(t["prompt_tok_per_s"]))
+                b["tok"].append(int(r["prompt_tokens"]))
+    out = {}
+    for name, b in by.items():
+        if not b["tps"]:
+            continue
+        entry = reader_entry(cfg["readers"][b["reader"]])
+        key = entry.get("base", entry["key"])
+        ref_cells = ref_doc["readers"][key]["cells"]
+        med_tok = statistics.median(b["tok"])
+        near = min(ref_cells, key=lambda k: abs(int(k) - med_tok))
+        ref, med = float(ref_cells[near]["prompt_tok_per_s"]), float(statistics.median(b["tps"]))
+        out[name] = {"rows": len(b["tps"]), "median_prompt_tokens": med_tok, "median_prompt_tok_per_s": med,
+                     "reference_reader": key, "reference_cell": int(near), "reference": ref, "ratio": ref / med,
+                     "slow": med * float(t_cfg["stop_ratio"]) < ref}
+    return out
+
+
 def summarize() -> dict:
     from pcm.tasks.code.questions import load_code_config
 
@@ -448,9 +695,19 @@ def summarize() -> dict:
                        "pilot_rows": len(pool.cell(c["mcfg"], c["task"], c["length"]))} for c in unused],
          "g5": gate_g5(cfg, pool),
          "stage2": stage2(cfg, pool),
-         "floors": {r: floors(cfg, pool, r, tcfg, ccfg) for r in f["readers"]},
+         "floors": fl,
          "g6": gate_g6(cfg, pool, tcfg, ccfg),
-         "g7": gate_g7(cfg, pool, tcfg, ccfg)}
+         "g7": gate_g7(cfg, pool, tcfg, ccfg),
+         "references": references(cfg, pool, fl),
+         "curves": curves(cfg, pool, fl),
+         "ceilings": ceilings(cfg, pool),
+         "ctx_check": ctx_check(cfg, pool),
+         "cr_errors": cr_errors(cfg, pool)}
+    s["budget_flags"] = [{k: c[k] for k in ("stage", "reader", "method", "task", "length", "at_budget")}
+                         for c in s["cells"] if (c["at_budget"] or 0) > 0.10]
+    s["throughput"] = throughput(cfg, pool, all_cells)
+    s["commits"] = sorted({x for c in s["cells"] for x in c["commits"]})
+    s["dirty_rows"] = any(c["dirty"] for c in s["cells"])
     return s
 
 
@@ -487,6 +744,41 @@ def tables(s: dict) -> str:
             for k, v in fl.items()))
     lines += ["", f"G6: {s['g6']}", f"G7: { {k: v for k, v in s['g7'].items() if k != 'tasks'} }",
               f"consumer-hardware: {s['stage2'].get('consumer')}"]
+
+    def ci(x):
+        return f"{pct(x['mean'])} [{pct(x['lo'])}, {pct(x['hi'])}]" if x else "-"
+
+    lines += ["", "## Native 8K references (family accuracy, D-027 threshold, ECL90 floor)"]
+    for reader, fams in s.get("references", {}).items():
+        for fam, v in fams.items():
+            lines.append(f"- {reader} {fam}: {ci(v)} threshold {pct(v['threshold'])} floor {pct(v['ecl_floor'])} "
+                         f"{'retained' if v['retained'] else 'not retained'}")
+    lines += ["", "## Native curves (retained core families)"]
+    for reader, fams in s.get("curves", {}).items():
+        for fam, v in fams.items():
+            lines.append(f"- {reader} {fam}: " + "; ".join(
+                f"{L} {ci(x)}" + (f" ratio {x['ratio_to_8k']:.3f}" if x and 'ratio_to_8k' in x else "")
+                for L, x in v["by_length"].items()))
+    ce = s.get("ceilings") or {}
+    lines += ["", f"## Evidence-only ceilings ({ce.get('reader')}, tight oracle at {ce.get('length')})"]
+    for t, v in (ce.get("tasks") or {}).items():
+        lines.append(f"- {t}: oracle {ci(v['oracle'])} native 8K {ci(v['native_8k'])} prompt {v['oracle_prompt_tokens_mean']:.0f} "
+                     f"(max {v['oracle_prompt_tokens_max']})")
+    for fam, v in (ce.get("families") or {}).items():
+        lines.append(f"- family {fam}: oracle {ci(v['oracle'])} native 8K {ci(v['native_8k'])}")
+    lines += ["", f"## Context check: {s.get('ctx_check')}", "", "## Budget flags (> 10% of answers at the budget)"]
+    lines += [f"- {b}" for b in s.get("budget_flags", [])] or ["- none"]
+    lines += ["", "## Typical errors on the CR tasks"]
+    for cond, tasks in (s.get("cr_errors") or {}).items():
+        for t, v in tasks.items():
+            extra = f" recall {v['recall_mean']:.2f} precision {v['precision_mean']:.2f}" if "recall_mean" in v else ""
+            lines.append(f"- {cond} {t} (n {v['n']}): {v['categories']}{extra}; top {v['top_predictions']}")
+    lines += ["", "## Throughput (rule 5.5.4, from the rows)"]
+    lines += [f"- {m}: {v['median_prompt_tok_per_s']:.0f} tok/s over {v['rows']} rows (median prompt {v['median_prompt_tokens']:.0f}); "
+              f"D0 {v['reference_reader']} at {v['reference_cell']}: {v['reference']:.0f}; ratio {v['ratio']:.2f}{' SLOW' if v['slow'] else ''}"
+              for m, v in (s.get("throughput") or {}).items()]
+    lines += ["", f"Commits of the rows used: {s.get('commits')}; dirty rows: {s.get('dirty_rows')}",
+              f"Cells not used (requirement not met): {s.get('not_used')}"]
     return "\n".join(lines) + "\n"
 
 
