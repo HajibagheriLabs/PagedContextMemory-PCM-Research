@@ -1,0 +1,113 @@
+# D4: E19 (budget decomposition at 128K) and E20 (the final grid to 1M) on Qwen3-8B Q8_0, after the test of the
+# reworded code tasks (D-068). Read by scripts/run_d4.py and scripts/d4_summary.py. Every rule: DEVIATIONS.md D-068
+# (the wording fix) and D-069 (D4), written before the rows they govern.
+#
+# A method configuration is D3's (scripts/d3_summary.method_config): the common block of configs/d3_readers.yaml
+# (answer budgets, block, preflight), a kind's block, the reader, window = server context, and D3's llama.cpp backend
+# block. D3's kinds (native, no_context, oracle) keep D3's names, so their rows are the same method hashes and count
+# here without a rerun. D4's own kinds are below.
+
+seed: 0
+pilot_n: 5
+ask_above_hours: 1.0          # owner's rule (2026-12-01): longer runs are started by the owner from a terminal
+d3_config: configs/d3_readers.yaml
+reader: 8b-q8                 # configs/d3_readers.yaml short name: Qwen3-8B Q8_0 (G5 passed)
+
+throughput:                   # rule 5.5.4, as D3
+  reference: results/D0_setup/throughput.json
+  stop_ratio: 3.0
+  min_prompt_tokens: 4096
+
+# ---------------- D-068: one wording fix of CR2, CR3 and CR4, chosen on the train split ----------------
+wording:
+  exp: E18w_wording
+  tasks: [code:CR2, code:CR3, code:CR4]
+  candidates: [a, b]          # configs/code_tasks.yaml tasks.<CR>.wordings
+  train: {kind: native, length: 8k, ctx: short, n: 50, seed: 1000}
+  test:
+    n: 100
+    floor: {kind: native, length: 8k, ctx: short}
+    controls:                 # Gate G7's two controls with the new wording (D-065 item 10)
+      - {kind: no_context, length: 128k, ctx: short}
+      - {kind: oracle, length: 128k, ctx: long}
+
+# ---------------- D4's own kinds (text and code forms; D3's selection settings) ----------------
+pcm_common: &pcm_common
+  unit: 128
+  snap: 32
+  ranker: hybrid
+  embedder: embedder
+  embed_batch: 128
+  rrf_k: 60
+  bm25: {k1: 1.5, b: 0.75, epsilon: 0.25}
+  index_cache: data/cache/index
+kinds:
+  pt_text: {<<: *pcm_common, prefix: pt, method: pcm, gap_marker: "\n[...]\n"}
+  pt_code: {<<: *pcm_common, prefix: pt-code, method: pcm_code, selection: pages}
+  fr_text: {<<: *pcm_common, prefix: fr, method: pcm, selection: forced_recall, gap_marker: "\n[...]\n"}
+  fr_code: {<<: *pcm_common, prefix: fr-code, method: pcm_code, selection: forced_recall}
+  pa_text: {<<: *pcm_common, prefix: pa, method: pcm, selection: adaptive, reranker: reranker, gap_marker: "\n[...]\n"}
+  pa_code: {<<: *pcm_common, prefix: pa-code, method: pcm_code, selection: adaptive, reranker: reranker}
+  m0: {prefix: m0, method: truncation, mode: tail}
+ctx: long                     # every D4 cell of its own kinds: server context 32,768 (the native window)
+
+# The core set (section 6.3) restricted to the 8B's retained families (D-068): a CR task in its adopted wording only
+# if it passes after the fix; S3 3-hop is not retained (D3).
+core: [synth:S2_multikey, synth:S2_multivalue, babilong:qa1, babilong:qa2, babilong:qa3, babilong:qa4, babilong:qa5,
+       code:CR1, code:CR2]
+# Every task of a retained family of the 8B (D3: S1, S2, BABILong, BABILong-ext, CR1; CR2-CR4 after D-068).
+retained_candidates: [synth:S1, synth:S2_multikey, synth:S2_multivalue, babilong:qa1, babilong:qa2, babilong:qa3,
+                      babilong:qa4, babilong:qa5, babilong:qa6, babilong:qa7, babilong:qa8, babilong:qa9, babilong:qa10,
+                      code:CR1, code:CR2, code:CR3, code:CR4]
+
+# ---------------- E19: decomposition at 128K ----------------
+e19:
+  exp: E19_decomposition
+  length: 128k
+  n: 50                       # the first 50 examples of each core task
+  page: 512
+  budgets: [2048, 4096, 8192, 16384, 24576]   # the grid of section 5.1
+  small_page: {page: 128, budgets: [4096, 8192]}
+  leff_ratio: 0.9             # L_eff: FR-PCM >= 0.9 x tight oracle at the budget and every smaller one (section 5.1)
+
+# ---------------- theta of P-A, train data only ----------------
+tune:
+  exp: E19_tune
+  n: 30                       # the first 30 train examples of each core task
+  thetas: [-4.0, -2.0, 0.0, 2.0, 4.0]   # reranker score = logit(yes) - logit(no) (pcm/index/rerank.py)
+  tolerance: 1.0              # points below P-T at B* (train) that a theta may lose
+  min_budget: 2048
+  rerank_top: 64
+  data:                       # the train form of each core task
+    synth:S2_multikey: {length: 128k, seed: 1000}
+    synth:S2_multivalue: {length: 128k, seed: 1000}
+    babilong:qa1: {length: 64k, seed: 0}   # BABILong train: 64K is the longest length on disk for qa1-qa5
+    babilong:qa2: {length: 64k, seed: 0}
+    babilong:qa3: {length: 64k, seed: 0}
+    babilong:qa4: {length: 64k, seed: 0}
+    babilong:qa5: {length: 64k, seed: 0}
+    code:CR1: {length: 128k, seed: 1000}
+    code:CR2: {length: 128k, seed: 1000}
+
+# ---------------- E20: the final grid ----------------
+e20:
+  exp: E20_grid
+  lengths: [16k, 32k, 64k, 128k, 256k, 512k, 1M]
+  n: {16k: 100, 32k: 100, 64k: 100, 128k: 100, 256k: 100, 512k: 50, 1M: 50}
+  n_headline_256k: 300        # section 6.3: the 8B's headline synthetic and code cells at 256K
+  headline: [synth:S1, synth:S2_multikey, synth:S2_multivalue, code:CR1, code:CR2, code:CR3]
+  max_length: {babilong:qa6: 256k, babilong:qa7: 256k, babilong:qa8: 256k, babilong:qa9: 256k, babilong:qa10: 256k}
+  methods:                    # lengths per method (section 6.4 names)
+    pt: [16k, 32k, 64k, 128k, 256k, 512k, 1M]
+    pa: [128k, 256k, 1M]
+    fr: [128k, 256k]
+    m0: [128k, 256k]
+    m3t: [128k, 256k]
+  external:                   # at their own lengths: P-T at B* and M0, paired
+    methods: [pt, m0]
+    cells:
+      - {task: lcb:longcodeqa, lengths: [32K, 64K, 128K, 256K, 512K, 1M], n: {32K: 100, 64K: 100, 128K: 100, 256K: 100, 512K: 50, 1M: 50}}
+      - {task: infbench:code_debug, lengths: [full], n: {full: 100}}
+      - {task: infbench:code_run, lengths: [full], n: {full: 100}}
+
+bootstrap: {resamples: 10000, seed: 0, ci: 0.95}

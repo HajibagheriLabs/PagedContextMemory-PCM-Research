@@ -134,12 +134,14 @@ def load_examples(task: str, length: str, n: int | None, seed: int, cfg: dict | 
         if n is not None and len(out) < n:
             raise ValueError(f"{path} holds {len(out)} examples, {n} requested")
         return out
-    if seed != 0 or split != "test":
-        raise ValueError(f"{bench} has one fixed test set; use seed 0")
     if bench == "babilong":
         from pcm.tasks import babilong
 
-        return babilong.load(name, length, tok, cfg, n=n)
+        if seed != 0:
+            raise ValueError("BABILong has fixed test and train sets; use seed 0")
+        return babilong.load(name, length, tok, cfg, n=n, split=split)
+    if seed != 0 or split != "test":
+        raise ValueError(f"{bench} has one fixed test set; use seed 0")
     from pcm.tasks import infbench
 
     if length != "full":

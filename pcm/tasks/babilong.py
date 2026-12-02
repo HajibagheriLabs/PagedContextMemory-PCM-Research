@@ -60,6 +60,49 @@ def data_file(task: str, length: str) -> Path:
     return path
 
 
+def train_file(task: str, length: str) -> Path:
+    """A file of BABILong's train set (`RMT-team/babilong-train-5k-samples`): tuning only, never evaluation."""
+    repo = load_assets()["datasets"]["babilong_train"]["repo"]
+    root = dataset_path(repo, [f"data/{task}/{length}.json"])
+    path = root / "data" / task / f"{length}.json"
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    return path
+
+
+def load_train_rows(task: str, length: str, n: int) -> list[dict]:
+    """The first n rows of a train file, streamed: a 64K train file holds 5,000 rows (1.3 GB), never read whole."""
+    dec = json.JSONDecoder()
+    out: list[dict] = []
+    with train_file(task, length).open("r", encoding="utf-8") as f:
+        buf = f.read(1 << 22)
+        pos = buf.index("[") + 1
+        while len(out) < n:
+            while pos < len(buf) and buf[pos] in " \t\r\n,":
+                pos += 1
+            if pos >= len(buf):
+                more = f.read(1 << 22)
+                if not more:
+                    break
+                buf, pos = more, 0
+                continue
+            if buf[pos] == "]":
+                break
+            try:
+                obj, end = dec.raw_decode(buf, pos)
+            except json.JSONDecodeError:
+                more = f.read(1 << 22)
+                if not more:
+                    raise
+                buf, pos = buf[pos:] + more, 0
+                continue
+            out.append(obj)
+            pos = end
+    if len(out) < n:
+        raise ValueError(f"BABILong train {task}/{length} holds {len(out)} rows, {n} requested")
+    return out
+
+
 def load_rows(task: str, length: str) -> list[dict]:
     """The rows of one (task, length) file. One file is the streaming unit (100 rows)."""
     with data_file(task, length).open("r", encoding="utf-8") as f:
@@ -136,9 +179,10 @@ def score(prediction: str, example: dict) -> float:
     return float(off.compare_answers(example["target"], prediction, example["question"], off.TASK_LABELS[example["task"]]))
 
 
-def meta_file(task: str, length: str, tokenizer, cfg: dict | None = None) -> Path:
+def meta_file(task: str, length: str, tokenizer, cfg: dict | None = None, split: str = "test") -> Path:
     cfg = cfg or load_task_config()
-    return repo_path(cfg["babilong"]["meta_dir"]) / tokenizer_tag(tokenizer) / f"{task}_{length}.jsonl"
+    name = f"{task}_{length}.jsonl" if split == "test" else f"{split}_{task}_{length}.jsonl"
+    return repo_path(cfg["babilong"]["meta_dir"]) / tokenizer_tag(tokenizer) / name
 
 
 def _measure(task: str, length: str, i: int, row: dict, tokenizer, cfg: dict, facts_0k: list[str] | None) -> dict:
@@ -165,14 +209,16 @@ def _measure(task: str, length: str, i: int, row: dict, tokenizer, cfg: dict, fa
     return rec
 
 
-def ensure_meta(task: str, length: str, tokenizer, cfg: dict | None = None, rows: list[dict] | None = None) -> dict[int, dict]:
-    """Measured lengths and located facts of every row, computed once and cached (one line per row)."""
+def ensure_meta(task: str, length: str, tokenizer, cfg: dict | None = None, rows: list[dict] | None = None,
+                split: str = "test") -> dict[int, dict]:
+    """Measured lengths and located facts of the rows given (default: every row of the file), computed once and
+    cached (one line per row). Train rows are never matched with the 0k test rows (another sample set)."""
     cfg = cfg or load_task_config()
-    log = JsonlLog(meta_file(task, length, tokenizer, cfg), id_field="index")
+    log = JsonlLog(meta_file(task, length, tokenizer, cfg, split), id_field="index")
     have = {r["index"]: r for r in log.rows()}
     rows = rows if rows is not None else load_rows(task, length)
-    if len(have) < len(rows):
-        rows0 = load_rows(task, "0k")
+    if any(i not in have for i in range(len(rows))):
+        rows0 = load_rows(task, "0k") if split == "test" else []
         for i, row in enumerate(rows):
             if i in have:
                 continue
@@ -187,16 +233,26 @@ def ensure_meta(task: str, length: str, tokenizer, cfg: dict | None = None, rows
     return have
 
 
-def load(task: str, length: str, tokenizer, cfg: dict | None = None, n: int | None = None) -> list[dict]:
-    """Examples of one (task, length) cell in the harness's common form."""
+def load(task: str, length: str, tokenizer, cfg: dict | None = None, n: int | None = None,
+         split: str = "test") -> list[dict]:
+    """Examples of one (task, length) cell in the harness's common form. Only the first n rows are measured (a 1M
+    file holds 100 rows of a million tokens). split "train": BABILong's train set, for tuning only."""
     cfg = cfg or load_task_config()
-    rows = load_rows(task, length)
-    meta = ensure_meta(task, length, tokenizer, cfg, rows)
+    if split == "train":
+        if n is None:
+            raise ValueError("BABILong train rows are read n at a time")
+        rows = load_train_rows(task, length, n)
+    elif split == "test":
+        rows = load_rows(task, length)
+    else:
+        raise ValueError(f"unknown BABILong split {split!r}")
+    rows = rows[: n if n is not None else len(rows)]
+    meta = ensure_meta(task, length, tokenizer, cfg, rows, split)
     out = []
-    for i, row in enumerate(rows[: n if n is not None else len(rows)]):
+    for i, row in enumerate(rows):
         m = meta[i]
         out.append({
-            "id": f"babilong-{task}-{length}-{i:03d}",
+            "id": f"babilong-{task}-{length}-{i:03d}" if split == "test" else f"babilong-train-{task}-{length}-{i:04d}",
             "benchmark": "babilong",
             "family": "babilong",
             "task": task,

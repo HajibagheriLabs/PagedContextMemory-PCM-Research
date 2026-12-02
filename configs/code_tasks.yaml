@@ -59,6 +59,13 @@ tasks:
     hops: [2, 3, 4]           # k definitions in k different files
     last_constant: [1000, 9999]
     step_constant: [11, 99]
+    wordings:                 # D-068: candidates for the one wording fix of section 6.6, chosen on the train split only
+      a:
+        question: "In the file `{path}`, what integer does the function `{name}` return? Work it out step by step from the code, then give the integer on the last line in the form `Answer: <integer>`."
+        max_new_tokens: 256
+      b:
+        question: "In the file `{path}`, what integer does a call to the function `{name}` return? Follow every function it calls through the code, write down what each of them returns, and end with the line `Answer: <integer>`."
+        max_new_tokens: 256
   CR3:
     family: CR3
     question: "Which functions call the function `{name}` (defined in the file `{path}`)? Answer with the function names only, separated by commas."
@@ -66,6 +73,13 @@ tasks:
     max_new_tokens: 96
     chance: 0.0
     callers: [2, 3, 4]        # calls inserted in k existing functions in k different files
+    wordings:                 # D-068 (the answer stays a list of names: the name-set scorer reads every name in it)
+      a:
+        question: "Which functions contain a call to the function `{name}` (defined in the file `{path}`)? Answer with the names of the functions whose own body calls `{name}`, separated by commas, and no other names."
+        max_new_tokens: 96
+      b:
+        question: "Find every place in the code where the function `{name}` (defined in the file `{path}`) is called, and name the function that contains each call. Answer with those function names only, separated by commas."
+        max_new_tokens: 96
   CR4:
     family: CR4
     question: "How many functions in the code are directly preceded by the comment `# {marker}`? Answer with the number only."
@@ -73,6 +87,13 @@ tasks:
     max_new_tokens: 48
     chance: 0.0909            # about 1/11: n is drawn uniformly from 5..15
     count: [5, 15]
+    wordings:                 # D-068
+      a:
+        question: "How many functions in the code are directly preceded by the comment `# {marker}`? List the name of each such function, one per line, then give the count on the last line in the form `Answer: <integer>`."
+        max_new_tokens: 384
+      b:
+        question: "Go through the code from the start and write down, numbered, the name of every function that is directly preceded by the comment `# {marker}`. Then end with the line `Answer: <integer>`, the number of such functions."
+        max_new_tokens: 384
   prompt:
     system: "You are a helpful assistant."
     before: "Below is the source code of a Python repository. Read it carefully: I will ask you a question about it afterwards.\n\n<code>\n"

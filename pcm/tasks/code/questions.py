@@ -50,6 +50,28 @@ def example_id(task: str, split: str, length_name: str, seed: int, index: int) -
     return f"code-{'' if split == 'test' else split + '-'}{task}-{length_name}-s{seed}-{index:04d}"
 
 
+def split_task(task: str) -> tuple[str, str | None]:
+    """'CR2' -> ('CR2', None); 'CR2@a' -> ('CR2', 'a'): wording 'a' of the task (configs/code_tasks.yaml, `wordings`;
+    DEVIATIONS.md D-068). A reworded task keeps its documents, evidence, answers and scorer; its question text and
+    answer budget are the wording's, and its example ids carry the wording, so its rows never meet the old ones."""
+    base, sep, wording = task.partition("@")
+    return base, (wording if sep else None)
+
+
+def reword(example: dict, task: str, cfg: dict) -> dict:
+    """The example of `task` (a base task or one of its wordings) built from the base task's example."""
+    base, wording = split_task(task)
+    if wording is None:
+        return example
+    w = cfg["tasks"][base]["wordings"][wording]
+    out = dict(example)
+    out.update({"task": task, "wording": wording,
+                "id": example_id(task, example["split"], example["length_name"], example["seed"], example["index"]),
+                "question": question_text(base, example["params"], cfg, w["question"]),
+                "max_new_tokens": int(w.get("max_new_tokens", example["max_new_tokens"]))})
+    return out
+
+
 def data_dir(split: str, length_name: str, seed: int, cfg: dict | None = None) -> Path:
     """data/code/<split>/<length>_s<seed>/: one JSON file per document, <index>.json."""
     cfg = cfg or load_code_config()
@@ -340,8 +362,8 @@ def uniqueness_problems(text: str, res: dict) -> list[str]:
     return out
 
 
-def question_text(task: str, params: dict, cfg: dict) -> str:
-    q = cfg["tasks"][task]["question"]
+def question_text(task: str, params: dict, cfg: dict, template: str | None = None) -> str:
+    q = template or cfg["tasks"][task]["question"]
     if task == "CR1":
         return q.format(path=params["path"], param=params["param"], kind=params["kind"], qualname=params["qualname"])
     if task == "CR2":
@@ -368,15 +390,19 @@ def examples_of(doc: dict, task: str, cfg: dict) -> dict:
 
 def load_examples(task: str, length_name: str, n: int | None, seed: int, cfg: dict | None = None, split: str = "test") -> list[dict]:
     cfg = cfg or load_code_config()
-    if task not in TASKS:
+    base, wording = split_task(task)
+    if base not in TASKS:
         raise ValueError(f"unknown code task {task!r}")
+    if wording is not None and wording not in (cfg["tasks"][base].get("wordings") or {}):
+        raise ValueError(f"unknown wording {wording!r} of {base} (configs/code_tasks.yaml)")
     folder = data_dir(split, length_name, seed, cfg)
     total = len(list(folder.glob("*.json"))) if folder.is_dir() else 0
     want = total if n is None else int(n)
     if total < want or not total:
         raise FileNotFoundError(f"{folder} holds {total} documents, {want or 'some'} needed: build them with "
                                 f"scripts/make_code_data.py --docs")
-    return [examples_of(read_doc(doc_path(split, length_name, seed, i, cfg)), task, cfg) for i in range(want)]
+    return [reword(examples_of(read_doc(doc_path(split, length_name, seed, i, cfg)), base, cfg), task, cfg)
+            for i in range(want)]
 
 
 def prompt_parts(example: dict, cfg: dict | None = None) -> tuple[str, str, str]:
