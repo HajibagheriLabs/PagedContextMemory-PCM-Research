@@ -1,6 +1,6 @@
 {
-  "timestamp_utc": "2026-11-27T03:14:03+00:00",
-  "git_commit": "89a63bc80b05bc5ff9a2cd087f4d4c9e74f31234",
+  "timestamp_utc": "2026-12-02T10:12:36+00:00",
+  "git_commit": "995ba8a21aff1584bb08d61a38c4154364891ae9",
   "git_dirty": false,
   "python": "3.11.15",
   "platform": "Windows-10-10.0.19044-SP0",
@@ -37,10 +37,11 @@
     "S2_multikey",
     "S2_multivalue",
     "--lengths",
-    "256k",
+    "512k",
+    "1M",
     "--seeds",
     "0",
     "--n",
-    "300"
+    "50"
   ]
 }
