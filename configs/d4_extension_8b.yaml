@@ -49,7 +49,7 @@ kinds:
   fr_code: {<<: *pcm_common, prefix: fr-code, method: pcm_code, selection: forced_recall}
   pa_text: {<<: *pcm_common, prefix: pa, method: pcm, selection: adaptive, reranker: reranker, gap_marker: "\n[...]\n"}
   pa_code: {<<: *pcm_common, prefix: pa-code, method: pcm_code, selection: adaptive, reranker: reranker}
-  m0: {prefix: m0, method: truncation, mode: tail}
+  m0: {prefix: m0, method: truncate, mode: tail}   # Phase A's M0 (configs/a3_floor.yaml m0-tail)
 ctx: long                     # every D4 cell of its own kinds: server context 32,768 (the native window)
 
 # The core set (section 6.3) restricted to the 8B's retained families (D-068): a CR task in its adopted wording only

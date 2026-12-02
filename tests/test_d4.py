@@ -184,3 +184,14 @@ def test_derived_configs_copied_unchanged():
         if not kept.exists():
             pytest.skip("the derived configurations are not in configs/ yet")
         assert run.read_text(encoding="utf-8") == kept.read_text(encoding="utf-8")
+
+
+def test_every_d4_kind_is_a_registered_method(cfg):
+    from pcm.eval.runner import METHODS
+
+    for kind, p in (("pt", {"page": 512, "budget": 8192}), ("fr", {"page": 512, "budget": 8192}),
+                    ("pa", {"page": 512, "theta": 0.0, "max_budget": 8192}), ("m0", {})):
+        for task in ("synth:S1", "code:CR1"):
+            assert D.method_config(cfg, kind, task, **p)["method"] in METHODS
+    for kind, ctx in (("native", "short"), ("no_context", "short"), ("oracle", "long")):
+        assert D.method_config(cfg, kind, "code:CR1", ctx)["method"] in METHODS
