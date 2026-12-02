@@ -71,9 +71,14 @@ def _cell(cfg, exp, stage, reader, kind, task, length, ctx, n, requires=None) ->
             "label": f"{stage}/{kind}/{reader}"}
 
 
-def with_retained(cfg: dict, tasks: list[str], spec, reader: str) -> list[tuple[str, dict | None]]:
-    """(task, requirement): the core set and its text part add S3 3-hop for a reader whose S3 family passes its floor."""
-    out = [(t, None) for t in tasks]
+def family_of(cfg: dict, task: str) -> str:
+    return next(f for f, ts in cfg["gates"]["families"].items() if task in ts)
+
+
+def with_retained(cfg: dict, tasks: list[str], spec, reader: str, only_retained: bool = False) -> list[tuple[str, dict | None]]:
+    """(task, requirement): the core set and its text part add S3 3-hop for a reader whose S3 family passes its floor.
+    only_retained (D-066, after G6 failed): every task runs only for a reader whose family of the task passes its floor."""
+    out = [(t, {"family": family_of(cfg, t), "reader": reader} if only_retained else None) for t in tasks]
     if spec in ("core", "core_text"):
         for t, fam in (cfg.get("retained_only") or {}).items():
             if t not in tasks:
@@ -102,7 +107,8 @@ def cells_e18(cfg: dict, part: str | None = None) -> list[dict]:
         for reader in c["readers"]:
             for length in c["lengths"]:
                 out += [_cell(cfg, exp, "curves", reader, "native", t, length, c["ctx"], cfg["n"], req)
-                        for t, req in with_retained(cfg, tasks_of(cfg, c["tasks"]), c["tasks"], reader)]
+                        for t, req in with_retained(cfg, tasks_of(cfg, c["tasks"]), c["tasks"], reader,
+                                                    bool(c.get("only_retained")))]
     if part in (None, "validity"):
         v = e["validity"]
         for c in v["cells"]:
@@ -433,7 +439,13 @@ def summarize() -> dict:
                                      f["ctx"], cfg["n"]))
     all_cells = cells_e17(cfg, "stage1") + cells_e17(cfg, "stage2") + floor_cells + \
         [c for c in cells_e18(cfg) if c["stage"] != "floors"]
+    fl = {r: floors(cfg, pool, r, tcfg, ccfg) for r in f["readers"]}
+    # A cell that needs a family its reader does not retain (D-065 item 4, D-066) is not used; its pilot rows are listed.
+    unused = [c for c in all_cells if c.get("requires") and not fl[c["requires"]["reader"]][c["requires"]["family"]].get("passes")]
+    all_cells = [c for c in all_cells if c not in unused]
     s = {"cells": cell_table(cfg, pool, all_cells),
+         "not_used": [{"stage": c["stage"], "reader": c["reader"], "task": c["task"], "length": c["length"],
+                       "pilot_rows": len(pool.cell(c["mcfg"], c["task"], c["length"]))} for c in unused],
          "g5": gate_g5(cfg, pool),
          "stage2": stage2(cfg, pool),
          "floors": {r: floors(cfg, pool, r, tcfg, ccfg) for r in f["readers"]},

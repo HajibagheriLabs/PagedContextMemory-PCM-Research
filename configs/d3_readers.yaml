@@ -139,6 +139,7 @@ e18:
     tasks: core
     lengths: [16k, 32k]
     ctx: long
+    only_retained: true      # D-066: after G6 failed, only the families the reader retains at 8K (section 6.6)
   validity:                  # the 8B at 128K (G7) and its evidence-only ceilings
     reader: 8b-q8
     length: 128k
