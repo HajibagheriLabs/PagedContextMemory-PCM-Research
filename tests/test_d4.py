@@ -94,17 +94,17 @@ def test_wording_choice_rule(cfg):
     pool = _Pool(cfg)
     tr = cfg["wording"]["train"]
     n = tr["n"]
-    acc = {"code:CR2": 2, "code:CR2@a": 30, "code:CR2@b": 30,      # tie between candidates: a
-           "code:CR3": 10, "code:CR3@a": 9, "code:CR3@b": 10,      # no candidate above the old wording: none
-           "code:CR4": 5, "code:CR4@a": 6, "code:CR4@b": 20}       # b better
+    acc = {"code:CR2": 2, "code:CR2@a2": 30, "code:CR2@b2": 30,      # tie between candidates: a
+           "code:CR3": 10, "code:CR3@a2": 9, "code:CR3@b2": 10,      # no candidate above the old wording: none
+           "code:CR4": 5, "code:CR4@a2": 6, "code:CR4@b2": 20}       # b better
     for t, k in acc.items():
         pool.put(D.method_config(cfg, tr["kind"], t, tr["ctx"]), t, tr["length"], "train", [1] * k + [0] * (n - k), seed=1000)
     ch = D.wording_choice(cfg, pool)
-    assert ch["code:CR2"]["adopted"] == "code:CR2@a"
+    assert ch["code:CR2"]["adopted"] == "code:CR2@a2"
     assert ch["code:CR3"]["adopted"] is None
-    assert ch["code:CR4"]["adopted"] == "code:CR4@b"
+    assert ch["code:CR4"]["adopted"] == "code:CR4@b2"
     tests = D.cells_wording_test(cfg, pool)
-    assert {c["task"] for c in tests} == {"code:CR2@a", "code:CR4@b"}
+    assert {c["task"] for c in tests} == {"code:CR2@a2", "code:CR4@b2"}
     assert {(c["kind"], c["length"]) for c in tests} == {("native", "8k"), ("no_context", "128k"), ("oracle", "128k")}
 
 
@@ -174,3 +174,13 @@ def test_babilong_train_rows_stream(cfg):
     except FileNotFoundError:
         pytest.skip("BABILong train set is not on this machine")
     assert len(rows) == 3 and all({"input", "question", "target"} <= set(r) for r in rows)
+
+
+def test_derived_configs_copied_unchanged():
+    """D-069 item 8: configs/pcm_text_8b.yaml and pcm_adaptive_8b.yaml are the run's derived files, unchanged."""
+    for name in ("pcm_text_8b.yaml", "pcm_adaptive_8b.yaml"):
+        run = REPO_ROOT / "results" / "E19_decomposition" / "configs" / name
+        kept = REPO_ROOT / "configs" / name
+        if not kept.exists():
+            pytest.skip("the derived configurations are not in configs/ yet")
+        assert run.read_text(encoding="utf-8") == kept.read_text(encoding="utf-8")

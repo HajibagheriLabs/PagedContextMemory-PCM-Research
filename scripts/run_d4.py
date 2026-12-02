@@ -15,7 +15,8 @@ are written to results/E19_decomposition/ before E20 starts (configs/ would make
 Each stage pilots its missing cells (5 examples each), compares the pilot's prompt throughput with the D0 reference
 (rule 5.5.4: more than 3x slower stops the run), projects its remaining hours and refuses to go on above what is left
 of --max-hours. With --pilot, a stage whose settings are not derived yet is piloted with provisional settings
-(B* 8,192, theta 0, maximum 24,576, every reworded task assumed retained) on representative tasks, to project it.
+(B* 8,192, theta 0, maximum 24,576, every reworded task assumed retained), to project it; --representative pilots only
+S2 multi-key, qa1, the code tasks and the external tasks and projects the rest from them.
 A lost GPU exits with status 75: rerun the same command once the GPU is back. Output also goes to logs/D4/<stage>.log.
 """
 from __future__ import annotations
@@ -43,7 +44,7 @@ from run_a4 import Session  # noqa: E402
 EXIT_TOO_LONG, EXIT_SLOW, EXIT_WAIT = 3, 4, 6
 STAGES = ("wording", "e19", "tune", "e19pa", "e20")
 PROVISIONAL = {"bstar": 8192, "theta": 0.0, "max_budget": 24576}
-REPRESENTATIVE = ("synth:S2_multikey", "babilong:qa1", "code:CR1")
+REPRESENTATIVE = ("synth:S2_multikey", "babilong:qa1")   # with every code task and the external tasks
 _LOG_FILE = None
 
 
@@ -84,7 +85,19 @@ def stats(rows: list[dict]) -> dict:
 
 
 def bench_of(task: str) -> str:
-    return "code-ext" if task in D.EXTERNAL else task.split(":")[0]
+    """Timing group of a task: synthetic and BABILong tasks share one per benchmark; a code task is its own group (the
+    reworded tasks answer at length); an external task is its own group."""
+    if task in D.EXTERNAL or task.startswith("code:"):
+        return task
+    return task.split(":")[0]
+
+
+def group_of(c: dict) -> tuple:
+    return (c["kind"], bench_of(c["task"]), c["length"], c["split"], tuple(sorted(c["params"].items())))
+
+
+def representative(c: dict) -> bool:
+    return c["task"] in REPRESENTATIVE or c["task"].startswith("code:") or c["task"] in D.EXTERNAL
 
 
 def project(cells: list[dict], rows: Rows) -> dict:
@@ -96,7 +109,7 @@ def project(cells: list[dict], rows: Rows) -> dict:
         if s["seconds"]:
             sec = sum(s["seconds"]) / len(s["seconds"])
             own[id(c)] = (s, sec)
-            by_group[(c["kind"], bench_of(c["task"]), c["length"], c["split"])].append(sec)
+            by_group[group_of(c)].append(sec)
     total, per, unmeasured = 0.0, [], []
     for c in cells:
         s = stats(rows.cell(c))
@@ -104,7 +117,7 @@ def project(cells: list[dict], rows: Rows) -> dict:
             sec = own[id(c)][1]
             how = "own"
         else:
-            g = by_group.get((c["kind"], bench_of(c["task"]), c["length"], c["split"]))
+            g = by_group.get(group_of(c))
             if not g:
                 unmeasured.append(f"{c['label']} {c['task']} {c['length']}")
                 continue
@@ -154,7 +167,7 @@ def run_cells(cells: list[dict], cfg: dict, tcfg: dict, session: Session, rows: 
         inst = session.method_for(c["mcfg"])
         R.run(c["mcfg"], c["task"], c["length"], None, seed=c["seed"], exp=c["exp"], pilot=pilot,
               pilot_n=max(0, want - done) if pilot else cfg["pilot_n"], retry_failed=retry_failed, examples=examples,
-              method=inst, cfg=tcfg, log=log, answer_from=[e for e in D.exps(cfg) if e != c["exp"]])
+              method=inst, cfg=tcfg, log=log, answer_from=[e for e in D.exps(cfg)[2:] if e != c["exp"]])
         rows.cell(c, fresh=True)
         engine = getattr(inst, "engine", None)
         if engine is not None and hasattr(engine, "vram"):
@@ -219,10 +232,7 @@ def stage_cells(name: str, cfg: dict, args, provisional: bool) -> tuple[list[dic
     tasks = D.retained_list(cfg, pool, tcfg, ccfg)
     if tasks is None:
         tasks = provisional_tasks(cfg, pool, cfg["retained_candidates"])
-    cells = D.cells_e20(cfg, pool, tasks, b, theta, mx)
-    if provisional and (th is None or args.representative):
-        cells = [c for c in cells if D.base_task(c["task"]) in REPRESENTATIVE or c["task"] in D.EXTERNAL]
-    return cells, ""
+    return D.cells_e20(cfg, pool, tasks, b, theta, mx), ""
 
 
 def provisional_tasks(cfg: dict, pool, tasks: list[str]) -> list[str]:
@@ -266,7 +276,8 @@ def stage(name: str, args, cfg: dict, t_start: float) -> int:
     tcfg, _ = contexts(cfg)
     log(f"stage {name}{'/' + args.part if args.part else ''}: {len(cells)} cells{' (pilot only)' if args.pilot else ''}")
     session, checks, rows = Session(), {}, Rows()
-    code = run_cells(cells, cfg, tcfg, session, rows, True, False, checks)
+    pilot_cells = [c for c in cells if representative(c)] if (args.pilot and args.representative) else cells
+    code = run_cells(pilot_cells, cfg, tcfg, session, rows, True, False, checks)
     proj = project(cells, rows)
     proj.update({"stage": name, "part": args.part, "pilot_elapsed_s": round(time.perf_counter() - t0, 1), **checks})
     exp = cells[0]["exp"] if cells else cfg["e20"]["exp"]
@@ -299,7 +310,8 @@ def main(argv=None) -> int:
     ap.add_argument("--part", choices=("train", "test"), default=None, help="wording only")
     ap.add_argument("--pilot", action="store_true", help="pilot every cell and project; run nothing else")
     ap.add_argument("--representative", action="store_true",
-                    help="with --pilot on e20: only S2 multi-key, qa1, CR1 and the external tasks")
+                    help="with --pilot: pilot only S2 multi-key, qa1, the code tasks and the external tasks; the other "
+                         "cells are projected from the same kind, benchmark, length and settings")
     ap.add_argument("--max-hours", type=float, default=None, help="refuse what is projected above this (all stages)")
     ap.add_argument("--tasks", nargs="*", help="only these tasks (checks)")
     ap.add_argument("--retry-failed", action="store_true")

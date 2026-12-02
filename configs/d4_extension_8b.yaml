@@ -22,7 +22,8 @@ throughput:                   # rule 5.5.4, as D3
 wording:
   exp: E18w_wording
   tasks: [code:CR2, code:CR3, code:CR4]
-  candidates: [a, b]          # configs/code_tasks.yaml tasks.<CR>.wordings
+  candidates: [a2, b2]        # configs/code_tasks.yaml tasks.<CR>.wordings; D-070: a and b at a budget of 1,024 tokens
+  superseded: [a, b]          # D-068's budgets (256, 96, 384) cut the train answers (D-070): reported, decide nothing
   train: {kind: native, length: 8k, ctx: short, n: 50, seed: 1000}
   test:
     n: 100
