@@ -1,0 +1,30 @@
+{
+  "block": 2048,
+  "min_free_ram_gib": 2.0,
+  "min_free_vram_gib": 2.0,
+  "max_new_tokens": {
+    "synth:S1": 64,
+    "synth:S2_multikey": 64,
+    "synth:S2_multivalue": 128,
+    "synth:S3_h2": 64,
+    "synth:S3_h3": 64,
+    "synth:S3_h4": 64,
+    "synth:S4_count": 64,
+    "synth:S4_freq": 64
+  },
+  "method": "native",
+  "reader": "reader_8b",
+  "window": 127488,
+  "backend": {
+    "type": "llamacpp",
+    "cache_type_k": "q8_0",
+    "cache_type_v": "q8_0",
+    "cache_prompt": false,
+    "seed": 0,
+    "load_mode": "none",
+    "reader": "reader_8b",
+    "ctx_size": 127488,
+    "yarn_factor": 3.9
+  },
+  "name": "m1-reader_8b-127488-x3.9-q8_0-cache0"
+}

@@ -99,7 +99,17 @@ def test_pilot_resume_and_full(tmp_path, monkeypatch):
                 git_dirty=False, prompt_tokens=65000, timings=dict(total_s=30, prepare_s=1, prompt_tok_per_s=2000)))
 
     monkeypatch.setattr(d.R, "run", simulated)
-    for stage in ["pilot", "pilot", "full", "full"]:
+    d.execute(cfg, plan, "pilot", True, {}, tmp_path)
+    record = tmp_path / "pilot_recovery.json"
+    d.atomic_write_json(record, dict(plan=d.digest(plan), reserve_seconds=115))
+    before = {p.name: p.read_bytes() for p in tmp_path.glob("*.json*")}
+    d.execute(cfg, plan, "full", True, {}, tmp_path, dry_run=True)
+    assert before == {p.name: p.read_bytes() for p in tmp_path.glob("*.json*")}
+    d.atomic_write_json(record, dict(plan=d.digest(plan), reserve_seconds=cfg["cap_hours"] * 3600))
+    with pytest.raises(ValueError, match="interruption exceeds"):
+        d.execute(cfg, plan, "full", True, {}, tmp_path, dry_run=True)
+    d.atomic_write_json(record, dict(plan=d.digest(plan), reserve_seconds=115))
+    for stage in ["pilot", "full", "full"]:
         d.execute(cfg, plan, stage, True, {}, tmp_path)
     assert len(d.journal(tmp_path)) == 3
     assert d.read(tmp_path / "audit_full.json")["complete"]

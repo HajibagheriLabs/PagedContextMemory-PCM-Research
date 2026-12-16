@@ -1,0 +1,26 @@
+{
+  "plan": "dae4c9cda491d4a28922650069c1956e40d6bf7e590ac02ff58e3813621ac0f8",
+  "previous_answer_utc": "2026-12-16T12:31:07+00:00",
+  "interruption_utc": "2026-12-16T12:33:02+00:00",
+  "reserve_seconds": 115.0,
+  "basis": "Elapsed interval from preceding completed row to GPU loss, rounded timestamps. Excludes downtime.",
+  "recorded_seconds": 7469.520292199992,
+  "charged_hours": 2.1068111922777755,
+  "projected_hours_including_interruption": 16.630878427111092,
+  "remaining_hours": 14.524067234833316,
+  "full_coverage": {
+    "expected": 1000,
+    "attempts": {
+      "ok": 125
+    },
+    "final": {
+      "missing": 875,
+      "ok": 125
+    },
+    "recovered": 0,
+    "unexpected": [],
+    "dirty": 0,
+    "complete": false
+  },
+  "prompt_mismatches": 0
+}

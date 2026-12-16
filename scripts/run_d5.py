@@ -214,7 +214,7 @@ def benchmark(cfg, cells):
     return refs
 
 
-def execute(cfg, plan, stage, retry, tc, folder):
+def execute(cfg, plan, stage, retry, tc, folder, dry_run=False):
     from pcm.env import collect_env
     from pcm.readers.server import total_vram_used_mib
     from filelock import FileLock
@@ -242,7 +242,7 @@ def execute(cfg, plan, stage, retry, tc, folder):
         return
     with FileLock(str(ROOT / "logs" / (cfg["exp"] + ".lock")), timeout=0):
         env = collect_env()
-        if env["git_dirty"] is not False:
+        if not dry_run and env["git_dirty"] is not False:
             raise RuntimeError("commit code and configuration before inference")
         attempts = journal(folder)
         audit = coverage(cells, attempts, n, cfg, pilot)
@@ -257,6 +257,20 @@ def execute(cfg, plan, stage, retry, tc, folder):
         if not pilot:
             for batch in batches:
                 check_batch(batch, last, cfg, refs)
+            # Charge interrupted pilot work once, separately from the measured row rates.
+            recovery = folder / "pilot_recovery.json"
+            if recovery.exists():
+                record = read(recovery)
+                reserve = record["reserve_seconds"]
+                if record["plan"] != projection["plan"] or not 0 <= reserve < math.inf:
+                    raise ValueError("invalid interruption allowance")
+                spent += reserve
+                if projection["hours"][str(n)] + reserve / 3600 > cfg["cap_hours"]:
+                    raise ValueError("projection plus interruption exceeds the cap")
+            if dry_run:
+                print(audit)
+                print(f"Full inputs validated. N={n}, charged {spent/3600:.3f} h. No inference.")
+                return
         session = Session()
         try:
             for batch in batches:
@@ -339,7 +353,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--stage", choices=["plan", "pilot", "full", "audit"], required=True)
     ap.add_argument("--retry-failed", action="store_true")
-    ap.add_argument("--dry-run", action="store_true", help="verify a pilot launch without inference")
+    ap.add_argument("--dry-run", action="store_true", help="verify a pilot or full launch without inference")
     args = ap.parse_args()
     cfg = config()
     folder = ROOT / "results" / cfg["exp"]
@@ -363,8 +377,8 @@ def main():
             if c["hash"] != R.method_hash(c["m"]) or digest(c["backend"]) != digest(backend_identity(c["m"]["backend"])):
                 raise ValueError("backend changed")
         if args.dry_run:
-            if args.stage != "pilot":
-                ap.error("--dry-run is for pilot validation")
+            if args.stage not in ("pilot", "full"):
+                ap.error("--dry-run requires pilot or full")
             print(preflight(2., 2., 1., folder))
             for c in cells:
                 spec = resolve_backend(c["m"]["backend"])
@@ -373,6 +387,8 @@ def main():
                         raise FileNotFoundError(spec[key])
                 if not isinstance(R.make_method(c["m"]), R.Native):
                     raise ValueError(c["task"])
+            if args.stage == "full":
+                return execute(cfg, plan, args.stage, args.retry_failed, tc, folder, dry_run=True)
             print(coverage(cells, journal(folder), cfg["pilot_n"], cfg, pilot=True))
             benchmark(cfg, cells)
             print("Pilot inputs validated. No inference.")

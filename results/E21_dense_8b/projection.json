@@ -1,0 +1,355 @@
+{
+  "n": 40,
+  "hours": {
+    "40": 16.598933982666647,
+    "35": 15.395025186878923,
+    "30": 14.191116391091207
+  },
+  "pilot_seconds": 7469.520292199992,
+  "overhead_factor": 1.0301961784426477,
+  "cells": [
+    {
+      "task": "synth:S2_multikey",
+      "length": "64k",
+      "kv": "f16",
+      "seconds": 32.77087332000019
+    },
+    {
+      "task": "synth:S2_multivalue",
+      "length": "64k",
+      "kv": "f16",
+      "seconds": 33.33037461999993
+    },
+    {
+      "task": "synth:S2_multivalue",
+      "length": "64k",
+      "kv": "q8_0",
+      "seconds": 35.176291520000085
+    },
+    {
+      "task": "babilong:qa1",
+      "length": "64k",
+      "kv": "f16",
+      "seconds": 30.605289599999924
+    },
+    {
+      "task": "babilong:qa1",
+      "length": "64k",
+      "kv": "q8_0",
+      "seconds": 32.2181454999999
+    },
+    {
+      "task": "babilong:qa2",
+      "length": "64k",
+      "kv": "f16",
+      "seconds": 30.92664758000037
+    },
+    {
+      "task": "babilong:qa3",
+      "length": "64k",
+      "kv": "f16",
+      "seconds": 30.52703875999996
+    },
+    {
+      "task": "babilong:qa4",
+      "length": "64k",
+      "kv": "f16",
+      "seconds": 29.66418905999999
+    },
+    {
+      "task": "babilong:qa5",
+      "length": "64k",
+      "kv": "f16",
+      "seconds": 30.095889499999792
+    },
+    {
+      "task": "code:CR1",
+      "length": "64k",
+      "kv": "f16",
+      "seconds": 32.89951398000012
+    },
+    {
+      "task": "code:CR2@a2",
+      "length": "64k",
+      "kv": "f16",
+      "seconds": 5.381962659999772
+    },
+    {
+      "task": "code:CR3",
+      "length": "64k",
+      "kv": "f16",
+      "seconds": 2.1875573799999986
+    },
+    {
+      "task": "synth:S2_multikey",
+      "length": "128k",
+      "kv": "q8_0",
+      "seconds": 109.51600987999991
+    },
+    {
+      "task": "synth:S2_multivalue",
+      "length": "128k",
+      "kv": "q8_0",
+      "seconds": 110.82884890000022
+    },
+    {
+      "task": "synth:S2_multivalue",
+      "length": "128k",
+      "kv": "q4_0",
+      "seconds": 110.8317817199999
+    },
+    {
+      "task": "babilong:qa1",
+      "length": "128k",
+      "kv": "q8_0",
+      "seconds": 97.35613733999999
+    },
+    {
+      "task": "babilong:qa1",
+      "length": "128k",
+      "kv": "q4_0",
+      "seconds": 97.4740226599999
+    },
+    {
+      "task": "babilong:qa2",
+      "length": "128k",
+      "kv": "q8_0",
+      "seconds": 98.84332689999974
+    },
+    {
+      "task": "babilong:qa3",
+      "length": "128k",
+      "kv": "q8_0",
+      "seconds": 100.43351926000014
+    },
+    {
+      "task": "babilong:qa4",
+      "length": "128k",
+      "kv": "q8_0",
+      "seconds": 99.97460467999954
+    },
+    {
+      "task": "babilong:qa5",
+      "length": "128k",
+      "kv": "q8_0",
+      "seconds": 103.79971747999994
+    },
+    {
+      "task": "code:CR1",
+      "length": "128k",
+      "kv": "q8_0",
+      "seconds": 111.99833386
+    },
+    {
+      "task": "code:CR2@a2",
+      "length": "128k",
+      "kv": "q8_0",
+      "seconds": 17.478413599999975
+    },
+    {
+      "task": "code:CR3",
+      "length": "128k",
+      "kv": "q8_0",
+      "seconds": 4.909457479999901
+    },
+    {
+      "task": "infbench:code_run",
+      "length": "full",
+      "kv": "q8_0",
+      "seconds": 60.888146859999964
+    }
+  ],
+  "plan": "dae4c9cda491d4a28922650069c1956e40d6bf7e590ac02ff58e3813621ac0f8",
+  "peak_gib": 18.8935546875,
+  "checks": [
+    {
+      "task": "synth:S2_multikey",
+      "length": "64k",
+      "kv": "f16",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 2014.0164893832475,
+      "ratio": 1.4383812581312274
+    },
+    {
+      "task": "synth:S2_multivalue",
+      "length": "64k",
+      "kv": "f16",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 2010.8363956781666,
+      "ratio": 1.4406560265779895
+    },
+    {
+      "task": "synth:S2_multivalue",
+      "length": "64k",
+      "kv": "q8_0",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 1917.894257712659,
+      "ratio": 1.510470955448334
+    },
+    {
+      "task": "babilong:qa1",
+      "length": "64k",
+      "kv": "f16",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 2059.9064120744265,
+      "ratio": 1.40633746995271
+    },
+    {
+      "task": "babilong:qa1",
+      "length": "64k",
+      "kv": "q8_0",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 1965.5603795579095,
+      "ratio": 1.4738410491097123
+    },
+    {
+      "task": "babilong:qa2",
+      "length": "64k",
+      "kv": "f16",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 2062.5951279865885,
+      "ratio": 1.4045042250846187
+    },
+    {
+      "task": "babilong:qa3",
+      "length": "64k",
+      "kv": "f16",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 2075.207365369331,
+      "ratio": 1.3959682392417392
+    },
+    {
+      "task": "babilong:qa4",
+      "length": "64k",
+      "kv": "f16",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 2065.6032656916577,
+      "ratio": 1.4024588458065261
+    },
+    {
+      "task": "babilong:qa5",
+      "length": "64k",
+      "kv": "f16",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 2071.9531866538923,
+      "ratio": 1.3981607260994684
+    },
+    {
+      "task": "code:CR1",
+      "length": "64k",
+      "kv": "f16",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 2013.3470931211968,
+      "ratio": 1.4388594901464058
+    },
+    {
+      "task": "synth:S2_multikey",
+      "length": "128k",
+      "kv": "q8_0",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 1200.8573539285412,
+      "ratio": 2.412379424099775
+    },
+    {
+      "task": "synth:S2_multivalue",
+      "length": "128k",
+      "kv": "q8_0",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 1201.6924262685047,
+      "ratio": 2.410703028970267
+    },
+    {
+      "task": "synth:S2_multivalue",
+      "length": "128k",
+      "kv": "q4_0",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 1200.5662219252042,
+      "ratio": 2.412964415449457
+    },
+    {
+      "task": "babilong:qa1",
+      "length": "128k",
+      "kv": "q8_0",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 1248.561761040799,
+      "ratio": 2.3202084688876288
+    },
+    {
+      "task": "babilong:qa1",
+      "length": "128k",
+      "kv": "q4_0",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 1247.1489836331466,
+      "ratio": 2.3228368141365974
+    },
+    {
+      "task": "babilong:qa2",
+      "length": "128k",
+      "kv": "q8_0",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 1247.087043670619,
+      "ratio": 2.3229521841309815
+    },
+    {
+      "task": "babilong:qa3",
+      "length": "128k",
+      "kv": "q8_0",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 1245.608175252691,
+      "ratio": 2.3257101466184804
+    },
+    {
+      "task": "babilong:qa4",
+      "length": "128k",
+      "kv": "q8_0",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 1242.0919452240587,
+      "ratio": 2.3322939843825674
+    },
+    {
+      "task": "babilong:qa5",
+      "length": "128k",
+      "kv": "q8_0",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 1214.769093521112,
+      "ratio": 2.384752449948437
+    },
+    {
+      "task": "code:CR1",
+      "length": "128k",
+      "kv": "q8_0",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 1177.0779289154204,
+      "ratio": 2.46111451139466
+    },
+    {
+      "task": "infbench:code_run",
+      "length": "full",
+      "kv": "q8_0",
+      "reference_cell": "32640",
+      "reference": 2896.9235718961136,
+      "median": 1592.896749805897,
+      "ratio": 1.818651191453005
+    }
+  ]
+}
