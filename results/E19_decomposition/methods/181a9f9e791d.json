@@ -1,0 +1,44 @@
+{
+  "block": 2048,
+  "min_free_ram_gib": 2.0,
+  "min_free_vram_gib": 2.0,
+  "max_new_tokens": {
+    "synth:S1": 64,
+    "synth:S2_multikey": 64,
+    "synth:S2_multivalue": 128,
+    "synth:S3_h2": 64,
+    "synth:S3_h3": 64,
+    "synth:S3_h4": 64,
+    "synth:S4_count": 64,
+    "synth:S4_freq": 64
+  },
+  "unit": 128,
+  "snap": 32,
+  "ranker": "hybrid",
+  "embedder": "embedder",
+  "embed_batch": 128,
+  "rrf_k": 60,
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "epsilon": 0.25
+  },
+  "index_cache": "data/cache/index",
+  "method": "pcm",
+  "gap_marker": "\n[...]\n",
+  "page": 128,
+  "budget": 8192,
+  "name": "pt-p128-b8192-8b-q8-c32k",
+  "reader": "reader_8b",
+  "window": 32768,
+  "backend": {
+    "type": "llamacpp",
+    "cache_type_k": "f16",
+    "cache_type_v": "f16",
+    "cache_prompt": false,
+    "seed": 0,
+    "load_mode": "none",
+    "reader": "reader_8b",
+    "ctx_size": 32768
+  }
+}

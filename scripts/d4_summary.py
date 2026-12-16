@@ -711,7 +711,7 @@ def family_curves(cfg: dict, grid: dict, tasks: list[str]) -> dict:
     out: dict = {}
     for f, ts in fams.items():
         for meth in ("N0", "P-T", "P-A", "FR", "M3t", "M0"):
-            for L in LENGTHS:
+            for L in method_lengths(cfg, meth):
                 run = [t for t in ts if meth == "N0" or runs_at(cfg, t, L)]
                 vals = [grid.get(t, {}).get(meth, {}).get(L) for t in run]
                 if run and all(v is not None for v in vals):
@@ -1035,7 +1035,7 @@ def tables(s: dict) -> str:
     if hc.get("read"):
         md += ["", f"H11(c): P-A - P-T(B*) {_pct(hc['diff'])} [{_pct(hc['lo'])}, {_pct(hc['hi'])}] points over {hc['n']} pairs; "
                    f"tokens {hc['tokens_pa']:.0f} vs {hc['tokens_pt']:.0f} (ratio {hc['token_ratio']:.3f}); holds {hc['holds']}"]
-    md += ["", "## Cost per question", "", "| method length | prompt tokens | seconds | reader FLOPs |", "|---|---|---|---|"]
+    md += ["", "## Cost per question (reader FLOPs at mean prompt length only, see measurements.md for full costs)", "", "| method length | prompt tokens | seconds | reader FLOPs |", "|---|---|---|---|"]
     for k, v in s["cost"].items():
         md.append(f"| {k} | {v['prompt_tokens']:.0f} | {v['seconds']:.2f} | {v['reader_flops']:.2e} |")
     md += ["", "## External code tasks", "", "| task length | P-T | M0 | P-T - M0 [CI] |", "|---|---|---|---|"]
@@ -1052,7 +1052,7 @@ def main() -> int:
     s = summarize(cfg)
     OUT.mkdir(parents=True, exist_ok=True)
     atomic_write_json(OUT / "summary.json", s)
-    atomic_write_text(OUT / "tables.md", tables(s))
+    atomic_write_text(OUT / "tables.md", tables(s).rstrip() + "\n")
     print(f"wrote {OUT / 'summary.json'} and tables.md")
     return 0
 

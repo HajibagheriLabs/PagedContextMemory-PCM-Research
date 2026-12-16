@@ -195,3 +195,11 @@ def test_every_d4_kind_is_a_registered_method(cfg):
             assert D.method_config(cfg, kind, task, **p)["method"] in METHODS
     for kind, ctx in (("native", "short"), ("no_context", "short"), ("oracle", "long")):
         assert D.method_config(cfg, kind, "code:CR1", ctx)["method"] in METHODS
+
+
+def test_family_curves_native_reference(cfg):
+    task = next(iter(cfg['e20']['max_length']))
+    cell = {'accuracy': 0.75}
+    grid = {task: {'N0': {'8k': cell}, 'P-T': {'16k': cell, '512k': cell}}}
+    curve = D.family_curves(cfg, grid, [task])[D.family_of(cfg, task)]
+    assert curve == {'N0': {'8k': 0.75}, 'P-T': {'16k': 0.75}}

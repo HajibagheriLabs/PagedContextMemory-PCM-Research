@@ -1,0 +1,197 @@
+{
+  "plans": {
+    "e19": {
+      "cells": 135,
+      "requested": 6750
+    },
+    "tune": {
+      "cells": 54,
+      "requested": 1620
+    },
+    "e19pa": {
+      "cells": 9,
+      "requested": 450
+    },
+    "e20": {
+      "cells": 241,
+      "requested": 27260
+    }
+  },
+  "logs": {
+    "E19_decomposition": {
+      "attempts": 8123,
+      "final": 8120,
+      "failed": 3,
+      "pilot_device_gib": 17.40234375,
+      "python_gib": 3.5964813232421875
+    },
+    "E19_tune": {
+      "attempts": 1740,
+      "final": 1740,
+      "failed": 0,
+      "pilot_device_gib": 19.9794921875,
+      "python_gib": 5.137125492095947
+    },
+    "E20_grid": {
+      "attempts": 23885,
+      "final": 23880,
+      "failed": 5,
+      "pilot_device_gib": 19.6767578125,
+      "python_gib": 5.483527660369873
+    }
+  },
+  "cost": {
+    "FR 128k": {
+      "reader_flops": 348705024911818.75,
+      "ingest_flops_per_doc": 150519703470630.22,
+      "ingest_flops_per_question": 140166036309060.27,
+      "total_flops": 488871061220879.0,
+      "ingest_tokens": 117633.06666666667,
+      "new_tokens": 34.018
+    },
+    "FR 256k": {
+      "reader_flops": 348878966029952.3,
+      "ingest_flops_per_doc": 301517340183134.7,
+      "ingest_flops_per_question": 280811436517992.22,
+      "total_flops": 629690402547944.5,
+      "ingest_tokens": 235668.43511111112,
+      "new_tokens": 34.27488888888889
+    },
+    "M0 128k": {
+      "reader_flops": 850461111884525.6,
+      "ingest_flops_per_doc": 0.0,
+      "ingest_flops_per_question": 0.0,
+      "total_flops": 850461111884525.6,
+      "ingest_tokens": 0,
+      "new_tokens": 17.800666666666665
+    },
+    "M0 256k": {
+      "reader_flops": 850336502889003.6,
+      "ingest_flops_per_doc": 0.0,
+      "ingest_flops_per_question": 0.0,
+      "total_flops": 850336502889003.6,
+      "ingest_tokens": 0,
+      "new_tokens": 14.258888888888889
+    },
+    "M3t 128k": {
+      "reader_flops": 69508550932996.09,
+      "ingest_flops_per_doc": 0.0,
+      "ingest_flops_per_question": 0.0,
+      "total_flops": 69508550932996.09,
+      "ingest_tokens": 0,
+      "new_tokens": 32.779333333333334
+    },
+    "M3t 256k": {
+      "reader_flops": 71101139186473.64,
+      "ingest_flops_per_doc": 0.0,
+      "ingest_flops_per_question": 0.0,
+      "total_flops": 71101139186473.64,
+      "ingest_tokens": 0,
+      "new_tokens": 33.306000000000004
+    },
+    "N0 16k": {
+      "reader_flops": 332327335210752.0,
+      "ingest_flops_per_doc": 0.0,
+      "ingest_flops_per_question": 0.0,
+      "total_flops": 332327335210752.0,
+      "ingest_tokens": 0,
+      "new_tokens": 9.26625
+    },
+    "N0 32k": {
+      "reader_flops": 811448546784851.2,
+      "ingest_flops_per_doc": 0.0,
+      "ingest_flops_per_question": 0.0,
+      "total_flops": 811448546784851.2,
+      "ingest_tokens": 0,
+      "new_tokens": 9.738901515151515
+    },
+    "N0 8k": {
+      "reader_flops": 147265666710810.62,
+      "ingest_flops_per_doc": 0.0,
+      "ingest_flops_per_question": 0.0,
+      "total_flops": 147265666710810.62,
+      "ingest_tokens": 0,
+      "new_tokens": 33.878
+    },
+    "P-A 128k": {
+      "reader_flops": 66996050512011.266,
+      "ingest_flops_per_doc": 150519703470630.22,
+      "ingest_flops_per_question": 140166036309060.27,
+      "total_flops": 207162086821071.53,
+      "ingest_tokens": 117633.06666666667,
+      "new_tokens": 38.134
+    },
+    "P-A 1M": {
+      "reader_flops": 104631227194073.1,
+      "ingest_flops_per_doc": 1202358875207385.0,
+      "ingest_flops_per_question": 1078079248982446.1,
+      "total_flops": 1182710476176519.2,
+      "ingest_tokens": 904768.17,
+      "new_tokens": 56.628
+    },
+    "P-A 256k": {
+      "reader_flops": 74262635201288.88,
+      "ingest_flops_per_doc": 301517340183134.7,
+      "ingest_flops_per_question": 280811436517992.22,
+      "total_flops": 355074071719281.06,
+      "ingest_tokens": 235668.43511111112,
+      "new_tokens": 37.79911111111111
+    },
+    "P-T 128k": {
+      "reader_flops": 354147746246914.06,
+      "ingest_flops_per_doc": 150519703470630.22,
+      "ingest_flops_per_question": 140166036309060.27,
+      "total_flops": 494313782555974.3,
+      "ingest_tokens": 117633.06666666667,
+      "new_tokens": 37.282666666666664
+    },
+    "P-T 16k": {
+      "reader_flops": 331661708540702.75,
+      "ingest_flops_per_doc": 18530766515739.31,
+      "ingest_flops_per_question": 17236071867613.184,
+      "total_flops": 348897780408315.94,
+      "ingest_tokens": 14465.216,
+      "new_tokens": 34.826
+    },
+    "P-T 1M": {
+      "reader_flops": 354048901035380.75,
+      "ingest_flops_per_doc": 1202358875207385.0,
+      "ingest_flops_per_question": 1078079248982446.1,
+      "total_flops": 1432128150017826.8,
+      "ingest_tokens": 904768.17,
+      "new_tokens": 54.944
+    },
+    "P-T 256k": {
+      "reader_flops": 354379770376821.44,
+      "ingest_flops_per_doc": 301517340183134.7,
+      "ingest_flops_per_question": 280811436517992.22,
+      "total_flops": 635191206894813.6,
+      "ingest_tokens": 235668.43511111112,
+      "new_tokens": 37.35688888888889
+    },
+    "P-T 32k": {
+      "reader_flops": 351842062709526.5,
+      "ingest_flops_per_doc": 37314348808424.11,
+      "ingest_flops_per_question": 34736465942540.29,
+      "total_flops": 386578528652066.8,
+      "ingest_tokens": 29152.262,
+      "new_tokens": 34.102000000000004
+    },
+    "P-T 512k": {
+      "reader_flops": 354200536553017.4,
+      "ingest_flops_per_doc": 607838028933394.4,
+      "ingest_flops_per_question": 545738591595143.2,
+      "total_flops": 899939128148160.5,
+      "ingest_tokens": 458006.132,
+      "new_tokens": 57.26
+    },
+    "P-T 64k": {
+      "reader_flops": 353457946709512.2,
+      "ingest_flops_per_doc": 75063151353666.22,
+      "ingest_flops_per_question": 69886801146224.64,
+      "total_flops": 423344747855736.8,
+      "ingest_tokens": 58651.86,
+      "new_tokens": 35.888
+    }
+  }
+}
