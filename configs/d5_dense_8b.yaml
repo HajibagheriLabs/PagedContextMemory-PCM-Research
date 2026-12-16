@@ -1,0 +1,22 @@
+# E21, Qwen3-8B Q8_0. See D-071 for sampling and the paired test.
+exp: E21_dense_8b
+base: configs/d3_readers.yaml
+reader: 8b-q8
+seed: 0
+pilot_n: 5
+candidates: [40, 35, 30]
+cap_hours: 30
+fixed_n: 40
+orig_ctx: 32768
+alignment: 256
+core: [synth:S2_multikey, synth:S2_multivalue, babilong:qa1, babilong:qa2, babilong:qa3, babilong:qa4, babilong:qa5, code:CR1, code:CR2@a2]
+diagnostics: [code:CR3]
+controls: [synth:S2_multivalue, babilong:qa1]
+lengths:
+  64k: [f16, q8_0]
+  128k: [q8_0, q4_0]
+external: {task: 'infbench:code_run', length: full, kv: q8_0}
+throughput: {reference: results/D0_setup/throughput.json, stop_ratio: 3.0}
+cache_test: results/D0_setup/tests_readers.json
+bootstrap: {resamples: 10000, seed: 0, ci: 0.95}
+h8: {margin_pp: -5.0, token_ratio: 10.0}

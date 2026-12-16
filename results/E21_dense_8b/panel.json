@@ -1,0 +1,23 @@
+{
+  "plan": "dae4c9cda491d4a28922650069c1956e40d6bf7e590ac02ff58e3813621ac0f8",
+  "candidates": {
+    "40": {
+      "pairs": 720,
+      "logical_m1": 68742492,
+      "logical_pt": 11915182,
+      "ratio": 5.769319511863101
+    },
+    "35": {
+      "pairs": 630,
+      "logical_m1": 60150948,
+      "logical_pt": 10429663,
+      "ratio": 5.767295453362204
+    },
+    "30": {
+      "pairs": 540,
+      "logical_m1": 51561951,
+      "logical_pt": 8941072,
+      "ratio": 5.766864532575065
+    }
+  }
+}
