@@ -1,0 +1,13 @@
+{
+  "expected": 1000,
+  "attempts": {
+    "ok": 1000
+  },
+  "final": {
+    "ok": 1000
+  },
+  "recovered": 0,
+  "unexpected": [],
+  "dirty": 0,
+  "complete": true
+}

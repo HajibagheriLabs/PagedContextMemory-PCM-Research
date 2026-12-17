@@ -1,0 +1,23 @@
+{
+  "event": "Neighborhood power outage during the full stage, reported by the operator. Exact shutdown time unknown.",
+  "plan": "dae4c9cda491d4a28922650069c1956e40d6bf7e590ac02ff58e3813621ac0f8",
+  "last_answer_utc": "2026-12-17T07:37:38+00:00",
+  "saved": 962,
+  "missing": 38,
+  "usage_entries": 804,
+  "environment_sha256": "cdd986ffbd0c826d49d460857e2b6f01b7cbd4072fa73957cd1a84499363224e",
+  "journal_prefixes": {
+    "runs.jsonl": {
+      "bytes": 1400916,
+      "sha256": "63564577afe1ef59f107f282dcaf08f06fbf281c44a68e8daeccdce3864d178e"
+    },
+    "usage.jsonl": {
+      "bytes": 119529,
+      "sha256": "fc46ec2dbb002a72f5de0f91f62583b0ed1c63dc8d9c89ecf7dab7f95cb6b704"
+    },
+    "env_history.jsonl": {
+      "bytes": 694430,
+      "sha256": "8b193fee48f179ebea63be1cf12a79e36a73272c69d2ef6b272b5c1f69da3b6b"
+    }
+  }
+}

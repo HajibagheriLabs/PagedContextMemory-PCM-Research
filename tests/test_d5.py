@@ -113,3 +113,14 @@ def test_pilot_resume_and_full(tmp_path, monkeypatch):
         d.execute(cfg, plan, stage, True, {}, tmp_path)
     assert len(d.journal(tmp_path)) == 3
     assert d.read(tmp_path / "audit_full.json")["complete"]
+
+
+def test_dense_ecl_missing_native_length():
+    ref = dict(chance=0, ecl='16k')
+    curve = {'8k': 1., '64k': 1., '128k': 1.}
+    result = s.dense_ecl(curve, ref, ['64k', '128k'])
+    assert result['dense'] == '8k'
+    assert result['stopped_at'] == {'length': '16k', 'reason': 'not measured'}
+    assert result['pt'] == '16k'
+    curve.update({'16k': .9, '32k': .89})
+    assert s.dense_ecl(curve, ref, ['64k', '128k'])['dense'] == '16k'

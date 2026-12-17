@@ -1,0 +1,457 @@
+{
+  "comparisons": {
+    "pooled": {
+      "n": 720,
+      "clusters": 640,
+      "diff": 0.08055555555555556,
+      "lo": 0.04107556686288721,
+      "hi": 0.12038466549410459,
+      "p_le_0": 0.0002,
+      "excludes_0": true,
+      "left": 0.6486111111111111,
+      "right": 0.5680555555555555,
+      "right_over_left_tokens": 5.769319511863101
+    },
+    "S2": {
+      "n": 160,
+      "clusters": 160,
+      "diff": 0.0875,
+      "lo": 0.025,
+      "hi": 0.15625,
+      "p_le_0": 0.0055,
+      "excludes_0": true,
+      "left": 0.93125,
+      "right": 0.84375,
+      "right_over_left_tokens": 5.937147115778526
+    },
+    "64k": {
+      "n": 360,
+      "clusters": 320,
+      "diff": 0.06944444444444445,
+      "lo": 0.019021739130434784,
+      "hi": 0.12121212121212122,
+      "p_le_0": 0.0043,
+      "excludes_0": true,
+      "left": 0.6861111111111111,
+      "right": 0.6166666666666667,
+      "right_over_left_tokens": 3.8477503486146243
+    },
+    "S2 64k": {
+      "n": 80,
+      "clusters": 80,
+      "diff": 0.0375,
+      "lo": -0.0375,
+      "hi": 0.1125,
+      "p_le_0": 0.2263,
+      "excludes_0": false,
+      "left": 0.9375,
+      "right": 0.9,
+      "right_over_left_tokens": 3.962395056499312
+    },
+    "lower_minus_higher 64k synth:S2_multivalue": {
+      "n": 40,
+      "clusters": 40,
+      "diff": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "p_le_0": 1.0,
+      "excludes_0": false,
+      "left": 0.875,
+      "right": 0.875,
+      "right_over_left_tokens": 1.0
+    },
+    "BABILong": {
+      "n": 400,
+      "clusters": 400,
+      "diff": 0.105,
+      "lo": 0.05,
+      "hi": 0.16,
+      "p_le_0": 0.0002,
+      "excludes_0": true,
+      "left": 0.555,
+      "right": 0.45,
+      "right_over_left_tokens": 5.602617610332531
+    },
+    "BABILong 64k": {
+      "n": 200,
+      "clusters": 200,
+      "diff": 0.105,
+      "lo": 0.035,
+      "hi": 0.175,
+      "p_le_0": 0.0022,
+      "excludes_0": true,
+      "left": 0.58,
+      "right": 0.475,
+      "right_over_left_tokens": 3.7366124886912577
+    },
+    "lower_minus_higher 64k babilong:qa1": {
+      "n": 40,
+      "clusters": 40,
+      "diff": 0.025,
+      "lo": 0.0,
+      "hi": 0.075,
+      "p_le_0": 0.3569,
+      "excludes_0": false,
+      "left": 0.575,
+      "right": 0.55,
+      "right_over_left_tokens": 1.0
+    },
+    "CR1": {
+      "n": 80,
+      "clusters": 80,
+      "diff": 0.25,
+      "lo": 0.1375,
+      "hi": 0.3625,
+      "p_le_0": 0.0,
+      "excludes_0": true,
+      "left": 0.8375,
+      "right": 0.5875,
+      "right_over_left_tokens": 6.035051958094307
+    },
+    "CR1 64k": {
+      "n": 40,
+      "clusters": 40,
+      "diff": 0.2,
+      "lo": 0.05,
+      "hi": 0.35,
+      "p_le_0": 0.0036,
+      "excludes_0": true,
+      "left": 0.875,
+      "right": 0.675,
+      "right_over_left_tokens": 4.022414395985095
+    },
+    "CR2": {
+      "n": 80,
+      "clusters": 80,
+      "diff": -0.225,
+      "lo": -0.35,
+      "hi": -0.1,
+      "p_le_0": 0.9998,
+      "excludes_0": true,
+      "left": 0.3625,
+      "right": 0.5875,
+      "right_over_left_tokens": 6.017810134375358
+    },
+    "CR2 64k": {
+      "n": 40,
+      "clusters": 40,
+      "diff": -0.175,
+      "lo": -0.35,
+      "hi": 0.0,
+      "p_le_0": 0.9779,
+      "excludes_0": false,
+      "left": 0.525,
+      "right": 0.7,
+      "right_over_left_tokens": 4.009761916092654
+    },
+    "128k": {
+      "n": 360,
+      "clusters": 320,
+      "diff": 0.09166666666666666,
+      "lo": 0.03107125805681549,
+      "hi": 0.15083798882681565,
+      "p_le_0": 0.0017,
+      "excludes_0": true,
+      "left": 0.6111111111111112,
+      "right": 0.5194444444444445,
+      "right_over_left_tokens": 7.690142459456248
+    },
+    "S2 128k": {
+      "n": 80,
+      "clusters": 80,
+      "diff": 0.1375,
+      "lo": 0.0375,
+      "hi": 0.2375,
+      "p_le_0": 0.0054,
+      "excludes_0": true,
+      "left": 0.925,
+      "right": 0.7875,
+      "right_over_left_tokens": 7.909256053272423
+    },
+    "lower_minus_higher 128k synth:S2_multivalue": {
+      "n": 40,
+      "clusters": 40,
+      "diff": 0.0,
+      "lo": -0.15,
+      "hi": 0.15,
+      "p_le_0": 0.5632,
+      "excludes_0": false,
+      "left": 0.775,
+      "right": 0.775,
+      "right_over_left_tokens": 1.0
+    },
+    "BABILong 128k": {
+      "n": 200,
+      "clusters": 200,
+      "diff": 0.105,
+      "lo": 0.02,
+      "hi": 0.19,
+      "p_le_0": 0.0078,
+      "excludes_0": true,
+      "left": 0.53,
+      "right": 0.425,
+      "right_over_left_tokens": 7.466631068665189
+    },
+    "lower_minus_higher 128k babilong:qa1": {
+      "n": 40,
+      "clusters": 40,
+      "diff": 0.025,
+      "lo": -0.075,
+      "hi": 0.125,
+      "p_le_0": 0.4102,
+      "excludes_0": false,
+      "left": 0.375,
+      "right": 0.35,
+      "right_over_left_tokens": 1.0
+    },
+    "CR1 128k": {
+      "n": 40,
+      "clusters": 40,
+      "diff": 0.3,
+      "lo": 0.125,
+      "hi": 0.475,
+      "p_le_0": 0.0012,
+      "excludes_0": true,
+      "left": 0.8,
+      "right": 0.5,
+      "right_over_left_tokens": 8.051600346955343
+    },
+    "CR2 128k": {
+      "n": 40,
+      "clusters": 40,
+      "diff": -0.275,
+      "lo": -0.425,
+      "hi": -0.125,
+      "p_le_0": 1.0,
+      "excludes_0": true,
+      "left": 0.2,
+      "right": 0.475,
+      "right_over_left_tokens": 8.03130156638672
+    },
+    "external": {
+      "n": 40,
+      "clusters": 40,
+      "diff": 0.05,
+      "lo": 0.0,
+      "hi": 0.125,
+      "p_le_0": 0.1261,
+      "excludes_0": false,
+      "left": 0.05,
+      "right": 0.0,
+      "right_over_left_tokens": 5.49102993121398
+    }
+  },
+  "ecl": {
+    "S2": {
+      "dense": "64k",
+      "stopped_at": {
+        "length": "128k",
+        "reason": "below threshold"
+      },
+      "pt": "1M",
+      "dense_curve": {
+        "8k": 0.99,
+        "16k": 0.97,
+        "32k": 0.945,
+        "64k": 0.9,
+        "128k": 0.7875
+      }
+    },
+    "BABILong": {
+      "dense": "16k",
+      "stopped_at": {
+        "length": "32k",
+        "reason": "below threshold"
+      },
+      "pt": "32k",
+      "dense_curve": {
+        "8k": 0.6119999999999999,
+        "16k": 0.584,
+        "32k": 0.5469292929292929,
+        "64k": 0.475,
+        "128k": 0.425
+      }
+    },
+    "CR1": {
+      "dense": "8k",
+      "stopped_at": {
+        "length": "16k",
+        "reason": "below threshold"
+      },
+      "pt": "8k",
+      "dense_curve": {
+        "8k": 0.95,
+        "16k": 0.85,
+        "32k": 0.77,
+        "64k": 0.675,
+        "128k": 0.5
+      }
+    },
+    "CR2": {
+      "dense": "8k",
+      "stopped_at": {
+        "length": "16k",
+        "reason": "not measured"
+      },
+      "pt": "16k",
+      "dense_curve": {
+        "8k": 1.0,
+        "64k": 0.7,
+        "128k": 0.475
+      }
+    }
+  },
+  "cells": {
+    "64k synth:S2_multikey f16": {
+      "n": 40,
+      "accuracy": 0.925,
+      "seconds": 32.82321898749999,
+      "prompt": 65483.925
+    },
+    "64k synth:S2_multivalue f16": {
+      "n": 40,
+      "accuracy": 0.875,
+      "seconds": 33.25507761249994,
+      "prompt": 65487.1
+    },
+    "64k synth:S2_multivalue q8_0": {
+      "n": 40,
+      "accuracy": 0.875,
+      "seconds": 35.072449089999964,
+      "prompt": 65487.1
+    },
+    "64k babilong:qa1 f16": {
+      "n": 40,
+      "accuracy": 0.55,
+      "seconds": 30.323757642500006,
+      "prompt": 62456.225
+    },
+    "64k babilong:qa1 q8_0": {
+      "n": 40,
+      "accuracy": 0.575,
+      "seconds": 31.859420009999816,
+      "prompt": 62456.225
+    },
+    "64k babilong:qa2 f16": {
+      "n": 40,
+      "accuracy": 0.4,
+      "seconds": 30.28937011749996,
+      "prompt": 62480.95
+    },
+    "64k babilong:qa3 f16": {
+      "n": 40,
+      "accuracy": 0.25,
+      "seconds": 30.249251264999906,
+      "prompt": 62348.2
+    },
+    "64k babilong:qa4 f16": {
+      "n": 40,
+      "accuracy": 0.5,
+      "seconds": 29.91654396499998,
+      "prompt": 62123.125
+    },
+    "64k babilong:qa5 f16": {
+      "n": 40,
+      "accuracy": 0.675,
+      "seconds": 29.851345997500108,
+      "prompt": 62010.5
+    },
+    "64k code:CR1 f16": {
+      "n": 40,
+      "accuracy": 0.675,
+      "seconds": 32.98349594750012,
+      "prompt": 65281.875
+    },
+    "64k code:CR2@a2 f16": {
+      "n": 40,
+      "accuracy": 0.7,
+      "seconds": 8.62894911999997,
+      "prompt": 65299.875
+    },
+    "64k code:CR3 f16": {
+      "n": 40,
+      "accuracy": 0.0,
+      "seconds": 2.066531392500019,
+      "prompt": 65284.575
+    },
+    "128k synth:S2_multikey q8_0": {
+      "n": 40,
+      "accuracy": 0.8,
+      "seconds": 108.96934859749967,
+      "prompt": 130887.875
+    },
+    "128k synth:S2_multivalue q8_0": {
+      "n": 40,
+      "accuracy": 0.775,
+      "seconds": 110.4638471050001,
+      "prompt": 130891.1
+    },
+    "128k synth:S2_multivalue q4_0": {
+      "n": 40,
+      "accuracy": 0.775,
+      "seconds": 110.8392894550004,
+      "prompt": 130891.1
+    },
+    "128k babilong:qa1 q8_0": {
+      "n": 40,
+      "accuracy": 0.35,
+      "seconds": 99.87349580749988,
+      "prompt": 124458.3
+    },
+    "128k babilong:qa1 q4_0": {
+      "n": 40,
+      "accuracy": 0.375,
+      "seconds": 99.94017321499942,
+      "prompt": 124458.3
+    },
+    "128k babilong:qa2 q8_0": {
+      "n": 40,
+      "accuracy": 0.275,
+      "seconds": 99.8556792075005,
+      "prompt": 124601.075
+    },
+    "128k babilong:qa3 q8_0": {
+      "n": 40,
+      "accuracy": 0.35,
+      "seconds": 99.94090415249991,
+      "prompt": 124506.25
+    },
+    "128k babilong:qa4 q8_0": {
+      "n": 40,
+      "accuracy": 0.5,
+      "seconds": 99.93329249999957,
+      "prompt": 124769.9
+    },
+    "128k babilong:qa5 q8_0": {
+      "n": 40,
+      "accuracy": 0.65,
+      "seconds": 99.96862711999934,
+      "prompt": 124617.825
+    },
+    "128k code:CR1 q8_0": {
+      "n": 40,
+      "accuracy": 0.5,
+      "seconds": 110.21326076499969,
+      "prompt": 130420.225
+    },
+    "128k code:CR2@a2 q8_0": {
+      "n": 40,
+      "accuracy": 0.475,
+      "seconds": 16.548250287500178,
+      "prompt": 130437.975
+    },
+    "128k code:CR3 q8_0": {
+      "n": 40,
+      "accuracy": 0.0,
+      "seconds": 4.767772114999599,
+      "prompt": 130421.8
+    },
+    "full infbench:code_run q8_0": {
+      "n": 40,
+      "accuracy": 0.0,
+      "seconds": 65.71462611,
+      "prompt": 88608.75
+    }
+  },
+  "h8": false
+}

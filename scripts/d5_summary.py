@@ -5,7 +5,7 @@ from collections import defaultdict
 
 import run_d5 as d
 import d4_summary as d4
-from pcm.eval.metrics import paired_cluster_bootstrap
+from pcm.eval.metrics import ecl90, paired_cluster_bootstrap
 
 
 def ratio(pairs):
@@ -27,6 +27,12 @@ def compare(cfg, pairs):
                                   n_resamples=b["resamples"], seed=b["seed"], ci=b["ci"])
     return dict(ci, left=stat.mean(scores[0]), right=stat.mean(scores[1]),
                 right_over_left_tokens=ratio([(z["prompt_tokens"], a["prompt_tokens"]) for a, z in pairs]))
+
+
+def dense_ecl(series, ref, lengths):
+    """Use the common first-crossing rule, including missing native lengths."""
+    result = ecl90(series, series['8k'], ref['chance'], ['8k', '16k', '32k', *lengths])
+    return dict(dense=result['ecl'], stopped_at=result['stopped_at'], pt=ref['ecl'], dense_curve=series)
 
 
 def main():
@@ -98,12 +104,7 @@ def main():
         ref = saved["ecl90"][family]
         series = {**saved["family_curves"][family]["N0"],
                   **{k: stat.mean(curves[family, k]) for k in cfg["lengths"]}}
-        value = None
-        for k in ("8k", "16k", "32k", *cfg["lengths"]):
-            if series[k] < max(ref["threshold"], ref["floor"]):
-                break
-            value = k
-        ecl[family] = dict(dense=value, pt=ref["ecl"], dense_curve=series)
+        ecl[family] = dense_ecl(series, ref, cfg['lengths'])
     d.atomic_write_json(folder / "summary.json", dict(comparisons=results, ecl=ecl, cells=timing,
                         h8=passed(cfg, h["lo"], h["right_over_left_tokens"])))
 
