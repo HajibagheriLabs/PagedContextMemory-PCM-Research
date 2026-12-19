@@ -87,3 +87,33 @@ def test_curves():
     assert panel['ecl']['S2']['through_1M']
     assert s.ladder(reader, logs, {}, [])['S2']['window'] == 16384
     assert s.window({b: dict(fr=float(b != 8192), m3t=1) for b in d.GRID}) == 4096
+
+
+@pytest.mark.parametrize('recover', [True, False])
+def test_connection_retry(monkeypatch, recover):
+    from collections import defaultdict
+    from types import SimpleNamespace
+    c = next(d.cells('4b'))
+    c['n'] = 2
+    log, calls = {}, []
+    def fake(*args, examples, **kwargs):
+        calls.append([x['id'] for x in examples])
+        for x in examples:
+            i = x['id']
+            key = c['hash'] + ':' + i
+            ok = i == '0' or (recover and len(calls) == 2)
+            log[key] = dict(id=key, example_id=i, index=int(i), method_hash=c['hash'],
+                            task=c['task'], length=c['length'], git_dirty=False,
+                            status='ok' if ok else 'failed',
+                            error='ServerError: /completion failed: [WinError 10054]')
+    monkeypatch.setattr(d, 'load', lambda *args: [dict(id='0'), dict(id='1')])
+    monkeypatch.setattr(d.R, 'run', fake)
+    monkeypatch.setattr(d.dense, 'journal', lambda path: list(log.values()))
+    monkeypatch.setattr(d, 'atomic_write_json', lambda *args: None)
+    args = (c, False, {}, {c['exp']: {}}, SimpleNamespace(method_for=lambda m: None), True, defaultdict(float))
+    if recover:
+        d.run_cell(*args)
+    else:
+        with pytest.raises(RuntimeError, match='incomplete'):
+            d.run_cell(*args)
+    assert calls == [['0', '1'], ['1']]

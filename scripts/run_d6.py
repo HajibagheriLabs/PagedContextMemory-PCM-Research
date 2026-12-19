@@ -153,7 +153,7 @@ def frozen(path, obj):
         atomic_write_json(path, obj)
 
 
-def run_cell(c, pilot, tc, journals, session, retry, ledger):
+def run_cell(c, pilot, tc, journals, session, retry, ledger, retried=False):
     log = journals[c['exp']]
     target = PILOT if pilot else c['n']
     existing = selected(c, log)[:target]
@@ -185,7 +185,16 @@ def run_cell(c, pilot, tc, journals, session, retry, ledger):
             atomic_write_json(HOME / 'elapsed.json', dict(ledger))
     log.update((r['id'], r) for r in dense.journal(RESULT / c['exp']))
     rows = [log[i] for i in ids]
+    failed = [r for r in rows if r['status'] != 'ok']
+    if retry and not retried and failed and all(is_reset(r) for r in failed):
+        print('Retrying reset connections once', [r['example_id'] for r in failed], flush=True)
+        return run_cell(c, pilot, tc, journals, session, retry, ledger, retried=True)
     validate(c, rows, pilot)
+
+
+def is_reset(row):
+    return (row['status'] == 'failed' and not row['git_dirty'] and
+            'ServerError: /completion failed: [WinError 10054]' in str(row.get('error')))
 
 
 def validate(c, rows, pilot):
