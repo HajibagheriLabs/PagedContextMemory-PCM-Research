@@ -126,7 +126,9 @@ def curves(reader, budget, journals, plan):
         families = d.D.family_curves(cfg, grid, d.CORE)
         out['ecl'] = d.D.ecl_table(cfg, grid, families, d.CORE, tc, cc)
         for record in out['ecl'].values():
-            record['eligible'] = all(floors[t]['passed'] for t in record['tasks'])
+            # D-027 compares family means, while retaining individual flags.
+            record['g6_floor'] = mean(floors[t]['threshold'] for t in record['tasks'])
+            record['eligible'] = record['curve']['8k'] >= record['g6_floor']
             threshold = max(.3, 2 * record['chance'], .9 * record['curve']['8k'])
             record['through_1M'] = record['eligible'] and all(
                 record['curve'][l] >= threshold for l in cfg['e20']['lengths'])
@@ -156,7 +158,16 @@ def main():
     h12 = {r: compare(eligible, journals, budgets, r, r) for r in order if r != '8b'}
     h12['8b'] = dict(pooled=d5, supported=d5['lo'] > -.05)
     budgets['8b'] = d4['derived']['bstar']['bstar']
-    panels['8b'] = dict(cost=d4['cost'])
+    from pcm import cost as C
+    cost = dict(d4['cost'])
+    archive = d.dense.read(d.RESULT / 'E21_dense_8b/summary.json')
+    for length, kv in [('64k', 'f16'), ('128k', 'q8_0')]:
+        rows = [archive['cells'][f'{length} {t} {kv}'] for t in d.CORE]
+        tokens = mean(r['prompt'] for r in rows)
+        cost['M1 ' + length] = dict(prompt_tokens=tokens, seconds=mean(r['seconds'] for r in rows),
+                                    reader_flops=C.forward_flops(C.reader_config('reader_8b'), int(tokens)))
+    h12['8b']['lengths'] = {l: archive['comparisons'][l] for l in ('64k', '128k')}
+    panels['8b'] = dict(cost=cost)
     result = dict(budgets=budgets, panels=panels, screens=screens, optional_14b=optional,
                   h9r=compare(plan, journals, budgets, '4b', '4b-2507'),
                   h10a=compare(plan, journals, budgets, '4b-2507', '4b-2507'),
@@ -170,11 +181,43 @@ def main():
     (d.ROOT / 'reports/D6_readers.md').write_text(report(result), encoding='utf8')
 
 
+FINDINGS = """## Findings
+
+Both 4B readers met the pooled noninferiority criterion against native Qwen3-4B-Instruct-2507. On the same 720 questions, base PCM-T scored 65.83%, Instruct PCM-T 65.14% and native Instruct 65.28%. Each PCM-T arm used about 82.7% fewer prompt tokens. Both pooled intervals include zero. Neither 64K-only interval clears the margin, so the pooled result does not establish noninferiority at each length.
+
+At 1M, Instruct retained useful accuracy on multi-key and multi-value retrieval (S2) and CR1. CR2 fell from 95% at 8K to 4% at 1M. The evidence supports task-specific extension. The broad three-family criterion failed.
+
+## Scope and coverage
+
+E22 contributed 17,220 unique rows and E23 contributed 9,035. All latest records succeeded. D-075 retains the failed connection attempt in the journal. Recorded active time was 49.70 hours including pilots and recovery. Native Instruct used 12.44 of 25 hours. The optional 14B 128K dense projection was 15.0295 hours, above the strict 15-hour cutoff. Its nine five-example pilots are excluded from inference about accuracy. All 1,540 eligible new dense pairs matched. D4 and D5 supply the frozen 8B results.
+
+Each core panel contains two S2 tasks, BABILong qa1–5 and CR1 and CR2 a2. Native 8K floors and both 4B PCM-T curves through 256K use 100 examples per task. Instruct uses 50 at 512K and 1M. The 14B curve uses 30 at 64K and 100 at 128K and 256K. At 256K the nine-task means were 58.00% (base 4B), 60.00% (Instruct) and 63.11% (14B). Dense comparisons use only matched IDs. Code questions sharing a document and length form one bootstrap cluster.
+
+PCM-T selects 512-token pages. B* maximizes mean accuracy over the 128K screen of 50 examples per task excluding CR1, with ties favoring smaller budgets. L_eff is the last consecutive budget where forced recall retained at least 90% of tight-oracle accuracy. The budget grid is 4,096, 8,192 and 16,384. These are reader budgets, distinct from source lengths. The screen overlaps the 128K comparisons, including the entire 1.7B text panel."""
+
+
+INTERPRETATION = """## Interpretation
+
+**H10(b).** D-027 compares family means. QA3 missed its individual 33.34% floor on base 4B (32%), Instruct (28%) and 14B (31%). Instruct BABILong still cleared the family floor of 32.388%. At 32K, BABILong reached 53.0% against a 53.46% retention target, and CR2 reached 71% against 85.5%. Both fail there even though BABILong remains above the absolute floor. No task was dropped from a pooled comparison.
+
+**H11.** The observed S2 and BABILong windows were nondecreasing across the base ladder, with strict gains from 1.7B to 8B. The ceiling prevents distinguishing larger true windows. Only 1.7B and base 4B had a next BABILong budget. Moving from 8,192 to 16,384 helped base 4B by 5.60 points, contradicting the predicted decline. Neither reader had an interval wholly below zero. H11(c)-R remains the D4 result.
+
+**H12 is not supported across all four sizes.** The largest observed PCM-T advantage came on the 1.7B text-only panel. The middle effects were similar, then the 14B lower bound missed the margin by 0.49 points. This leaves 14B inconclusive. Different lengths, task mixes, weights (1.7B BF16, 4B Q8_0 and 14B Q4_K_M) and budget selection prevent a causal scaling claim. Both 4B variants use Q8_0 weights. The 64K dense runs use f16 KV. At 128K the 1.7B dense run uses f16 KV and native Instruct uses q8_0.
+
+Costs below average each measured panel, so the PCM-T and dense sample counts can differ. Seconds reflect recorded row timings and exclude unrecorded setup. Reader FLOPs exclude document indexing. The token ratio in each comparison uses only matched questions."""
+
+
 def report(result):
     """Render only after the full screens and extension curves pass validation."""
+    # The interpretation is specific to the reviewed D6 results.
+    import hashlib
+    import json
+    payload = json.dumps(json.loads(json.dumps(result)), sort_keys=True).encode()
+    if hashlib.sha256(payload).hexdigest() != 'b2865e8bcde1015919c0420a1a3d7108bf8a8c6fadc86c0c124013ad50785dc4':
+        raise ValueError('Results changed. Review the D6 interpretation before publication.')
     order = ['1p7b', '4b', '8b', '14b']
     names = dict(zip(order + ['4b-2507'], ['1.7B', '4B', '8B', '14B', '4B Instruct 2507']))
-    lines = ['# D6 reader study', '', '## H9-R and H10(a) — matched native comparisons', '',
+    lines = ['# D6 reader study', '', FINDINGS, '', '## H9-R and H10(a) — matched native comparisons', '',
              'D-074 fixes the panels. Differences are P-T minus dense in percentage points. '
              'Each interval uses 10,000 paired cluster bootstrap draws with seed 0. '
              'The lower 95% bound must exceed −5 points. Prompt token ratios are descriptive. '
@@ -228,7 +271,7 @@ def report(result):
                   '8B retains D5. The 14B 128K CR2 a2 prompt needs 4.1x YaRN, above the 4x recipe. The panels differ by length and task, so the size trend is descriptive. '
                   + ('14B includes the 128K arm.' if result['optional_14b'] else 'The 14B 128K arm missed the pilot cutoff.'), ''])
     table({names[r]: result['h12'][r] for r in order})
-    lines.extend(['## Cost per question', '', 'Means by method and nominal length. Reader FLOPs are estimates.', '',
+    lines.extend([INTERPRETATION, '', '## Cost per question', '', 'Means by method and nominal length. Reader FLOPs are estimates.', '',
                   '| Reader | Method and length | Prompt tokens | Seconds | Reader TFLOPs |', '|---|---|---:|---:|---:|'])
     for r in names:
         for label, v in result['panels'][r]['cost'].items():

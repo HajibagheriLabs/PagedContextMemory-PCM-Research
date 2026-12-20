@@ -81,9 +81,11 @@ def test_curves():
             key = c['hash'], c['task'], c['length'], i
             logs['E22_pair'][key] = dict(method_hash=c['hash'], task=c['task'], length=c['length'],
                 index=i, example_id=str(i), status='ok', git_dirty=False, prompt_tokens=123,
-                timings=dict(total_s=1, prepare_s=.1), score=int(c['kind'] != 'native' or c['task'] != 'code:CR1'))
+                timings=dict(total_s=1, prepare_s=.1), score=int(c['kind'] != 'native' or c['task'] not in ('code:CR1', 'babilong:qa3')))
     panel = s.curves(reader, 4096, logs, [])
     assert not panel['ecl']['CR1']['through_1M']
+    assert not panel['floors']['babilong:qa3']['passed']
+    assert panel['ecl']['BABILong']['eligible']
     assert panel['ecl']['S2']['through_1M']
     assert s.ladder(reader, logs, {}, [])['S2']['window'] == 16384
     assert s.window({b: dict(fr=float(b != 8192), m3t=1) for b in d.GRID}) == 4096
