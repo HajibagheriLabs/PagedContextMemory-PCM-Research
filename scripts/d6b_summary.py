@@ -159,7 +159,7 @@ def plot(results):
     plt.close(fig)
 
 
-def report(results,verdict,comp,curves):
+def report(results,verdict,comp,curves,records=None):
     lines=['# D6b · Transfer to GLM','','H15 requires all four reach tests and four positive paired lower bounds at 256K. '
            f"Joint result {verdict['lower_positive']}. Two-claim sensitivity {verdict['sensitivity_positive']}.",'',
            'Only S1 and S2 enter this conjunction. Historical Q8 weights are excluded. The contrasts are within reader. '
@@ -189,6 +189,20 @@ def report(results,verdict,comp,curves):
             vals=[p[v] for v in ('accuracy','recall','all_hit','accuracy_given_hit','accuracy_given_miss')]+[a[v]['accuracy'] for v in ('forced','evidence')]
             lines.append('| '+t+' | '+' | '.join(map(pct,vals))+' |')
     lines.extend(['','See curves.csv, contrasts.csv and costs.csv for task breakdowns, logical tokens and timing. Warm results require identical output and observed reuse. An empty conditional group is undefined.'])
+    if records:
+        lines.extend(['','### Forced-recall exceptions (D-086)', '',
+                      'Forced scores include equal-margin windows when whole gold units exceed the budget. The sensitivity below excludes those IDs from both sides of the paired comparison.'])
+        affected=set()
+        for r in records.values():
+            if r.get('forced_fallback'):
+                affected.add((r['reader'],r['task']))
+                lines.append(f"- {r['id']} used {r['source_tokens']} source tokens, margin {r['margin']}. Gold units required {r['gold_unit_cost']}.")
+        for key,task in sorted(affected):
+            keep=[r for r in records.values() if r['reader']==key and r['task']==task and r['arm']=='forced' and not r.get('forced_fallback')]
+            if keep:
+                delta=sum(records[key+'/pt/'+r['example']]['score']-r['score'] for r in keep)/len(keep)
+                lines.append(f'- {key} {task} whole-unit P-T minus forced {delta:+.2%} (n={len(keep)}).')
+            else:lines.append(f'- {key} {task} whole-unit contrast unavailable.')
     from pcm.runlog import atomic_write_text
     atomic_write_text(ROOT/'reports/D6b_transfer.md','\n'.join(lines)+'\n')
 
@@ -207,7 +221,7 @@ def main():
                 check(metrics.score(r['prediction'],ex)==r['score'],'score mismatch')
     results,verdict,comp,curves=evaluate(rows,ok)
     plot(results)
-    report(results,verdict,comp,curves)
+    report(results,verdict,comp,curves,ok)
     print(verdict)
 
 

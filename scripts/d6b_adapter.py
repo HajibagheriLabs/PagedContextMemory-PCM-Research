@@ -86,10 +86,20 @@ def prepare(x,row,key,arm,tok,obj,warm=None):
             p['emb']=emb
             sel=obj.select(p)
             spans=[[int(l),int(h)] for l,h in sel['spans']]
+            overflow=sel['extra'].get('over_budget',False)
+            if arm=='forced' and overflow:
+                from pcm.index.select import token_windows
+                cost=int(sel['extra']['kept_cost'])
+                check(not obj.code and cost>D['budget'] and sel['extra']['neighbours_dropped'],'unexpected forced overflow')
+                spans,margin=token_windows(ex['evidence'],n,D['budget'])
+                stats.update(forced_fallback='token_windows',margin=margin,gold_unit_cost=cost)
             body,gaps=obj.expand(p,spans,sel['kept'])
             stats.update(selection_s=time.perf_counter()-tt,selected=len(body),pages=int(len(sel['kept_pages'])),gaps=int(gaps))
             ids=pre+body.tolist()+post
-            if arm=='forced':check(all(recall(spans,gold)) and not sel['extra'].get('over_budget'),'forced recall invalid')
+            if arm=='forced':
+                cost=sum(h-l for l,h in spans) if not obj.code else sel['extra']['kept_cost']
+                check(all(recall(spans,gold)) and cost<=D['budget'],'forced recall invalid')
+                if overflow:stats.update(pages=0,source_tokens=cost)
     check([v for v in ids if v in r['controls']]==r['controls'],'control tokens')
     check(len(ids)+row['reserve']<=r['native'],'overflow')
     hits=recall(spans,gold)

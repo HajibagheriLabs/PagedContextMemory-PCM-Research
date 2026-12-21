@@ -99,3 +99,39 @@ def test_e29_tables_use_paired_draws(monkeypatch,tmp_path):
     s.plot(results)
     assert (tmp_path/'reach.png').stat().st_size>0
     assert (tmp_path/'reports/D6b_transfer.md').exists()
+
+
+@pytest.mark.parametrize('key',KEYS)
+def test_e29_oversized_gold(key):
+    row=next(x for x in json.loads((OUT/'manifest.json').read_bytes())['rows'] if x['id']=='babilong-qa3-256k-006')
+    row['pages']=json.loads((OUT/'pages.json').read_bytes())[row['id']]['pages']
+    x=json.loads((CACHE/(digest(row['id'])+'.json')).read_bytes())
+    tok=tokenizer(C['readers'][key])
+    obj=A.selector(tok,key,False,Stub())
+    ids,v,index=A.prepare(x,row,key,'forced',tok,obj)
+    assert v['forced_fallback']=='token_windows' and v['gold_unit_cost']>D['budget']
+    assert v['all_hit'] and len(v['hits'])==148 and v['source_tokens']<=D['budget']
+    assert len(ids)+row['reserve']<=32768 and ids==A.prepare(x,row,key,'forced',tok,obj,index)[0]
+    print(key,v['source_tokens'],v['margin'],len(ids))
+
+
+def test_d086_prefix(tmp_path,monkeypatch):
+    import d6b_check as B
+    plan=B.grid(json.loads((OUT/'manifest.json').read_bytes())['rows'])
+    sig=json.loads((OUT/'freeze.json').read_bytes())['signature']
+    with (OUT/'runs.jsonl').open('rb') as f:
+        block=b''.join(f.readline() for _ in range(643))
+    monkeypatch.setattr(B,'OUT',tmp_path)
+    (tmp_path/'freeze.json').write_text(json.dumps(dict(signature=sig)))
+    p=tmp_path/'runs.jsonl'
+    p.write_bytes(block)
+    log=B.JsonlLog(p)
+    assert len(B.reconcile(plan,sig,log)[0])==642
+    last=json.loads(block.splitlines()[-1])
+    log.append(last)
+    with pytest.raises(ValueError,match='changed run'):B.reconcile(plan,sig,log)
+    p.write_bytes(block)
+    log.append(dict(last,signature=sig))
+    assert B.reconcile(plan,sig,log)[1]=={last['id']}
+    p.write_bytes(b' '+block)
+    with pytest.raises(ValueError,match='prefix drift'):B.reconcile(plan,sig,log)
