@@ -1,0 +1,70 @@
+experiment: E28_readiness
+cap_gpu_hours: 12
+n: 40
+pilot: 5
+seed: 3
+order_seed: 0
+server: third_party/llama.cpp/b11681/llama-server.exe
+args: {cache_type_k: q8_0, cache_type_v: q8_0, load_mode: none, n_gpu_layers: all, fit: 'off', flash_attn: 'on', parallel: 1, seed: 0}
+capacity: [8192, 16384, 32768, 65536, 131072]
+fixture_reserve: 32
+root: D:/hf
+readers:
+  glm4_9b_0414_q6kv8:
+    publisher: zai-org/GLM-4-9B-0414
+    revision: 645b8482494e31b6b752272bf7f7f273ef0f3caf
+    tokenizer: GLM-4-9B-0414
+    conversion: bartowski/THUDM_GLM-4-9B-0414-GGUF
+    commit: 211924cd949e153b1017ed635e5b127d0b594e6f
+    file: THUDM_GLM-4-9B-0414-Q6_K.gguf
+    sha256: b20636a8389d30295959b64df48e3e4a0de29ea00a6abb9be494bf1773858b7c
+    arch: glm4
+    geometry: [40, 2, 128]
+    native: 32768
+    stops: [151329, 151336, 151338]
+    controls: [151331, 151333, 151336, 151337]
+  qwen3_8b_q6kv8:
+    publisher: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    tokenizer: Qwen3-8B
+    conversion: Qwen/Qwen3-8B-GGUF
+    commit: 7c41481f57cb95916b40956ab2f0b139b296d974
+    file: Qwen3-8B/Qwen3-8B-Q6_K.gguf
+    sha256: cb042ccd76795a8830d6be6bd4165245847cc68e41797b13bd61aed4c2cfbce6
+    arch: qwen3
+    geometry: [36, 8, 128]
+    native: 32768
+    stops: [151645, 151643]
+    controls: [151644, 151645, 151644, 151667, 151668]
+  gemma3_12b_it_q6kv8:
+    publisher: google/gemma-3-12b-it
+    revision: 96b6f1eccf38110c56df3a15bffe176da04bfd80
+    tokenizer_source: grimjim/gemma-3-12b-it
+    tokenizer_revision: edaaac55d952182c1473702fba0c1aa03890490d
+    tokenizer: gemma-3-12b-it
+    conversion: bartowski/google_gemma-3-12b-it-GGUF
+    commit: 648e3a36a77c8a9f12d86e741f9dcb9089c769c4
+    file: google_gemma-3-12b-it-Q6_K.gguf
+    sha256: a1385c0fd73b8fcb560bf55f9e1870346292a096476a2b9372aa04bd0aeae1d0
+    arch: gemma3
+    geometry: [48, 8, 256]
+    native: 131072
+    sliding: 1024
+    global_every: 6
+    stops: [1, 106]
+    controls: [2, 105, 106, 105]
+tasks: [synth:S1, synth:S2_multikey, synth:S2_multivalue, babilong:qa1, babilong:qa2, babilong:qa3, babilong:qa4, babilong:qa5, code:CR1, code:CR2@a2]
+controls: [native, empty, oracle]
+selector: {budget: 16384, page: 512, unit: 128, snap: 32, ranker: hybrid, order: document, graph: none, code: D2}
+E29:
+  readers: [glm4_9b_0414_q6kv8, qwen3_8b_q6kv8]
+  full_k: [8, 16, 32]
+  pt_and_tail_k: [16, 32, 64, 128, 256]
+  diagnostics_k: [256]
+  primary: H15
+E30:
+  readers: [gemma3_12b_it_q6kv8]
+  full_and_pt_k: [64, 128]
+  exclude: [synth:S1]
+  primary: H16
+bootstrap: {draws: 10000, seed: 0, levels: [0.95, 0.975]}
