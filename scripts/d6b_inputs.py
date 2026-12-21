@@ -85,6 +85,15 @@ def candidates(task,k):
         yield i,lambda i=i:make(i)
 
 
+@lru_cache(None)
+def symbols():
+    return {s for k,t in resources()[4].items() for s in t.convert_ids_to_tokens(C['readers'][k]['controls']+C['readers'][k]['stops'])}
+
+
+def collision(s):
+    return any(v in s for v in symbols())
+
+
 def prepare(xs,task,k,i):
     tc,cc,tok,pool,toks,repo=resources()
     x=xs[0]
@@ -102,6 +111,7 @@ def prepare(xs,task,k,i):
     n=k*1024
     if generated and not (n if k==256 else .95*n)<=min(counts.values())<=n:
         return 'length',counts
+    if collision(s):return 'control token',counts
     if not unicodedata.is_normalized('NFC',s):return 'non-NFC',counts
     rows=[]
     for x in xs:
@@ -156,7 +166,14 @@ def cell(job):
         if not task.startswith('babilong') and counts[i%10]>=4:continue
         if i in prev:
             record=prev[i]
-            check(record['sig']==sig,'candidate revision changed')
+            original='c8700c0aef335207f5c210cc9076621dd4c574179736bb23de63839613f8084e390bc9ebccbb54e66a8170ea82a747af8aa6d32e30a44d92bc5b438570ab3f73'
+            check(record['sig'] in (sig,original),'candidate revision changed')
+            if record['sig']==original and not record['reason']:
+                row=record['data'][0]
+                p=CACHE/(digest(row['id'])+'.json')
+                check(sha(p)==row['file'],'source drift')
+                if collision(json.loads(p.read_bytes())['context']):
+                    record=dict(record,reason='control token',data=row['source'])
         else:
             try:
                 reason,data=prepare(make(),task,k,i)
