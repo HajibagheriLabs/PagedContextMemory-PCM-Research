@@ -1,0 +1,71 @@
+{
+  "reader": {
+    "publisher": "zai-org/GLM-4-9B-0414",
+    "revision": "645b8482494e31b6b752272bf7f7f273ef0f3caf",
+    "tokenizer": "GLM-4-9B-0414",
+    "conversion": "bartowski/THUDM_GLM-4-9B-0414-GGUF",
+    "commit": "211924cd949e153b1017ed635e5b127d0b594e6f",
+    "file": "THUDM_GLM-4-9B-0414-Q6_K.gguf",
+    "sha256": "b20636a8389d30295959b64df48e3e4a0de29ea00a6abb9be494bf1773858b7c",
+    "arch": "glm4",
+    "geometry": [
+      40,
+      2,
+      128
+    ],
+    "native": 32768,
+    "stops": [
+      151329,
+      151336,
+      151338
+    ],
+    "controls": [
+      151331,
+      151333,
+      151336,
+      151337
+    ]
+  },
+  "weight_hash": "b20636a8389d30295959b64df48e3e4a0de29ea00a6abb9be494bf1773858b7c",
+  "stat": [
+    8266642816,
+    1797806340546728700
+  ],
+  "files": {
+    "chat_template.jinja": "db700f25fa300e53634c6fc78dee86b7fbd6d27e624edb855b18a4078c83a822",
+    "config.json": "98794d8150da03ca7baec63208584810d01caf43427e376071c00e770f4b4fa7",
+    "generation_config.json": "56ee0be8c595f22a6a80a822096533e10455fcd1e859e0fc36a6e760088147fa",
+    "special_tokens_map.json": "35a6dd9ff6e2474ba72b180db853851d2a84fce3d12095089285f447c7474541",
+    "tokenizer.json": "76ebeac0d8bd7879ead7b43c16b44981f277e47225de2bd7de9ae1a6cc664a8c",
+    "tokenizer_config.json": "e316474d867ad1f91165a12d90c73b27a7e0f9a1c9293831cca66c792bfe9a36"
+  },
+  "metadata": {
+    "general.name": "GLM 4 9B 0414",
+    "general.architecture": "glm4",
+    "general.file_type": 18,
+    "tokenizer.ggml.bos_token_id": 151329,
+    "tokenizer.ggml.eos_token_id": 151336,
+    "glm4.block_count": 40,
+    "glm4.context_length": 32768,
+    "glm4.attention.key_length": 128,
+    "glm4.attention.head_count_kv": 2
+  },
+  "tensor_types": {
+    "Q6_K": 202,
+    "F32": 281,
+    "Q8_0": 40
+  },
+  "server": "version: 0.7.0-dev (build 11681, commit 5e03a1ff4)\nbuilt with Clang 20.1.8 for Windows x86_64",
+  "exe_sha256": "31df95ac90ecd045779f58ad28370a12a5eae47abd8d2f1579825e9c2c44cec4",
+  "args": {
+    "cache_type_k": "q8_0",
+    "cache_type_v": "q8_0",
+    "load_mode": "none",
+    "n_gpu_layers": "all",
+    "fit": "off",
+    "flash_attn": "on",
+    "parallel": 1,
+    "seed": 0
+  },
+  "template_gguf": "854b703e44ca06bdb196cc471c728d15dbab61e744fe6cdce980086b61646ed1"
+}

@@ -1,0 +1,78 @@
+{
+  "reader": {
+    "publisher": "google/gemma-3-12b-it",
+    "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+    "tokenizer_source": "grimjim/gemma-3-12b-it",
+    "tokenizer_revision": "edaaac55d952182c1473702fba0c1aa03890490d",
+    "tokenizer": "gemma-3-12b-it",
+    "conversion": "bartowski/google_gemma-3-12b-it-GGUF",
+    "commit": "648e3a36a77c8a9f12d86e741f9dcb9089c769c4",
+    "file": "google_gemma-3-12b-it-Q6_K.gguf",
+    "sha256": "a1385c0fd73b8fcb560bf55f9e1870346292a096476a2b9372aa04bd0aeae1d0",
+    "arch": "gemma3",
+    "geometry": [
+      48,
+      8,
+      256
+    ],
+    "native": 131072,
+    "sliding": 1024,
+    "global_every": 6,
+    "stops": [
+      1,
+      106
+    ],
+    "controls": [
+      2,
+      105,
+      106,
+      105
+    ]
+  },
+  "weight_hash": "a1385c0fd73b8fcb560bf55f9e1870346292a096476a2b9372aa04bd0aeae1d0",
+  "stat": [
+    9660608544,
+    1797806308886155800
+  ],
+  "files": {
+    "added_tokens.json": "50b2f405ba56a26d4913fd772089992252d7f942123cc0a034d96424221ba946",
+    "chat_template.json": "fe16baf728db49457cde32802cd7efc0ac8a7a9877dbe22fe3322b2d9dc6ccd9",
+    "config.json": "39172c4124d3470341bbbb25f2926fd97edf68f0fe3a9fa4cde6acb9b7ed2cc6",
+    "generation_config.json": "fd9324becc53c4be610db39e13a613006f09fd6ef71a95fb6320dc33157490a3",
+    "preprocessor_config.json": "f688d6bb20c5017601c4011de7ca656da8485b540b05013efdaf986c0fcc918d",
+    "processor_config.json": "3ffd5f11778dc73e2b69b3c00535e4121e1badf7018136263cd17b5b34fbaa53",
+    "special_tokens_map.json": "2f7b0adf4fb469770bb1490e3e35df87b1dc578246c5e7e6fc76ecf33213a397",
+    "tokenizer.json": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
+    "tokenizer.model": "1299c11d7cf632ef3b4e11937501358ada021bbdf7c47638d13c0ee982f2e79c",
+    "tokenizer_config.json": "bfe25c2735e395407beb78456ea9a6984a1f00d8c16fa04a8b75f2a614cf53e1"
+  },
+  "metadata": {
+    "general.name": "Gemma 3 12b It",
+    "general.architecture": "gemma3",
+    "general.file_type": 18,
+    "tokenizer.ggml.bos_token_id": 2,
+    "tokenizer.ggml.eos_token_id": 1,
+    "gemma3.block_count": 48,
+    "gemma3.context_length": 131072,
+    "gemma3.attention.key_length": 256,
+    "gemma3.attention.head_count_kv": 8,
+    "gemma3.attention.sliding_window": 1024
+  },
+  "tensor_types": {
+    "F32": 289,
+    "Q6_K": 337
+  },
+  "server": "version: 0.7.0-dev (build 11681, commit 5e03a1ff4)\nbuilt with Clang 20.1.8 for Windows x86_64",
+  "exe_sha256": "31df95ac90ecd045779f58ad28370a12a5eae47abd8d2f1579825e9c2c44cec4",
+  "args": {
+    "cache_type_k": "q8_0",
+    "cache_type_v": "q8_0",
+    "load_mode": "none",
+    "n_gpu_layers": "all",
+    "fit": "off",
+    "flash_attn": "on",
+    "parallel": 1,
+    "seed": 0
+  },
+  "template_gguf": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4"
+}

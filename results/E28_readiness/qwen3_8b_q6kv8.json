@@ -1,0 +1,70 @@
+{
+  "reader": {
+    "publisher": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "tokenizer": "Qwen3-8B",
+    "conversion": "Qwen/Qwen3-8B-GGUF",
+    "commit": "7c41481f57cb95916b40956ab2f0b139b296d974",
+    "file": "Qwen3-8B/Qwen3-8B-Q6_K.gguf",
+    "sha256": "cb042ccd76795a8830d6be6bd4165245847cc68e41797b13bd61aed4c2cfbce6",
+    "arch": "qwen3",
+    "geometry": [
+      36,
+      8,
+      128
+    ],
+    "native": 32768,
+    "stops": [
+      151645,
+      151643
+    ],
+    "controls": [
+      151644,
+      151645,
+      151644,
+      151667,
+      151668
+    ]
+  },
+  "weight_hash": "cb042ccd76795a8830d6be6bd4165245847cc68e41797b13bd61aed4c2cfbce6",
+  "stat": [
+    6725899040,
+    1795929780000000000
+  ],
+  "files": {
+    "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+    "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "model.safetensors.index.json": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "metadata": {
+    "general.name": "Qwen3 8B Instruct",
+    "general.architecture": "qwen3",
+    "general.file_type": 18,
+    "tokenizer.ggml.bos_token_id": 151643,
+    "tokenizer.ggml.eos_token_id": 151645,
+    "qwen3.block_count": 36,
+    "qwen3.context_length": 40960,
+    "qwen3.attention.key_length": 128,
+    "qwen3.attention.head_count_kv": 8
+  },
+  "tensor_types": {
+    "Q6_K": 254,
+    "F32": 145
+  },
+  "server": "version: 0.7.0-dev (build 11681, commit 5e03a1ff4)\nbuilt with Clang 20.1.8 for Windows x86_64",
+  "exe_sha256": "31df95ac90ecd045779f58ad28370a12a5eae47abd8d2f1579825e9c2c44cec4",
+  "args": {
+    "cache_type_k": "q8_0",
+    "cache_type_v": "q8_0",
+    "load_mode": "none",
+    "n_gpu_layers": "all",
+    "fit": "off",
+    "flash_attn": "on",
+    "parallel": 1,
+    "seed": 0
+  },
+  "template_gguf": "57f1fd00f0013a2be96aa79b857391f27e23df5b5f847072b524c897e24d0361"
+}
