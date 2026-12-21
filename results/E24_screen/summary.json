@@ -1,0 +1,878 @@
+{
+  "CR1 128k": {
+    "none": {
+      "added": 0,
+      "evicted": 0,
+      "added_gold": 0,
+      "evicted_gold": 0,
+      "changed": 0,
+      "expanded_tokens": 16123.97,
+      "traversal_ms": 0,
+      "complete": 0.98,
+      "hops": {
+        "0": [
+          98,
+          100
+        ]
+      }
+    },
+    "def1": {
+      "added": 1.23,
+      "evicted": 1.26,
+      "added_gold": 0,
+      "evicted_gold": 0,
+      "changed": 0.6,
+      "expanded_tokens": 16115.94,
+      "traversal_ms": 0.21758499977295287,
+      "complete": 0.98,
+      "hops": {
+        "0": [
+          98,
+          100
+        ]
+      }
+    },
+    "def2": {
+      "added": 2.86,
+      "evicted": 2.91,
+      "added_gold": 0,
+      "evicted_gold": 0,
+      "changed": 0.68,
+      "expanded_tokens": 16136.17,
+      "traversal_ms": 0.23331200034590438,
+      "complete": 0.98,
+      "hops": {
+        "0": [
+          98,
+          100
+        ]
+      }
+    },
+    "def3": {
+      "added": 3.84,
+      "evicted": 3.91,
+      "added_gold": 0,
+      "evicted_gold": 0,
+      "changed": 0.68,
+      "expanded_tokens": 16132.37,
+      "traversal_ms": 0.2658149987109937,
+      "complete": 0.98,
+      "hops": {
+        "0": [
+          98,
+          100
+        ]
+      }
+    },
+    "callers": {
+      "added": 3.29,
+      "evicted": 3.19,
+      "added_gold": 0,
+      "evicted_gold": 0,
+      "changed": 0.41,
+      "expanded_tokens": 16131.76,
+      "traversal_ms": 2.1748469992598984,
+      "complete": 0.98,
+      "hops": {
+        "0": [
+          98,
+          100
+        ]
+      }
+    },
+    "ppr-code": {
+      "added": 8.83,
+      "evicted": 8.95,
+      "added_gold": 0.01,
+      "evicted_gold": 0,
+      "changed": 0.86,
+      "expanded_tokens": 16138.44,
+      "traversal_ms": 15.028674000059254,
+      "complete": 0.99,
+      "hops": {
+        "0": [
+          99,
+          100
+        ]
+      }
+    }
+  },
+  "CR2 128k": {
+    "none": {
+      "added": 0,
+      "evicted": 0,
+      "added_gold": 0,
+      "evicted_gold": 0,
+      "changed": 0,
+      "expanded_tokens": 16146.48,
+      "traversal_ms": 0,
+      "complete": 0.28,
+      "hops": {
+        "0": [
+          100,
+          100
+        ],
+        "1": [
+          50,
+          100
+        ],
+        "2": [
+          29,
+          60
+        ],
+        "3": [
+          11,
+          30
+        ]
+      }
+    },
+    "def1": {
+      "added": 1.82,
+      "evicted": 1.75,
+      "added_gold": 0.53,
+      "evicted_gold": 0,
+      "changed": 0.74,
+      "expanded_tokens": 16154.41,
+      "traversal_ms": 0.20689999946625903,
+      "complete": 0.63,
+      "hops": {
+        "0": [
+          100,
+          100
+        ],
+        "1": [
+          98,
+          100
+        ],
+        "2": [
+          34,
+          60
+        ],
+        "3": [
+          11,
+          30
+        ]
+      }
+    },
+    "def2": {
+      "added": 3.8,
+      "evicted": 3.85,
+      "added_gold": 0.82,
+      "evicted_gold": 0.02,
+      "changed": 0.84,
+      "expanded_tokens": 16124.11,
+      "traversal_ms": 0.22574000075110234,
+      "complete": 0.8,
+      "hops": {
+        "0": [
+          100,
+          100
+        ],
+        "1": [
+          98,
+          100
+        ],
+        "2": [
+          60,
+          60
+        ],
+        "3": [
+          12,
+          30
+        ]
+      }
+    },
+    "def3": {
+      "added": 5.4,
+      "evicted": 5.53,
+      "added_gold": 0.98,
+      "evicted_gold": 0,
+      "changed": 0.88,
+      "expanded_tokens": 16128.85,
+      "traversal_ms": 0.2555460002622567,
+      "complete": 0.98,
+      "hops": {
+        "0": [
+          100,
+          100
+        ],
+        "1": [
+          98,
+          100
+        ],
+        "2": [
+          60,
+          60
+        ],
+        "3": [
+          30,
+          30
+        ]
+      }
+    },
+    "callers": {
+      "added": 1.45,
+      "evicted": 1.51,
+      "added_gold": 0,
+      "evicted_gold": 0.03,
+      "changed": 0.24,
+      "expanded_tokens": 16133.44,
+      "traversal_ms": 2.0947039996099193,
+      "complete": 0.27,
+      "hops": {
+        "0": [
+          100,
+          100
+        ],
+        "1": [
+          48,
+          100
+        ],
+        "2": [
+          28,
+          60
+        ],
+        "3": [
+          11,
+          30
+        ]
+      }
+    },
+    "ppr-code": {
+      "added": 9.32,
+      "evicted": 9.68,
+      "added_gold": 0.79,
+      "evicted_gold": 0.01,
+      "changed": 0.89,
+      "expanded_tokens": 16135.34,
+      "traversal_ms": 9.37932599990745,
+      "complete": 0.83,
+      "hops": {
+        "0": [
+          100,
+          100
+        ],
+        "1": [
+          91,
+          100
+        ],
+        "2": [
+          55,
+          60
+        ],
+        "3": [
+          22,
+          30
+        ]
+      }
+    }
+  },
+  "CR3 128k": {
+    "none": {
+      "added": 0,
+      "evicted": 0,
+      "added_gold": 0,
+      "evicted_gold": 0,
+      "changed": 0,
+      "expanded_tokens": 16134.19,
+      "traversal_ms": 0,
+      "complete": 0.52,
+      "hops": {
+        "0": [
+          76,
+          100
+        ],
+        "1": [
+          72,
+          100
+        ],
+        "2": [
+          56,
+          70
+        ],
+        "3": [
+          22,
+          30
+        ]
+      }
+    },
+    "def1": {
+      "added": 1.27,
+      "evicted": 1.44,
+      "added_gold": 0,
+      "evicted_gold": 0.05,
+      "changed": 0.52,
+      "expanded_tokens": 16160.93,
+      "traversal_ms": 0.20807800043257885,
+      "complete": 0.5,
+      "hops": {
+        "0": [
+          75,
+          100
+        ],
+        "1": [
+          70,
+          100
+        ],
+        "2": [
+          56,
+          70
+        ],
+        "3": [
+          20,
+          30
+        ]
+      }
+    },
+    "def2": {
+      "added": 2.41,
+      "evicted": 2.63,
+      "added_gold": 0,
+      "evicted_gold": 0.11,
+      "changed": 0.58,
+      "expanded_tokens": 16154.71,
+      "traversal_ms": 0.2163059993472416,
+      "complete": 0.48,
+      "hops": {
+        "0": [
+          74,
+          100
+        ],
+        "1": [
+          68,
+          100
+        ],
+        "2": [
+          54,
+          70
+        ],
+        "3": [
+          19,
+          30
+        ]
+      }
+    },
+    "def3": {
+      "added": 3.19,
+      "evicted": 3.42,
+      "added_gold": 0,
+      "evicted_gold": 0.18,
+      "changed": 0.58,
+      "expanded_tokens": 16144.65,
+      "traversal_ms": 0.24183300003642216,
+      "complete": 0.45,
+      "hops": {
+        "0": [
+          73,
+          100
+        ],
+        "1": [
+          65,
+          100
+        ],
+        "2": [
+          52,
+          70
+        ],
+        "3": [
+          18,
+          30
+        ]
+      }
+    },
+    "callers": {
+      "added": 1.56,
+      "evicted": 1.97,
+      "added_gold": 0.63,
+      "evicted_gold": 0,
+      "changed": 0.55,
+      "expanded_tokens": 16136.01,
+      "traversal_ms": 2.037894999521086,
+      "complete": 0.88,
+      "hops": {
+        "0": [
+          96,
+          100
+        ],
+        "1": [
+          96,
+          100
+        ],
+        "2": [
+          67,
+          70
+        ],
+        "3": [
+          28,
+          30
+        ]
+      }
+    },
+    "ppr-code": {
+      "added": 9.68,
+      "evicted": 11.67,
+      "added_gold": 0.56,
+      "evicted_gold": 0.02,
+      "changed": 0.95,
+      "expanded_tokens": 16157.1,
+      "traversal_ms": 17.33852399949683,
+      "complete": 0.85,
+      "hops": {
+        "0": [
+          94,
+          100
+        ],
+        "1": [
+          93,
+          100
+        ],
+        "2": [
+          64,
+          70
+        ],
+        "3": [
+          27,
+          30
+        ]
+      }
+    }
+  },
+  "CR1 256k": {
+    "none": {
+      "added": 0,
+      "evicted": 0,
+      "added_gold": 0,
+      "evicted_gold": 0,
+      "changed": 0,
+      "expanded_tokens": 16143.62,
+      "traversal_ms": 0,
+      "complete": 0.98,
+      "hops": {
+        "0": [
+          98,
+          100
+        ]
+      }
+    },
+    "def1": {
+      "added": 2.46,
+      "evicted": 2.42,
+      "added_gold": 0,
+      "evicted_gold": 0,
+      "changed": 0.73,
+      "expanded_tokens": 16159.21,
+      "traversal_ms": 0.3457100004015956,
+      "complete": 0.98,
+      "hops": {
+        "0": [
+          98,
+          100
+        ]
+      }
+    },
+    "def2": {
+      "added": 4.75,
+      "evicted": 4.81,
+      "added_gold": 0,
+      "evicted_gold": 0,
+      "changed": 0.77,
+      "expanded_tokens": 16132.83,
+      "traversal_ms": 0.387517999188276,
+      "complete": 0.98,
+      "hops": {
+        "0": [
+          98,
+          100
+        ]
+      }
+    },
+    "def3": {
+      "added": 6.49,
+      "evicted": 6.55,
+      "added_gold": 0,
+      "evicted_gold": 0,
+      "changed": 0.77,
+      "expanded_tokens": 16141.9,
+      "traversal_ms": 0.3904600004898384,
+      "complete": 0.98,
+      "hops": {
+        "0": [
+          98,
+          100
+        ]
+      }
+    },
+    "callers": {
+      "added": 7.48,
+      "evicted": 7.41,
+      "added_gold": 0,
+      "evicted_gold": 0.01,
+      "changed": 0.56,
+      "expanded_tokens": 16122.64,
+      "traversal_ms": 4.291549999907147,
+      "complete": 0.97,
+      "hops": {
+        "0": [
+          97,
+          100
+        ]
+      }
+    },
+    "ppr-code": {
+      "added": 10.52,
+      "evicted": 10.55,
+      "added_gold": 0,
+      "evicted_gold": 0.01,
+      "changed": 0.88,
+      "expanded_tokens": 16121.83,
+      "traversal_ms": 7.656336999789346,
+      "complete": 0.97,
+      "hops": {
+        "0": [
+          97,
+          100
+        ]
+      }
+    }
+  },
+  "CR2 256k": {
+    "none": {
+      "added": 0,
+      "evicted": 0,
+      "added_gold": 0,
+      "evicted_gold": 0,
+      "changed": 0,
+      "expanded_tokens": 16086.41,
+      "traversal_ms": 0,
+      "complete": 0.2,
+      "hops": {
+        "0": [
+          99,
+          100
+        ],
+        "1": [
+          35,
+          100
+        ],
+        "2": [
+          19,
+          60
+        ],
+        "3": [
+          12,
+          30
+        ]
+      }
+    },
+    "def1": {
+      "added": 2.89,
+      "evicted": 2.74,
+      "added_gold": 0.72,
+      "evicted_gold": 0.01,
+      "changed": 0.84,
+      "expanded_tokens": 16116.16,
+      "traversal_ms": 0.3334880007605534,
+      "complete": 0.59,
+      "hops": {
+        "0": [
+          99,
+          100
+        ],
+        "1": [
+          98,
+          100
+        ],
+        "2": [
+          22,
+          60
+        ],
+        "3": [
+          17,
+          30
+        ]
+      }
+    },
+    "def2": {
+      "added": 6.1,
+      "evicted": 5.84,
+      "added_gold": 1.07,
+      "evicted_gold": 0.01,
+      "changed": 0.89,
+      "expanded_tokens": 16126.45,
+      "traversal_ms": 0.41288999971584417,
+      "complete": 0.84,
+      "hops": {
+        "0": [
+          99,
+          100
+        ],
+        "1": [
+          98,
+          100
+        ],
+        "2": [
+          58,
+          60
+        ],
+        "3": [
+          16,
+          30
+        ]
+      }
+    },
+    "def3": {
+      "added": 8.09,
+      "evicted": 7.78,
+      "added_gold": 1.19,
+      "evicted_gold": 0,
+      "changed": 0.89,
+      "expanded_tokens": 16117.99,
+      "traversal_ms": 0.4108229999837931,
+      "complete": 0.97,
+      "hops": {
+        "0": [
+          99,
+          100
+        ],
+        "1": [
+          98,
+          100
+        ],
+        "2": [
+          58,
+          60
+        ],
+        "3": [
+          29,
+          30
+        ]
+      }
+    },
+    "callers": {
+      "added": 2.9,
+      "evicted": 3.17,
+      "added_gold": 0.01,
+      "evicted_gold": 0.05,
+      "changed": 0.34,
+      "expanded_tokens": 16089.78,
+      "traversal_ms": 4.351676999795018,
+      "complete": 0.19,
+      "hops": {
+        "0": [
+          99,
+          100
+        ],
+        "1": [
+          34,
+          100
+        ],
+        "2": [
+          17,
+          60
+        ],
+        "3": [
+          11,
+          30
+        ]
+      }
+    },
+    "ppr-code": {
+      "added": 10.86,
+      "evicted": 10.57,
+      "added_gold": 0.93,
+      "evicted_gold": 0.01,
+      "changed": 0.89,
+      "expanded_tokens": 16111.11,
+      "traversal_ms": 7.319316999783041,
+      "complete": 0.8,
+      "hops": {
+        "0": [
+          99,
+          100
+        ],
+        "1": [
+          91,
+          100
+        ],
+        "2": [
+          47,
+          60
+        ],
+        "3": [
+          20,
+          30
+        ]
+      }
+    }
+  },
+  "CR3 256k": {
+    "none": {
+      "added": 0,
+      "evicted": 0,
+      "added_gold": 0,
+      "evicted_gold": 0,
+      "changed": 0,
+      "expanded_tokens": 16097.28,
+      "traversal_ms": 0,
+      "complete": 0.47,
+      "hops": {
+        "0": [
+          69,
+          100
+        ],
+        "1": [
+          74,
+          100
+        ],
+        "2": [
+          53,
+          70
+        ],
+        "3": [
+          20,
+          30
+        ]
+      }
+    },
+    "def1": {
+      "added": 2.44,
+      "evicted": 2.51,
+      "added_gold": 0,
+      "evicted_gold": 0.1,
+      "changed": 0.68,
+      "expanded_tokens": 16124.48,
+      "traversal_ms": 0.333431000035489,
+      "complete": 0.43,
+      "hops": {
+        "0": [
+          67,
+          100
+        ],
+        "1": [
+          71,
+          100
+        ],
+        "2": [
+          50,
+          70
+        ],
+        "3": [
+          19,
+          30
+        ]
+      }
+    },
+    "def2": {
+      "added": 4.96,
+      "evicted": 5.2,
+      "added_gold": 0,
+      "evicted_gold": 0.22,
+      "changed": 0.68,
+      "expanded_tokens": 16115.63,
+      "traversal_ms": 0.37485199834918603,
+      "complete": 0.36,
+      "hops": {
+        "0": [
+          62,
+          100
+        ],
+        "1": [
+          69,
+          100
+        ],
+        "2": [
+          47,
+          70
+        ],
+        "3": [
+          18,
+          30
+        ]
+      }
+    },
+    "def3": {
+      "added": 6.93,
+      "evicted": 7.3,
+      "added_gold": 0.01,
+      "evicted_gold": 0.39,
+      "changed": 0.69,
+      "expanded_tokens": 16125.24,
+      "traversal_ms": 0.38028800016036257,
+      "complete": 0.31,
+      "hops": {
+        "0": [
+          59,
+          100
+        ],
+        "1": [
+          63,
+          100
+        ],
+        "2": [
+          43,
+          70
+        ],
+        "3": [
+          15,
+          30
+        ]
+      }
+    },
+    "callers": {
+      "added": 3.88,
+      "evicted": 4.19,
+      "added_gold": 0.71,
+      "evicted_gold": 0.05,
+      "changed": 0.65,
+      "expanded_tokens": 16129.62,
+      "traversal_ms": 4.234169999690494,
+      "complete": 0.82,
+      "hops": {
+        "0": [
+          88,
+          100
+        ],
+        "1": [
+          91,
+          100
+        ],
+        "2": [
+          69,
+          70
+        ],
+        "3": [
+          30,
+          30
+        ]
+      }
+    },
+    "ppr-code": {
+      "added": 11.92,
+      "evicted": 13.28,
+      "added_gold": 0.67,
+      "evicted_gold": 0.02,
+      "changed": 0.99,
+      "expanded_tokens": 16150.51,
+      "traversal_ms": 7.5832669995725155,
+      "complete": 0.82,
+      "hops": {
+        "0": [
+          89,
+          100
+        ],
+        "1": [
+          92,
+          100
+        ],
+        "2": [
+          68,
+          70
+        ],
+        "3": [
+          29,
+          30
+        ]
+      }
+    }
+  }
+}

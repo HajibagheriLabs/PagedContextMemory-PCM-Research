@@ -45,3 +45,31 @@ def test_alignment():
         d.validate([dict(row, prompt_ids_sha='wrong')], 'none', ref)
     with pytest.raises(RuntimeError):
         d.validate([dict(row, git_dirty=True)], 'none', ref)
+
+
+def test_h13_joint_thresholds():
+    import d7_summary as s
+    assert s.holds(dict(diff=.05, lo=.001), dict(diff=-.02))
+    assert not s.holds(dict(diff=.05, lo=0), dict(diff=0))
+    assert not s.holds(dict(diff=.049, lo=.01), dict(diff=0))
+    assert not s.holds(dict(diff=.06, lo=.01), dict(diff=.021))
+
+
+def test_paired_documents():
+    import d7_summary as s
+    rows = [dict(task=d.CR[1], length=l, index=0, example_id=l, question='q', answers=['a'],
+                 score=0, benchmark='code') for l in ('128k', '256k')]
+    result = s.contrast([dict(r, score=1) for r in rows], rows)
+    assert result['clusters'] == 2 and result['lo'] == 1 and result['wins'] == 2
+    for invalid in [rows[::-1], rows[:1], [rows[0], rows[0]]]:
+        with pytest.raises(ValueError):
+            s.contrast(invalid, rows)
+
+
+def test_displacement():
+    import d7_summary as s
+    baseline = dict(pages=[1, 2, 3], prompt='x')
+    graph = dict(pages=[3, 4], prompt='y', cost=1200, timings={})
+    m = s.movement(dict(variants=dict(none=baseline, def1=graph), evidence_pages=[2, 4]), 'def1')
+    assert (m['evicted'], m['added']) == (2, 1)
+    assert m['evicted_gold'] == m['added_gold'] == 1
