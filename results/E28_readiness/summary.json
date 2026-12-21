@@ -1,41 +1,416 @@
 {
   "glm4_9b_0414_q6kv8": {
-    "state": "controls incomplete",
+    "state": "reviewed with flags",
     "counts": {
-      "native": 50,
-      "empty": 50,
-      "oracle": 50
+      "native": 400,
+      "empty": 400,
+      "oracle": 400
     },
-    "tasks": {},
-    "families": {},
-    "risks": [],
-    "eligible": [],
-    "meets_four_including_code": null
+    "tasks": {
+      "synth:S1": {
+        "native": 1.0,
+        "empty": 0.0,
+        "oracle": 1.0,
+        "chance": 0.0,
+        "floor": 0.5,
+        "flags": []
+      },
+      "synth:S2_multikey": {
+        "native": 0.95,
+        "empty": 0.0,
+        "oracle": 1.0,
+        "chance": 0.0,
+        "floor": 0.5,
+        "flags": []
+      },
+      "synth:S2_multivalue": {
+        "native": 0.95,
+        "empty": 0.0,
+        "oracle": 1.0,
+        "chance": 0.0,
+        "floor": 0.5,
+        "flags": []
+      },
+      "babilong:qa1": {
+        "native": 0.775,
+        "empty": 0.0,
+        "oracle": 0.975,
+        "chance": 0.1667,
+        "floor": 0.3334,
+        "flags": []
+      },
+      "babilong:qa2": {
+        "native": 0.575,
+        "empty": 0.075,
+        "oracle": 0.575,
+        "chance": 0.1667,
+        "floor": 0.3334,
+        "flags": []
+      },
+      "babilong:qa3": {
+        "native": 0.325,
+        "empty": 0.175,
+        "oracle": 0.45,
+        "chance": 0.1667,
+        "floor": 0.3334,
+        "flags": [
+          "below floor"
+        ]
+      },
+      "babilong:qa4": {
+        "native": 0.575,
+        "empty": 0.075,
+        "oracle": 0.7,
+        "chance": 0.1667,
+        "floor": 0.3334,
+        "flags": []
+      },
+      "babilong:qa5": {
+        "native": 0.75,
+        "empty": 0.275,
+        "oracle": 0.825,
+        "chance": 0.1429,
+        "floor": 0.2858,
+        "flags": [
+          "empty above chance +5"
+        ]
+      },
+      "code:CR1": {
+        "native": 1.0,
+        "empty": 0.0,
+        "oracle": 1.0,
+        "chance": 0.0,
+        "floor": 0.5,
+        "flags": []
+      },
+      "code:CR2@a2": {
+        "native": 0.8,
+        "empty": 0.0,
+        "oracle": 1.0,
+        "chance": 0.0,
+        "floor": 0.5,
+        "flags": []
+      }
+    },
+    "families": {
+      "S1": {
+        "accuracy": 1.0,
+        "threshold": 0.5,
+        "g6": true,
+        "reference": true
+      },
+      "S2": {
+        "accuracy": 0.95,
+        "threshold": 0.5,
+        "g6": true,
+        "reference": true
+      },
+      "BABILong": {
+        "accuracy": 0.6,
+        "threshold": 0.32388,
+        "g6": true,
+        "reference": true
+      },
+      "CR1": {
+        "accuracy": 1.0,
+        "threshold": 0.5,
+        "g6": true,
+        "reference": true
+      },
+      "CR2": {
+        "accuracy": 0.8,
+        "threshold": 0.5,
+        "g6": true,
+        "reference": true
+      }
+    },
+    "risks": [
+      "babilong:qa5"
+    ],
+    "eligible": [
+      "BABILong",
+      "CR1",
+      "CR2",
+      "S1",
+      "S2"
+    ],
+    "meets_four_including_code": true
   },
   "qwen3_8b_q6kv8": {
-    "state": "controls incomplete",
+    "state": "reviewed with flags",
     "counts": {
-      "native": 50,
-      "empty": 50,
-      "oracle": 50
+      "native": 400,
+      "empty": 400,
+      "oracle": 400
     },
-    "tasks": {},
-    "families": {},
-    "risks": [],
-    "eligible": [],
-    "meets_four_including_code": null
+    "tasks": {
+      "synth:S1": {
+        "native": 1.0,
+        "empty": 0.0,
+        "oracle": 1.0,
+        "chance": 0.0,
+        "floor": 0.5,
+        "flags": []
+      },
+      "synth:S2_multikey": {
+        "native": 0.975,
+        "empty": 0.0,
+        "oracle": 1.0,
+        "chance": 0.0,
+        "floor": 0.5,
+        "flags": []
+      },
+      "synth:S2_multivalue": {
+        "native": 0.975,
+        "empty": 0.0,
+        "oracle": 1.0,
+        "chance": 0.0,
+        "floor": 0.5,
+        "flags": []
+      },
+      "babilong:qa1": {
+        "native": 0.85,
+        "empty": 0.0,
+        "oracle": 0.975,
+        "chance": 0.1667,
+        "floor": 0.3334,
+        "flags": []
+      },
+      "babilong:qa2": {
+        "native": 0.525,
+        "empty": 0.075,
+        "oracle": 0.775,
+        "chance": 0.1667,
+        "floor": 0.3334,
+        "flags": []
+      },
+      "babilong:qa3": {
+        "native": 0.35,
+        "empty": 0.3,
+        "oracle": 0.55,
+        "chance": 0.1667,
+        "floor": 0.3334,
+        "flags": [
+          "empty above chance +5"
+        ]
+      },
+      "babilong:qa4": {
+        "native": 0.575,
+        "empty": 0.2,
+        "oracle": 0.675,
+        "chance": 0.1667,
+        "floor": 0.3334,
+        "flags": []
+      },
+      "babilong:qa5": {
+        "native": 0.8,
+        "empty": 0.3,
+        "oracle": 0.825,
+        "chance": 0.1429,
+        "floor": 0.2858,
+        "flags": [
+          "empty above chance +5"
+        ]
+      },
+      "code:CR1": {
+        "native": 0.95,
+        "empty": 0.0,
+        "oracle": 1.0,
+        "chance": 0.0,
+        "floor": 0.5,
+        "flags": []
+      },
+      "code:CR2@a2": {
+        "native": 1.0,
+        "empty": 0.0,
+        "oracle": 1.0,
+        "chance": 0.0,
+        "floor": 0.5,
+        "flags": []
+      }
+    },
+    "families": {
+      "S1": {
+        "accuracy": 1.0,
+        "threshold": 0.5,
+        "g6": true,
+        "reference": true
+      },
+      "S2": {
+        "accuracy": 0.975,
+        "threshold": 0.5,
+        "g6": true,
+        "reference": true
+      },
+      "BABILong": {
+        "accuracy": 0.62,
+        "threshold": 0.32388,
+        "g6": true,
+        "reference": true
+      },
+      "CR1": {
+        "accuracy": 0.95,
+        "threshold": 0.5,
+        "g6": true,
+        "reference": true
+      },
+      "CR2": {
+        "accuracy": 1.0,
+        "threshold": 0.5,
+        "g6": true,
+        "reference": true
+      }
+    },
+    "risks": [
+      "babilong:qa3",
+      "babilong:qa5"
+    ],
+    "eligible": [
+      "BABILong",
+      "CR1",
+      "CR2",
+      "S1",
+      "S2"
+    ],
+    "meets_four_including_code": true
   },
   "gemma3_12b_it_q6kv8": {
-    "state": "controls incomplete",
+    "state": "reviewed with flags",
     "counts": {
-      "native": 50,
-      "empty": 50,
-      "oracle": 50
+      "native": 400,
+      "empty": 400,
+      "oracle": 400
     },
-    "tasks": {},
-    "families": {},
-    "risks": [],
-    "eligible": [],
-    "meets_four_including_code": null
+    "tasks": {
+      "synth:S1": {
+        "native": 1.0,
+        "empty": 0.0,
+        "oracle": 1.0,
+        "chance": 0.0,
+        "floor": 0.5,
+        "flags": []
+      },
+      "synth:S2_multikey": {
+        "native": 0.825,
+        "empty": 0.0,
+        "oracle": 1.0,
+        "chance": 0.0,
+        "floor": 0.5,
+        "flags": []
+      },
+      "synth:S2_multivalue": {
+        "native": 0.775,
+        "empty": 0.0,
+        "oracle": 1.0,
+        "chance": 0.0,
+        "floor": 0.5,
+        "flags": []
+      },
+      "babilong:qa1": {
+        "native": 0.775,
+        "empty": 0.0,
+        "oracle": 0.975,
+        "chance": 0.1667,
+        "floor": 0.3334,
+        "flags": []
+      },
+      "babilong:qa2": {
+        "native": 0.55,
+        "empty": 0.1,
+        "oracle": 0.725,
+        "chance": 0.1667,
+        "floor": 0.3334,
+        "flags": []
+      },
+      "babilong:qa3": {
+        "native": 0.475,
+        "empty": 0.275,
+        "oracle": 0.725,
+        "chance": 0.1667,
+        "floor": 0.3334,
+        "flags": [
+          "empty above chance +5"
+        ]
+      },
+      "babilong:qa4": {
+        "native": 0.6,
+        "empty": 0.075,
+        "oracle": 0.725,
+        "chance": 0.1667,
+        "floor": 0.3334,
+        "flags": []
+      },
+      "babilong:qa5": {
+        "native": 0.85,
+        "empty": 0.2,
+        "oracle": 0.9,
+        "chance": 0.1429,
+        "floor": 0.2858,
+        "flags": [
+          "empty above chance +5"
+        ]
+      },
+      "code:CR1": {
+        "native": 1.0,
+        "empty": 0.0,
+        "oracle": 1.0,
+        "chance": 0.0,
+        "floor": 0.5,
+        "flags": []
+      },
+      "code:CR2@a2": {
+        "native": 0.475,
+        "empty": 0.0,
+        "oracle": 1.0,
+        "chance": 0.0,
+        "floor": 0.5,
+        "flags": [
+          "below floor"
+        ]
+      }
+    },
+    "families": {
+      "S1": {
+        "accuracy": 1.0,
+        "threshold": 0.5,
+        "g6": true,
+        "reference": true
+      },
+      "S2": {
+        "accuracy": 0.8,
+        "threshold": 0.5,
+        "g6": true,
+        "reference": true
+      },
+      "BABILong": {
+        "accuracy": 0.65,
+        "threshold": 0.32388,
+        "g6": true,
+        "reference": true
+      },
+      "CR1": {
+        "accuracy": 1.0,
+        "threshold": 0.5,
+        "g6": true,
+        "reference": true
+      },
+      "CR2": {
+        "accuracy": 0.475,
+        "threshold": 0.5,
+        "g6": false,
+        "reference": true
+      }
+    },
+    "risks": [
+      "babilong:qa3",
+      "babilong:qa5"
+    ],
+    "eligible": [
+      "BABILong",
+      "CR1",
+      "S1",
+      "S2"
+    ],
+    "meets_four_including_code": false
   }
 }

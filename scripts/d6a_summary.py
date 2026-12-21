@@ -17,12 +17,18 @@ def load(p):
     return json.loads(p.read_text(encoding='utf8'))
 
 
+def family_name(task):
+    return task.split(':')[1].split('@')[0]
+
+
 def summarize():
     m=load(HOME/'manifest.json')
     rows=m['rows']
     expected=len(C['tasks'])*C['n']
     check(len(rows)==len({x['id'] for x in rows})==expected,'manifest size')
-    log=list(JsonlLog(HOME/'runs.jsonl').rows())
+    journal=JsonlLog(HOME/'runs.jsonl')
+    log=list(journal.rows())
+    check(journal.bad_lines==0,'malformed journal')
     from d6a_controls import validate_saved
     for key in C['readers']:
         validate_saved(log,rows,key,sha(HOME/'manifest.json'),sha(ROOT/'configs/d6a_readiness.yaml'),False)
@@ -121,7 +127,7 @@ def summarize():
             native,empty,tight=map(mean,a.values())
             ch=chance(task.split('@')[0],tc,cc)
             floor=min(.5,2*ch) if ch else .5
-            family='S2' if 'S2_' in task else 'BABILong' if 'qa' in task else task.split(':')[1]
+            family='S2' if 'S2_' in task else 'BABILong' if 'qa' in task else family_name(task)
             fam[family].append((native,floor,ch))
             flags=[]
             if native<floor: flags.append('below floor')
@@ -144,7 +150,7 @@ def summarize():
             lines.extend(['',f"At least four families including CR1 and CR2 pass: {gate}. "
                           f"Eligible families {', '.join(eligible) or 'none'}. All fixed cells retained."])
         risks=[t for t,z in taskstats.items() if any(f!='below floor' for f in z['flags'])]
-        state='probe incomplete' if not usable else 'controls incomplete' if not complete else 'control review' if risks else 'checked'
+        state='probe incomplete' if not usable else 'controls incomplete' if not complete else 'reviewed with flags' if risks else 'checked'
         result[key]=dict(state=state,counts=dict(counts),tasks=taskstats,families=families,risks=risks,eligible=eligible,meets_four_including_code=gate)
         contrasts.append(f"| {short} | {state} | {sum(counts.values())}/1200 | " +
                          ('E30 within-reader full and P-T only' if short=='gemma3' else 'E29 within-reader native, P-T, tail and evidence diagnostics')+' |')
@@ -155,7 +161,7 @@ def summarize():
         'A failed family floor excludes it from G6-eligible summaries. An ineligible S1 or S2 reference prevents the corresponding H15 reach condition. '
         'All nine Gemma tasks remain mandatory regardless of floor. D-079 and D-080 specify distinct future comparisons. No cross-reader accuracy contrast is authorized here.', '',
         '## Reproduction', '', 'From the repository root in the project environment, run the following in order. '
-        'The pilot counts toward the full panel. The forecast for the remaining 3,150 answers is 1.31 hours of row time. Allow 1.5 to 2 hours with loading, validation and variation in answer lengths.', '', '~~~powershell',
+        'The pilot counts toward the full panel. The pilot forecast for the subsequent 3,150 answers was 1.31 hours of row time.', '', '~~~powershell',
         'python -m pytest tests/test_d6a.py --no-gpu', 'python scripts/d6a_inputs.py',
         'python scripts/run_d6a.py --stage probe','python scripts/run_d6a.py --stage pilot',
         'python scripts/run_d6a.py --stage full','python scripts/d6a_summary.py','~~~'])
@@ -177,6 +183,18 @@ def summarize():
                   'historical baseline. These numbers are equipment checks only. Pilot cell files split cold prefill '
                   'and decoding, with zero indexing and no warm reuse in controls. Wall time comes from non-streaming '
                   'responses. First-token latency was not measured independently.'])
+    if len(valid)==3600:
+        from d6a_inputs import prompt
+        lines.extend(['','## Completed control review', '',
+            'All 90 cells contain 40 distinct responses. The 450 pilots and 3,150 subsequent answers share the same manifest, configuration and prompt hashes per ID. Clean revision counts follow.', '',
+            str(dict(Counter(x['git_commit'][:7] for x in log if 'arm' in x))), '',
+            'GLM and Qwen clear all five family floors including both code families. GLM qa3 falls short individually at 13/40. Gemma misses CR2 at 19/40 and fails the four-including-code rule. The fixed nine-task Gemma panel retains CR2. Exclude CR2 only from its separately labeled eligible subset.', '',
+            'The elevated empty controls are confined to qa3 and qa5. All inspected context blocks were empty. The demonstrations and question still constrain the answer space. Repeated questions and answer preferences can raise accuracy above uniform guessing. These controls cannot identify the cause or exclude prior exposure.', ''])
+        for task in ['babilong:qa3','babilong:qa5']:
+            texts=[prompt(load(CACHE/(digest(x['id'])+'.json')),'empty') for x in rows if x['task']==task]
+            check(all('<context>\n\n</context>' in text for text in texts),'empty control contamination')
+            lines.append(f'- {task} has {len(set(texts))} distinct empty prompts for {len(texts)} questions.')
+        lines.extend(['','Retain flagged cells and interpret affected BABILong and pooled breadth results descriptively. No claim of context use from raw accuracy alone. H15 is eligible on S1 and S2 for both matched readers. Native reference means are 100% and 95% for GLM and 100% and 97.5% for Qwen. Corresponding 90% thresholds are 90% and 85.5% for GLM and 90% and 87.75% for Qwen. No E29 or E30 effect is established here.'])
     atomic_write_json(HOME/'summary.json',result)
     atomic_write_text(ROOT/'reports/D6a_readiness.md','\n'.join(lines)+'\n')
     for k,v in result.items(): print(k,v['state'],v['counts'])

@@ -1,10 +1,8 @@
-# D6a · Reader readiness (interim)
-
-The control panel is incomplete. No reader has final clearance from this report.
+# D6a · Reader readiness
 
 E28 checks technical compatibility and controls. No transfer or native-window effect is estimated here.
 
-D-078 fixes 400 questions and 3 excluded candidates. Each reader has 1200 planned answers across three arms. Time charged including the 300-second interruption reserve is 0.542 of 12 hours.
+D-078 fixes 400 questions and 3 excluded candidates. Each reader has 1200 planned answers across three arms. Time charged including the 300-second interruption reserve is 1.903 of 12 hours.
 
 Synthetic and injected documents use seed 3 and four examples per depth decile per task. All 200 BABILong questions were exposed previously. The 8K label denotes the source grid. Formatted input and answer room must fit the reader. The tight control keeps the annotated spans in order, including all located BABILong facts. The empty control retains task instructions and examples.
 
@@ -14,7 +12,7 @@ Weights are pinned Q6_K releases. GLM also contains Q8_0 tensors. Source revisio
 
 Prompt plus reserve is tested at each step. Evidence survival checks serialization. Recall on the fixture is recorded separately. Each layout file stores the native template, token IDs, offload and cache allocation.
 
-Recorded 4 empty predictions. These count as observed responses.
+Recorded 27 empty predictions. These count as observed responses.
 
 ### glm4
 
@@ -48,16 +46,26 @@ Observed server configuration
 
 | Task | N per arm | Native | Empty | Tight | Floor | Diagnostic |
 |---|---|---:|---:|---:|---:|---|
-| synth:S1 | [5, 5, 5] | — | — | — | — | incomplete |
-| synth:S2_multikey | [5, 5, 5] | — | — | — | — | incomplete |
-| synth:S2_multivalue | [5, 5, 5] | — | — | — | — | incomplete |
-| babilong:qa1 | [5, 5, 5] | — | — | — | — | incomplete |
-| babilong:qa2 | [5, 5, 5] | — | — | — | — | incomplete |
-| babilong:qa3 | [5, 5, 5] | — | — | — | — | incomplete |
-| babilong:qa4 | [5, 5, 5] | — | — | — | — | incomplete |
-| babilong:qa5 | [5, 5, 5] | — | — | — | — | incomplete |
-| code:CR1 | [5, 5, 5] | — | — | — | — | incomplete |
-| code:CR2@a2 | [5, 5, 5] | — | — | — | — | incomplete |
+| synth:S1 | [40, 40, 40] | 100.0% | 0.0% | 100.0% | 50.0% | clear |
+| synth:S2_multikey | [40, 40, 40] | 95.0% | 0.0% | 100.0% | 50.0% | clear |
+| synth:S2_multivalue | [40, 40, 40] | 95.0% | 0.0% | 100.0% | 50.0% | clear |
+| babilong:qa1 | [40, 40, 40] | 77.5% | 0.0% | 97.5% | 33.3% | clear |
+| babilong:qa2 | [40, 40, 40] | 57.5% | 7.5% | 57.5% | 33.3% | clear |
+| babilong:qa3 | [40, 40, 40] | 32.5% | 17.5% | 45.0% | 33.3% | below floor |
+| babilong:qa4 | [40, 40, 40] | 57.5% | 7.5% | 70.0% | 33.3% | clear |
+| babilong:qa5 | [40, 40, 40] | 75.0% | 27.5% | 82.5% | 28.6% | empty above chance +5 |
+| code:CR1 | [40, 40, 40] | 100.0% | 0.0% | 100.0% | 50.0% | clear |
+| code:CR2@a2 | [40, 40, 40] | 80.0% | 0.0% | 100.0% | 50.0% | clear |
+
+D-027 family means and reach reference eligibility
+
+- S1 100.0% against 50.0%. G6 family pass True. Reference eligible True.
+- S2 95.0% against 50.0%. G6 family pass True. Reference eligible True.
+- BABILong 60.0% against 32.4%. G6 family pass True. Reference eligible True.
+- CR1 100.0% against 50.0%. G6 family pass True. Reference eligible True.
+- CR2 80.0% against 50.0%. G6 family pass True. Reference eligible True.
+
+At least four families including CR1 and CR2 pass: True. Eligible families BABILong, CR1, CR2, S1, S2. All fixed cells retained.
 
 ### qwen3
 
@@ -91,16 +99,26 @@ Observed server configuration
 
 | Task | N per arm | Native | Empty | Tight | Floor | Diagnostic |
 |---|---|---:|---:|---:|---:|---|
-| synth:S1 | [5, 5, 5] | — | — | — | — | incomplete |
-| synth:S2_multikey | [5, 5, 5] | — | — | — | — | incomplete |
-| synth:S2_multivalue | [5, 5, 5] | — | — | — | — | incomplete |
-| babilong:qa1 | [5, 5, 5] | — | — | — | — | incomplete |
-| babilong:qa2 | [5, 5, 5] | — | — | — | — | incomplete |
-| babilong:qa3 | [5, 5, 5] | — | — | — | — | incomplete |
-| babilong:qa4 | [5, 5, 5] | — | — | — | — | incomplete |
-| babilong:qa5 | [5, 5, 5] | — | — | — | — | incomplete |
-| code:CR1 | [5, 5, 5] | — | — | — | — | incomplete |
-| code:CR2@a2 | [5, 5, 5] | — | — | — | — | incomplete |
+| synth:S1 | [40, 40, 40] | 100.0% | 0.0% | 100.0% | 50.0% | clear |
+| synth:S2_multikey | [40, 40, 40] | 97.5% | 0.0% | 100.0% | 50.0% | clear |
+| synth:S2_multivalue | [40, 40, 40] | 97.5% | 0.0% | 100.0% | 50.0% | clear |
+| babilong:qa1 | [40, 40, 40] | 85.0% | 0.0% | 97.5% | 33.3% | clear |
+| babilong:qa2 | [40, 40, 40] | 52.5% | 7.5% | 77.5% | 33.3% | clear |
+| babilong:qa3 | [40, 40, 40] | 35.0% | 30.0% | 55.0% | 33.3% | empty above chance +5 |
+| babilong:qa4 | [40, 40, 40] | 57.5% | 20.0% | 67.5% | 33.3% | clear |
+| babilong:qa5 | [40, 40, 40] | 80.0% | 30.0% | 82.5% | 28.6% | empty above chance +5 |
+| code:CR1 | [40, 40, 40] | 95.0% | 0.0% | 100.0% | 50.0% | clear |
+| code:CR2@a2 | [40, 40, 40] | 100.0% | 0.0% | 100.0% | 50.0% | clear |
+
+D-027 family means and reach reference eligibility
+
+- S1 100.0% against 50.0%. G6 family pass True. Reference eligible True.
+- S2 97.5% against 50.0%. G6 family pass True. Reference eligible True.
+- BABILong 62.0% against 32.4%. G6 family pass True. Reference eligible True.
+- CR1 95.0% against 50.0%. G6 family pass True. Reference eligible True.
+- CR2 100.0% against 50.0%. G6 family pass True. Reference eligible True.
+
+At least four families including CR1 and CR2 pass: True. Eligible families BABILong, CR1, CR2, S1, S2. All fixed cells retained.
 
 ### gemma3
 
@@ -137,30 +155,40 @@ Observed server configuration
 
 | Task | N per arm | Native | Empty | Tight | Floor | Diagnostic |
 |---|---|---:|---:|---:|---:|---|
-| synth:S1 | [5, 5, 5] | — | — | — | — | incomplete |
-| synth:S2_multikey | [5, 5, 5] | — | — | — | — | incomplete |
-| synth:S2_multivalue | [5, 5, 5] | — | — | — | — | incomplete |
-| babilong:qa1 | [5, 5, 5] | — | — | — | — | incomplete |
-| babilong:qa2 | [5, 5, 5] | — | — | — | — | incomplete |
-| babilong:qa3 | [5, 5, 5] | — | — | — | — | incomplete |
-| babilong:qa4 | [5, 5, 5] | — | — | — | — | incomplete |
-| babilong:qa5 | [5, 5, 5] | — | — | — | — | incomplete |
-| code:CR1 | [5, 5, 5] | — | — | — | — | incomplete |
-| code:CR2@a2 | [5, 5, 5] | — | — | — | — | incomplete |
+| synth:S1 | [40, 40, 40] | 100.0% | 0.0% | 100.0% | 50.0% | clear |
+| synth:S2_multikey | [40, 40, 40] | 82.5% | 0.0% | 100.0% | 50.0% | clear |
+| synth:S2_multivalue | [40, 40, 40] | 77.5% | 0.0% | 100.0% | 50.0% | clear |
+| babilong:qa1 | [40, 40, 40] | 77.5% | 0.0% | 97.5% | 33.3% | clear |
+| babilong:qa2 | [40, 40, 40] | 55.0% | 10.0% | 72.5% | 33.3% | clear |
+| babilong:qa3 | [40, 40, 40] | 47.5% | 27.5% | 72.5% | 33.3% | empty above chance +5 |
+| babilong:qa4 | [40, 40, 40] | 60.0% | 7.5% | 72.5% | 33.3% | clear |
+| babilong:qa5 | [40, 40, 40] | 85.0% | 20.0% | 90.0% | 28.6% | empty above chance +5 |
+| code:CR1 | [40, 40, 40] | 100.0% | 0.0% | 100.0% | 50.0% | clear |
+| code:CR2@a2 | [40, 40, 40] | 47.5% | 0.0% | 100.0% | 50.0% | below floor |
+
+D-027 family means and reach reference eligibility
+
+- S1 100.0% against 50.0%. G6 family pass True. Reference eligible True.
+- S2 80.0% against 50.0%. G6 family pass True. Reference eligible True.
+- BABILong 65.0% against 32.4%. G6 family pass True. Reference eligible True.
+- CR1 100.0% against 50.0%. G6 family pass True. Reference eligible True.
+- CR2 47.5% against 50.0%. G6 family pass False. Reference eligible True.
+
+At least four families including CR1 and CR2 pass: False. Eligible families BABILong, CR1, S1, S2. All fixed cells retained.
 
 ## Permitted contrasts
 
 | Reader | Status | Rows | Scope after clearance |
 |---|---|---:|---|
-| glm4 | controls incomplete | 150/1200 | E29 within-reader native, P-T, tail and evidence diagnostics |
-| qwen3 | controls incomplete | 150/1200 | E29 within-reader native, P-T, tail and evidence diagnostics |
-| gemma3 | controls incomplete | 150/1200 | E30 within-reader full and P-T only |
+| glm4 | reviewed with flags | 1200/1200 | E29 within-reader native, P-T, tail and evidence diagnostics |
+| qwen3 | reviewed with flags | 1200/1200 | E29 within-reader native, P-T, tail and evidence diagnostics |
+| gemma3 | reviewed with flags | 1200/1200 | E30 within-reader full and P-T only |
 
 Incomplete or incompatible panels support no pooled inference. Control flags require review before an affected claim. A failed family floor excludes it from G6-eligible summaries. An ineligible S1 or S2 reference prevents the corresponding H15 reach condition. All nine Gemma tasks remain mandatory regardless of floor. D-079 and D-080 specify distinct future comparisons. No cross-reader accuracy contrast is authorized here.
 
 ## Reproduction
 
-From the repository root in the project environment, run the following in order. The pilot counts toward the full panel. The forecast for the remaining 3,150 answers is 1.31 hours of row time. Allow 1.5 to 2 hours with loading, validation and variation in answer lengths.
+From the repository root in the project environment, run the following in order. The pilot counts toward the full panel. The pilot forecast for the subsequent 3,150 answers was 1.31 hours of row time.
 
 ~~~powershell
 python -m pytest tests/test_d6a.py --no-gpu
@@ -187,3 +215,18 @@ The Gemma warm outputs matched cold outputs, but changed requests showed no reus
 The Windows host restarted after 100 GLM pilot answers and 150 Gemma answers. The journal retained each completed answer. The clock carried its five-minute reserve forward. The GLM fixture was repeated once following the boundary incident. Only scored answers enter the controls.
 
 At the 8K probe, Qwen prefilled 3,554 tokens/s versus approximately 4,290 in the earlier setup benchmark. The weight and KV formats and inputs differ. GLM and Gemma have no matching historical baseline. These numbers are equipment checks only. Pilot cell files split cold prefill and decoding, with zero indexing and no warm reuse in controls. Wall time comes from non-streaming responses. First-token latency was not measured independently.
+
+## Completed control review
+
+All 90 cells contain 40 distinct responses. The 450 pilots and 3,150 subsequent answers share the same manifest, configuration and prompt hashes per ID. Clean revision counts follow.
+
+{'fddfe4c': 150, '4771668': 300, '7886afb': 3150}
+
+GLM and Qwen clear all five family floors including both code families. GLM qa3 falls short individually at 13/40. Gemma misses CR2 at 19/40 and fails the four-including-code rule. The fixed nine-task Gemma panel retains CR2. Exclude CR2 only from its separately labeled eligible subset.
+
+The elevated empty controls are confined to qa3 and qa5. All inspected context blocks were empty. The demonstrations and question still constrain the answer space. Repeated questions and answer preferences can raise accuracy above uniform guessing. These controls cannot identify the cause or exclude prior exposure.
+
+- babilong:qa3 has 15 distinct empty prompts for 40 questions.
+- babilong:qa5 has 24 distinct empty prompts for 40 questions.
+
+Retain flagged cells and interpret affected BABILong and pooled breadth results descriptively. No claim of context use from raw accuracy alone. H15 is eligible on S1 and S2 for both matched readers. Native reference means are 100% and 95% for GLM and 100% and 97.5% for Qwen. Corresponding 90% thresholds are 90% and 85.5% for GLM and 90% and 87.75% for Qwen. No E29 or E30 effect is established here.

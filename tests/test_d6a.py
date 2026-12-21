@@ -69,3 +69,9 @@ def test_reject_precision_change(tmp_path):
     log.write_text('offloaded 41/41 layers to GPU\nn_ctx_seq = 32768\nK (q8_0) V (f16)')
     with pytest.raises(ValueError,match='KV layout'):
         layout(SimpleNamespace(log_file=log),r)
+
+
+def test_code_family_ignores_question_variant():
+    from d6a_summary import family_name
+    assert family_name('code:CR2@a2')=='CR2'
+    assert family_name('code:CR1')=='CR1'
