@@ -1,16 +1,89 @@
-# D7 · Code structure graph — selection results and answer pilot
+# D7 · Structure graphs on code
 
-**H13 is pending.** E24 has completed all 3,600 selections and 210 of 4,200 answer rows. The pilot includes five examples in every answer cell. Its scores do not decide H13.
+H13 supported by def1, def2, def3, ppr-code.
 
-## What the graph retrieved
+E24 uses Qwen3-8B Q8_0 with f16 KV, 512-token nominal pages and the D4 budget of 16,384 tokens. The no-graph control ranks by embeddings and identifier BM25. Each variant uses the same token-counted page fill in document order. Graphs use at most three definition sites and 5% unit frequency, excluding builtins. Eight seeds start definition hops and PPR. Named callers enter immediately after the seeds.
 
-On 200 CR2 questions, the no-graph ranking kept every definition 48 times. One hop raised this to 122, two to 164 and three to 195. PPR-code reached 163 and callers reached 46. All 400 CR1 and CR2 no-graph prompts matched the D4 token hashes. The three-hop variant added 5.40 pages and evicted 5.53 on average at 128K. At 256K it added 8.09 and evicted 7.78. No evicted CR2 page in that variant overlapped labeled evidence. All variants stayed within 16,384 expansion tokens including headers and gaps.
+D-076 requires the same variant to gain at least five accuracy points on pooled CR2 with the lower 95% bound above zero and stay within two points of the CR1 control. Both contrasts pool 100 questions at each length. All five tests use nominal paired percentile intervals, 10,000 draws by document within length, seed 0. Selecting any passing variant increases the chance of a false positive. CR2 uses a2. CR3 is diagnostic after its floor failure. Code.Run uses the fixed 100-example InfiniteBench subset at original lengths. Neither diagnostic decides H13. No variant was pruned.
 
-## Decision and timing
+## What changed
 
-D-076 requires a single variant to gain at least five accuracy points on CR2 with a paired 95% lower bound above zero while keeping the absolute CR1 change within two points. Each comparison pools 128K and 256K. CR3 and Code.Run are diagnostic. Selection recall cannot establish the accuracy effect.
+Following three definition hops raised CR2 accuracy from 23.0% to 90.5% (135 wins, zero losses). The paired gain was 67.5 points [61.0, 74.0]. It appeared at both lengths, with gains of 66 points at 128K and 69 at 256K. CR1 rose from 75% to 76%. Its point estimate met the control rule, although the interval does not establish equivalence within two points.
 
-All 210 pilot rows validated. Of these, 66 required fresh generation and 144 reused exact greedy prompts. All 30 Code.Run pilot rows reused answers. The pilot mix projects 3.00 remaining row hours. Weighting the observed fresh and reused times by the screen's distinct prompt counts gives about 4.10 hours before overhead, assuming the pilot reuse pattern continues on Code.Run. The screen and answer journals are separate.
+The selector kept every required definition in 195 of 200 CR2 prompts, up from 48. At 128K it added 5.40 pages and displaced 5.53 per question on average. At 256K it added 8.09 and displaced 7.78. None of the displaced pages overlapped labeled evidence. Mean prompt length changed by fewer than 32 tokens at either length.
+
+Pillar 2 succeeded on code definition chains after failing on text. CR3 accuracy never exceeded 0.5%. All six variants gave the same prompt for each Code.Run example and scored 2%, so that panel cannot distinguish graph strategies.
+
+## Validation
+
+All 4,200 rows passed rescoring. The 2,180 reused answers matched their source IDs at the example level, prompt hashes and predictions. The other 2,020 required generation. Fresh three-hop CR2 rows averaged 11.06 s at 128K and 10.61 s at 256K. All corresponding control answers were reused, precluding a latency comparison.
+
+PyTorch issued its sparse CSR beta warning during PageRank. A separate 128-node check with dangling nodes and three seeds reproduced the warning. After ten iterations, both CPU and CUDA agreed with dense NumPy to within 1e-12 absolute error. This check covers the numerical operation on a test graph.
+
+## Paired answers
+
+| Panel | Variant | N | Accuracy | Change in points [95% CI] | Wins / losses | H13 |
+|---|---|---:|---:|---:|---:|---|
+| CR2 | none | 200 | 23.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR2 | def1 | 200 | 59.0% | +36.00 [+29.50, +42.50] | 72 / 0 | Pass |
+| CR2 | def2 | 200 | 79.0% | +56.00 [+49.00, +63.00] | 112 / 0 | Pass |
+| CR2 | def3 | 200 | 90.5% | +67.50 [+61.00, +74.00] | 135 / 0 | Pass |
+| CR2 | callers | 200 | 22.0% | -1.00 [-2.50, +0.00] | 0 / 2 | Fail |
+| CR2 | ppr-code | 200 | 79.0% | +56.00 [+49.00, +63.00] | 113 / 1 | Pass |
+| CR1 | none | 200 | 75.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR1 | def1 | 200 | 76.5% | +1.50 [-1.50, +5.00] | 7 / 4 | — |
+| CR1 | def2 | 200 | 75.5% | +0.50 [-3.00, +4.50] | 8 / 7 | — |
+| CR1 | def3 | 200 | 76.0% | +1.00 [-2.50, +4.50] | 8 / 6 | — |
+| CR1 | callers | 200 | 78.5% | +3.50 [-0.50, +7.50] | 12 / 5 | — |
+| CR1 | ppr-code | 200 | 75.5% | +0.50 [-4.00, +5.00] | 11 / 10 | — |
+| CR3 | none | 200 | 0.5% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR3 | def1 | 200 | 0.0% | -0.50 [-1.50, +0.00] | 0 / 1 | — |
+| CR3 | def2 | 200 | 0.0% | -0.50 [-1.50, +0.00] | 0 / 1 | — |
+| CR3 | def3 | 200 | 0.0% | -0.50 [-1.50, +0.00] | 0 / 1 | — |
+| CR3 | callers | 200 | 0.5% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR3 | ppr-code | 200 | 0.0% | -0.50 [-1.50, +0.00] | 0 / 1 | — |
+| Code.Run full | none | 100 | 2.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| Code.Run full | def1 | 100 | 2.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| Code.Run full | def2 | 100 | 2.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| Code.Run full | def3 | 100 | 2.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| Code.Run full | callers | 100 | 2.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| Code.Run full | ppr-code | 100 | 2.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR1 128k | none | 100 | 75.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR1 128k | def1 | 100 | 78.0% | +3.00 [-1.00, +8.00] | 4 / 1 | — |
+| CR1 128k | def2 | 100 | 75.0% | +0.00 [-6.00, +6.00] | 4 / 4 | — |
+| CR1 128k | def3 | 100 | 75.0% | +0.00 [-6.00, +6.00] | 4 / 4 | — |
+| CR1 128k | callers | 100 | 78.0% | +3.00 [-3.00, +9.00] | 6 / 3 | — |
+| CR1 128k | ppr-code | 100 | 77.0% | +2.00 [-4.00, +8.00] | 6 / 4 | — |
+| CR2 128k | none | 100 | 27.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR2 128k | def1 | 100 | 60.0% | +33.00 [+24.00, +42.00] | 33 / 0 | — |
+| CR2 128k | def2 | 100 | 78.0% | +51.00 [+41.00, +61.00] | 51 / 0 | — |
+| CR2 128k | def3 | 100 | 93.0% | +66.00 [+57.00, +75.00] | 66 / 0 | — |
+| CR2 128k | callers | 100 | 26.0% | -1.00 [-3.00, +0.00] | 0 / 1 | — |
+| CR2 128k | ppr-code | 100 | 82.0% | +55.00 [+45.00, +65.00] | 56 / 1 | — |
+| CR3 128k | none | 100 | 1.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR3 128k | def1 | 100 | 0.0% | -1.00 [-3.00, +0.00] | 0 / 1 | — |
+| CR3 128k | def2 | 100 | 0.0% | -1.00 [-3.00, +0.00] | 0 / 1 | — |
+| CR3 128k | def3 | 100 | 0.0% | -1.00 [-3.00, +0.00] | 0 / 1 | — |
+| CR3 128k | callers | 100 | 1.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR3 128k | ppr-code | 100 | 0.0% | -1.00 [-3.00, +0.00] | 0 / 1 | — |
+| CR1 256k | none | 100 | 75.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR1 256k | def1 | 100 | 75.0% | +0.00 [-5.00, +5.00] | 3 / 3 | — |
+| CR1 256k | def2 | 100 | 76.0% | +1.00 [-4.00, +6.00] | 4 / 3 | — |
+| CR1 256k | def3 | 100 | 77.0% | +2.00 [-3.00, +7.00] | 4 / 2 | — |
+| CR1 256k | callers | 100 | 79.0% | +4.00 [-1.00, +10.00] | 6 / 2 | — |
+| CR1 256k | ppr-code | 100 | 74.0% | -1.00 [-8.00, +5.00] | 5 / 6 | — |
+| CR2 256k | none | 100 | 19.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR2 256k | def1 | 100 | 58.0% | +39.00 [+29.00, +48.00] | 39 / 0 | — |
+| CR2 256k | def2 | 100 | 80.0% | +61.00 [+51.00, +70.00] | 61 / 0 | — |
+| CR2 256k | def3 | 100 | 88.0% | +69.00 [+60.00, +78.00] | 69 / 0 | — |
+| CR2 256k | callers | 100 | 18.0% | -1.00 [-3.00, +0.00] | 0 / 1 | — |
+| CR2 256k | ppr-code | 100 | 76.0% | +57.00 [+47.00, +67.00] | 57 / 0 | — |
+| CR3 256k | none | 100 | 0.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR3 256k | def1 | 100 | 0.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR3 256k | def2 | 100 | 0.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR3 256k | def3 | 100 | 0.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR3 256k | callers | 100 | 0.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
+| CR3 256k | ppr-code | 100 | 0.0% | +0.00 [+0.00, +0.00] | 0 / 0 | — |
 
 ## Evidence selection without the reader
 
@@ -97,3 +170,52 @@ Means per question versus none. Evidence pages intersect at least one annotated 
 | CR3 256k | def3 | 6.93 | 0.01 | 7.30 | 0.39 | 16125.24 | 0.38 |
 | CR3 256k | callers | 3.88 | 0.71 | 4.19 | 0.05 | 16129.62 | 4.23 |
 | CR3 256k | ppr-code | 11.92 | 0.67 | 13.28 | 0.02 | 16150.51 | 7.58 |
+
+## Costs per question
+
+The runner reuses identical greedy prompts from E19, E20 and E24. Times are means of the larger of preparation and execution per row. Reuse omits generation. Fresh rows may include cold indexing. Times describe different subsets and do not estimate a paired speedup. A dash indicates no rows.
+
+| Panel | Variant | Prompt tokens | Output tokens | At limit | Fresh N | Fresh s | Reused N | Reused s |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| CR1 128k | none | 16222 | 6.8 | 2% | 0 | — | 100 | 0.662 |
+| CR1 128k | def1 | 16214 | 6.0 | 0% | 60 | 4.645 | 40 | 0.671 |
+| CR1 128k | def2 | 16234 | 6.0 | 1% | 56 | 4.656 | 44 | 0.652 |
+| CR1 128k | def3 | 16230 | 6.4 | 2% | 31 | 4.674 | 69 | 0.652 |
+| CR1 128k | callers | 16229 | 6.3 | 2% | 41 | 4.662 | 59 | 0.652 |
+| CR1 128k | ppr-code | 16236 | 6.5 | 1% | 86 | 4.658 | 14 | 0.669 |
+| CR2 128k | none | 16262 | 472.8 | 3% | 0 | — | 100 | 0.650 |
+| CR2 128k | def1 | 16270 | 428.6 | 1% | 74 | 10.552 | 26 | 0.691 |
+| CR2 128k | def2 | 16240 | 440.9 | 1% | 63 | 11.222 | 37 | 0.674 |
+| CR2 128k | def3 | 16244 | 418.6 | 0% | 46 | 11.061 | 54 | 0.657 |
+| CR2 128k | callers | 16249 | 493.4 | 3% | 24 | 12.449 | 76 | 0.649 |
+| CR2 128k | ppr-code | 16251 | 428.7 | 1% | 89 | 10.569 | 11 | 0.686 |
+| CR3 128k | none | 16234 | 71.2 | 61% | 100 | 5.573 | 0 | — |
+| CR3 128k | def1 | 16260 | 73.4 | 65% | 52 | 5.745 | 48 | 0.678 |
+| CR3 128k | def2 | 16254 | 71.7 | 64% | 38 | 5.665 | 62 | 0.671 |
+| CR3 128k | def3 | 16244 | 69.4 | 62% | 24 | 5.555 | 76 | 0.667 |
+| CR3 128k | callers | 16235 | 80.0 | 71% | 55 | 5.772 | 45 | 0.683 |
+| CR3 128k | ppr-code | 16256 | 74.8 | 62% | 93 | 5.654 | 7 | 0.701 |
+| CR1 256k | none | 16240 | 7.8 | 6% | 0 | — | 100 | 1.290 |
+| CR1 256k | def1 | 16256 | 6.7 | 3% | 73 | 4.681 | 27 | 1.378 |
+| CR1 256k | def2 | 16230 | 6.2 | 1% | 60 | 4.694 | 40 | 1.376 |
+| CR1 256k | def3 | 16239 | 6.0 | 1% | 44 | 4.719 | 56 | 1.357 |
+| CR1 256k | callers | 16219 | 7.4 | 4% | 56 | 4.712 | 44 | 1.371 |
+| CR1 256k | ppr-code | 16219 | 6.5 | 3% | 88 | 4.665 | 12 | 1.444 |
+| CR2 256k | none | 16202 | 480.1 | 3% | 0 | — | 100 | 1.310 |
+| CR2 256k | def1 | 16231 | 428.4 | 2% | 84 | 10.742 | 16 | 1.388 |
+| CR2 256k | def2 | 16242 | 423.9 | 1% | 74 | 10.798 | 26 | 1.373 |
+| CR2 256k | def3 | 16233 | 412.8 | 0% | 55 | 10.614 | 45 | 1.405 |
+| CR2 256k | callers | 16205 | 481.5 | 3% | 34 | 11.012 | 66 | 1.346 |
+| CR2 256k | ppr-code | 16226 | 426.4 | 1% | 89 | 10.932 | 11 | 1.628 |
+| CR3 256k | none | 16197 | 76.2 | 65% | 100 | 5.733 | 0 | — |
+| CR3 256k | def1 | 16224 | 75.0 | 64% | 68 | 5.781 | 32 | 1.705 |
+| CR3 256k | def2 | 16215 | 74.8 | 64% | 53 | 5.826 | 47 | 1.671 |
+| CR3 256k | def3 | 16224 | 71.3 | 59% | 46 | 5.749 | 54 | 1.619 |
+| CR3 256k | callers | 16229 | 81.3 | 73% | 65 | 5.872 | 35 | 1.698 |
+| CR3 256k | ppr-code | 16250 | 84.5 | 79% | 99 | 5.851 | 1 | 1.441 |
+| Code.Run full | none | 16144 | 240.7 | 59% | 0 | — | 100 | 0.399 |
+| Code.Run full | def1 | 16144 | 240.7 | 59% | 0 | — | 100 | 0.387 |
+| Code.Run full | def2 | 16144 | 240.7 | 59% | 0 | — | 100 | 0.389 |
+| Code.Run full | def3 | 16144 | 240.7 | 59% | 0 | — | 100 | 0.388 |
+| Code.Run full | callers | 16144 | 240.7 | 59% | 0 | — | 100 | 0.391 |
+| Code.Run full | ppr-code | 16144 | 240.7 | 59% | 0 | — | 100 | 0.393 |
