@@ -1,0 +1,17 @@
+experiment: E29_transfer
+reference: E28_readiness
+readers: [glm4_9b_0414_q6kv8, qwen3_8b_q6kv8]
+lengths_k: [16, 32, 64, 128, 256]
+n: 40
+pilot: 5
+candidate_limit: 1200
+seed: 3
+order_seed: 0
+budget: 16384
+page: 512
+unit: 128
+snap: 32
+ranker: hybrid
+cap_gpu_hours: 48
+bootstrap: {seed: 0, draws: 10000, levels: [0.95, 0.975]}
+controls: [native, pt, m0, forced, evidence]
