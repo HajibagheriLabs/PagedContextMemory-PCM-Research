@@ -84,6 +84,29 @@ def report(train, decision, test, cfg, home):
     lines.extend([f"Selected **{v}**. Both 50% valid attempts and +2 points are required to continue. "
                   'The former token cap is retired under D-073. Only the pooled 128K gain of at least five points '
                   'with positive paired 95% lower bound decides H14-R. The 256K panel is diagnostic.', ''])
+    if not test:
+        lines.extend(['## Why training stopped', '',
+                      'A request must occupy the entire reply as a single LOOKUP: line. A reply containing '
+                      'the word LOOKUP with additional explanation counts as an attempt and is scored as an answer.', ''])
+        ref = stats['train pooled pt']
+        for arm in cfg['instructions']:
+            rs = train[arm]
+            z = stats['train pooled '+arm]
+            wins = [r['task'] for r,b in zip(rs,train['pt']) if r['score'] > b['score']]
+            losses = [r['task'] for r,b in zip(rs,train['pt']) if r['score'] < b['score']]
+            searched = sum(len(r['selection']['turns']) > 1 for r in rs)
+            malformed = [t for r in rs for t in r['selection']['turns'] if t['attempt'] and not t['lookup']]
+            prose = sum('LOOKUP: ' in t['reply'] and len(t['reply'].strip().splitlines()) > 1 for t in malformed)
+            lines.extend([f"**{arm}** gained {len(wins)} correct answers ({', '.join(wins) or 'none'}) "
+                          f"and lost {len(losses)} ({', '.join(losses) or 'none'}). "
+                          f"Searches ran on {searched} of {len(rs)} questions. Of {len(malformed)} malformed attempts, "
+                          f"{prose} embedded a request in a longer response. Mean prompt ratio to P-T was "
+                          f"{z['prompt']/ref['prompt']:.3f}×. " +
+                          ('The observed change cannot be attributed to newly retrieved pages.' if not searched else
+                           'This comparison includes both the instruction and the additional pages.'), ''])
+        lines.extend(['These are tuning results on a small shared panel. They do not estimate held-out performance. '
+                      'Pilot and remaining rows share identical inference code. Only the report generator and tests '
+                      'changed between the two commits.', ''])
     if test:
         lines.extend(['## Held-out changes in accuracy', '',
                       'Paired percentile intervals use 10,000 document resamples within task, seed 0.', '',

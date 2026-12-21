@@ -1,0 +1,20 @@
+{
+  "winner": "direct",
+  "candidates": {
+    "direct": {
+      "accuracy": 0.3333333333333333,
+      "valid": 0,
+      "attempts": 7,
+      "rate": 0.0,
+      "gain": 3.3333333333333335
+    },
+    "bridge": {
+      "accuracy": 0.3,
+      "valid": 9,
+      "attempts": 12,
+      "rate": 0.75,
+      "gain": 0.0
+    }
+  },
+  "proceed": false
+}

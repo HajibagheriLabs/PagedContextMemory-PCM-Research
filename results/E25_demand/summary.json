@@ -1,0 +1,326 @@
+{
+  "decision": {
+    "winner": "direct",
+    "candidates": {
+      "direct": {
+        "accuracy": 0.3333333333333333,
+        "valid": 0,
+        "attempts": 7,
+        "rate": 0.0,
+        "gain": 3.3333333333333335
+      },
+      "bridge": {
+        "accuracy": 0.3,
+        "valid": 9,
+        "attempts": 12,
+        "rate": 0.75,
+        "gain": 0.0
+      }
+    },
+    "proceed": false
+  },
+  "costs": {
+    "train babilong:qa2 128k pt": {
+      "n": 10,
+      "accuracy": 40.0,
+      "turns": [
+        {
+          "turn": 1,
+          "n": 10,
+          "attempts": 0,
+          "lookups": 0,
+          "prompt": 166390,
+          "output": 71,
+          "seconds": 88.28383629999007
+        }
+      ],
+      "lookups": 0.0,
+      "prompt": 16639,
+      "output": 7.1,
+      "seconds": 9.519435589987552
+    },
+    "train pooled pt": {
+      "n": 30,
+      "accuracy": 30.0,
+      "turns": [
+        {
+          "turn": 1,
+          "n": 30,
+          "attempts": 0,
+          "lookups": 0,
+          "prompt": 496699,
+          "output": 4677,
+          "seconds": 252.88174879996222
+        }
+      ],
+      "lookups": 0.0,
+      "prompt": 16556.633333333335,
+      "output": 155.9,
+      "seconds": 9.023437316664301
+    },
+    "train babilong:qa3 64k pt": {
+      "n": 10,
+      "accuracy": 20.0,
+      "turns": [
+        {
+          "turn": 1,
+          "n": 10,
+          "attempts": 0,
+          "lookups": 0,
+          "prompt": 167643,
+          "output": 100,
+          "seconds": 50.003859299991746
+        }
+      ],
+      "lookups": 0.0,
+      "prompt": 16764.3,
+      "output": 10,
+      "seconds": 5.338157739999588
+    },
+    "train code:CR2@a2 128k pt": {
+      "n": 10,
+      "accuracy": 30.0,
+      "turns": [
+        {
+          "turn": 1,
+          "n": 10,
+          "attempts": 0,
+          "lookups": 0,
+          "prompt": 162666,
+          "output": 4506,
+          "seconds": 114.59405319998041
+        }
+      ],
+      "lookups": 0.0,
+      "prompt": 16266.6,
+      "output": 450.6,
+      "seconds": 12.212718620005763
+    },
+    "train babilong:qa2 128k direct": {
+      "n": 10,
+      "accuracy": 40.0,
+      "turns": [
+        {
+          "turn": 1,
+          "n": 10,
+          "attempts": 0,
+          "lookups": 0,
+          "prompt": 166750,
+          "output": 71,
+          "seconds": 48.923213900008705
+        }
+      ],
+      "lookups": 0.0,
+      "prompt": 16675,
+      "output": 7.1,
+      "seconds": 5.554666349996114
+    },
+    "train pooled direct": {
+      "n": 30,
+      "accuracy": 33.33333333333333,
+      "turns": [
+        {
+          "turn": 1,
+          "n": 30,
+          "attempts": 7,
+          "lookups": 0,
+          "prompt": 497779,
+          "output": 2141,
+          "seconds": 175.55599310007528
+        }
+      ],
+      "lookups": 0.0,
+      "prompt": 16592.633333333335,
+      "output": 71.36666666666666,
+      "seconds": 6.419916333334792
+    },
+    "train babilong:qa3 64k direct": {
+      "n": 10,
+      "accuracy": 30.0,
+      "turns": [
+        {
+          "turn": 1,
+          "n": 10,
+          "attempts": 0,
+          "lookups": 0,
+          "prompt": 168003,
+          "output": 100,
+          "seconds": 50.24024600003031
+        }
+      ],
+      "lookups": 0.0,
+      "prompt": 16800.3,
+      "output": 10,
+      "seconds": 5.349616410009912
+    },
+    "train code:CR2@a2 128k direct": {
+      "n": 10,
+      "accuracy": 30.0,
+      "turns": [
+        {
+          "turn": 1,
+          "n": 10,
+          "attempts": 7,
+          "lookups": 0,
+          "prompt": 163026,
+          "output": 1970,
+          "seconds": 76.39253320003627
+        }
+      ],
+      "lookups": 0.0,
+      "prompt": 16302.6,
+      "output": 197,
+      "seconds": 8.35546623999835
+    },
+    "train babilong:qa2 128k bridge": {
+      "n": 10,
+      "accuracy": 40.0,
+      "turns": [
+        {
+          "turn": 1,
+          "n": 10,
+          "attempts": 2,
+          "lookups": 2,
+          "prompt": 166900,
+          "output": 67,
+          "seconds": 49.28175259998534
+        },
+        {
+          "turn": 2,
+          "n": 2,
+          "attempts": 1,
+          "lookups": 1,
+          "prompt": 49620,
+          "output": 11,
+          "seconds": 16.718150799977593
+        },
+        {
+          "turn": 3,
+          "n": 1,
+          "attempts": 0,
+          "lookups": 0,
+          "prompt": 32675,
+          "output": 9,
+          "seconds": 12.059463900019182
+        }
+      ],
+      "lookups": 0.3,
+      "prompt": 24919.5,
+      "output": 8.7,
+      "seconds": 8.483812500003841
+    },
+    "train pooled bridge": {
+      "n": 30,
+      "accuracy": 30.0,
+      "turns": [
+        {
+          "turn": 1,
+          "n": 30,
+          "attempts": 8,
+          "lookups": 5,
+          "prompt": 498229,
+          "output": 2935,
+          "seconds": 187.56514979997883
+        },
+        {
+          "turn": 2,
+          "n": 5,
+          "attempts": 4,
+          "lookups": 4,
+          "prompt": 123623,
+          "output": 59,
+          "seconds": 41.79497469996568
+        },
+        {
+          "turn": 3,
+          "n": 4,
+          "attempts": 0,
+          "lookups": 0,
+          "prompt": 128483,
+          "output": 481,
+          "seconds": 54.578112500021234
+        }
+      ],
+      "lookups": 0.3,
+      "prompt": 25011.166666666668,
+      "output": 115.83333333333333,
+      "seconds": 10.043403553333095
+    },
+    "train babilong:qa3 64k bridge": {
+      "n": 10,
+      "accuracy": 10.0,
+      "turns": [
+        {
+          "turn": 1,
+          "n": 10,
+          "attempts": 1,
+          "lookups": 1,
+          "prompt": 168153,
+          "output": 96,
+          "seconds": 50.10162869998021
+        },
+        {
+          "turn": 2,
+          "n": 1,
+          "attempts": 1,
+          "lookups": 1,
+          "prompt": 24692,
+          "output": 6,
+          "seconds": 8.145966199983377
+        },
+        {
+          "turn": 3,
+          "n": 1,
+          "attempts": 0,
+          "lookups": 0,
+          "prompt": 32334,
+          "output": 10,
+          "seconds": 11.693301699997392
+        }
+      ],
+      "lookups": 0.2,
+      "prompt": 22517.9,
+      "output": 11.2,
+      "seconds": 7.320934259990463
+    },
+    "train code:CR2@a2 128k bridge": {
+      "n": 10,
+      "accuracy": 40.0,
+      "turns": [
+        {
+          "turn": 1,
+          "n": 10,
+          "attempts": 5,
+          "lookups": 2,
+          "prompt": 163176,
+          "output": 2772,
+          "seconds": 88.18176850001328
+        },
+        {
+          "turn": 2,
+          "n": 2,
+          "attempts": 2,
+          "lookups": 2,
+          "prompt": 49311,
+          "output": 42,
+          "seconds": 16.930857700004708
+        },
+        {
+          "turn": 3,
+          "n": 2,
+          "attempts": 0,
+          "lookups": 0,
+          "prompt": 63474,
+          "output": 462,
+          "seconds": 30.82534690000466
+        }
+      ],
+      "lookups": 0.4,
+      "prompt": 27596.1,
+      "output": 327.6,
+      "seconds": 14.32546390000498
+    }
+  },
+  "paired": {},
+  "verdict": "Stopped on train. H14-R was not tested on held-out data."
+}
