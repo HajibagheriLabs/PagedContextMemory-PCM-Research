@@ -50,6 +50,9 @@ def evaluate(key,r,s,tok,save,prior,stage):
                 check(digest(ex['context'])==row['source'] and ex['answers']==row['gold'] and ex['id']==row['id'],'example drift')
                 text,ids=render(tok,r,prompt(ex,arm))
                 check([len(ids),digest(str(ids))]==row['readers'][key]['prompts'][arm],'prompt drift')
+                if r['arch']=='qwen3':
+                    import unicodedata
+                    check(unicodedata.is_normalized('NFC',text),'non-NFC scored input')
                 y=answer(s,tok,r,ids,row['reserve'])
                 y.update(id=uid,reader=key,example_id=row['id'],document=row['document'],task=task,
                          pilot=pilot,arm=arm,status='ok',panel=panel,wall=time.perf_counter()-start,

@@ -24,6 +24,11 @@ def probe(key,r,s,tok,save,prior):
                 specials=tok.special_tokens_map,ids=tok.all_special_ids)
     atomic_write_json(HOME/(key+'-layout.json'),meta)
     for text in ['café — 東京 Ελληνικά 🌐', 'def lookup(x):\n    return x + 17\n', 'e\u0301 α\tβ  \nEND']:
+        if r['arch']=='qwen3':
+            import unicodedata
+            normalized=unicodedata.normalize('NFC',text)
+            check(tok.encode(text,add_special_tokens=False)==tok.encode(normalized,add_special_tokens=False),'unexpected normalization')
+            text=normalized
         raw = tok.encode(text,add_special_tokens=False)
         check(tok.decode(raw,clean_up_tokenization_spaces=False)==text,'Unicode round trip '+ascii(text))
         formatted,ids = render(tok,r,text)
@@ -47,6 +52,8 @@ def probe(key,r,s,tok,save,prior):
             continue
         formatted,ids=fixture(tok,r,cap)
         check(s.tokenize(formatted)==ids,'capacity token mismatch')
-        row=answer(s,tok,r,ids,n)
+        request=n-1 if cap==r['native'] and r['arch']!='gemma3' else n
+        row=answer(s,tok,r,ids,request)
+        row['requested']=request
         save(dict(row,id=uid,reader=key,status='ok',capacity=cap,reserve=n,evidence_serialized=True,
                   recalled='amber' in row['prediction'].lower()))
