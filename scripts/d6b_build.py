@@ -7,11 +7,22 @@ from filelock import FileLock
 from d6b_inputs import *
 
 
+def run_group(job):
+    # The shared book index and D2 archives publish via fixed temporary names.
+    with FileLock(str(ROOT/'logs/e29-init.lock')):
+        resources()
+    if job[1].startswith('code:'):
+        with FileLock(str(ROOT/'logs/e29-code.lock')):
+            return cell(job)
+    return cell(job)
+
+
 def build():
     OUT.mkdir(exist_ok=True,parents=True)
     groups=[(k,t,40) for t in TASKS[:-1][::-1] for k in (32,256,16,128,64)]
+    groups=groups[::5]+groups[1::5]+groups[2::5]+groups[3::5]+groups[4::5]
     with ProcessPoolExecutor(max_workers=3) as pool:
-        cells=list(pool.map(cell,groups))
+        cells=list(pool.map(run_group,groups))
     rows=[]
     excluded=[]
     gaps=[]
