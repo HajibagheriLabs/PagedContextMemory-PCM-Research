@@ -94,12 +94,14 @@ def server(r):
 
 def layout(s,r):
     log = s.log_file.read_text(encoding='utf8',errors='replace')
-    lines = [line for line in log.splitlines() if re.search('offloaded |KV buffer|KV self|KV cache|KV size|K [(]|n_ctx |n_swa |n_layer |n_ctx_per_seq|SWA|flash_attn|n_ctx_train|n_gpu_layers',line,re.I)]
+    lines = [line for line in log.splitlines() if re.search('offloaded |KV buffer|KV self|KV cache|KV size|K [(]|n_ctx |n_swa |n_layer |n_ctx_seq|SWA|flash_attn|n_ctx_train|n_gpu_layers',line,re.I)]
     n = r['geometry'][0]+1
     check(f'offloaded {n}/{n} layers to GPU' in log,'offload')
-    check(re.search(r'n_ctx_per_seq\s*=\s*'+str(r['native']),log),'served capacity')
+    check(re.search(r'n_ctx_seq\s*=\s*'+str(r['native']),log),'served capacity')
     kv = [l for l in lines if 'K (' in l and 'V (' in l]
     check(kv and all('K (q8_0)' in l and 'V (q8_0)' in l for l in kv),'KV layout')
+    if r.get('sliding'):
+        check(len(kv)==2 and any('40 layers' in l for l in kv) and any('8 layers' in l for l in kv), 'hybrid KV')
     return dict(log=lines,argv=identity_args(s.cmd),load_memory=s.vram.report())
 
 

@@ -27,6 +27,11 @@ def main(args):
     check(not git('status','--porcelain','--','pcm','scripts','configs','tests','DEVIATIONS.md'), 'dirty source')
     rev=git('rev-parse','HEAD')
     preflight(min_free_vram_gib=2,min_free_ram_gib=2,min_free_disk_gib=1,disk_path=HOME)
+    import platform,torch,transformers
+    atomic_write_json(HOME/'env.json',dict(commit=rev,python=sys.version,platform=platform.platform(),
+                      torch=str(torch.__version__),cuda=torch.version.cuda,transformers=transformers.__version__,
+                      device=torch.cuda.get_device_name(),power=subprocess.check_output(['nvidia-smi',
+                      '--query-gpu=driver_version,power.limit,memory.total','--format=csv'],text=True).strip()))
     journal=JsonlLog(HOME/'runs.jsonl')
     capfile=HOME/'clock.json'
     spent=read(capfile)['charged_s'] if capfile.exists() else 0
@@ -58,10 +63,10 @@ def main(args):
             print('loading',key,flush=True)
             try:
                 with server(r) as s:
-                    if args.stage=='probe':
+                    if key+'/capacity/'+str(r['native']) not in prior:
+                        check(args.stage!='full','probe required')
                         probe(key,r,s,tok,save,prior)
-                    else:
-                        check(key+'/capacity/'+str(r['native']) in prior,'probe required')
+                    if args.stage!='probe':
                         layout(s,r)
                         from d6a_controls import evaluate
                         evaluate(key,r,s,tok,save,prior,args.stage)
@@ -72,7 +77,7 @@ def main(args):
                     raise SystemExit(EXIT_GPU_LOST)
                 save(dict(id=key+'/'+args.stage+'/incident',reader=key,status='unsupported' if isinstance(e,ValueError) else 'error',error=str(e)[:1600]))
                 print(repr(e)[:720],flush=True)
-                if args.stage!='probe':
+                if args.stage=='full':
                     raise
     finally:
         checkpoint()
