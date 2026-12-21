@@ -264,3 +264,23 @@ def load_or_build(cache, key: str, cu, context: str) -> tuple[CodeGraph, bool]:
     g = build(cu, context)
     cache.save(CACHE_NAME, key, g.pack())
     return g, True
+
+
+VARIANTS = ('none', 'def1', 'def2', 'def3', 'callers', 'ppr-code')
+
+
+def rerank(variant, base, fused, graph, question, k=60):
+    """D-076. Only query and document features may affect ranking."""
+    from pcm.index import select as S
+
+    if variant == 'none':
+        return base
+    if variant not in VARIANTS:
+        raise ValueError(variant)
+    if variant == 'ppr-code':
+        scores = ppr_scores(graph, base[:8], restart=.5, iterations=10)
+        return S.order_by_score(S.rrf([fused, scores], k))
+    named = question_identifiers(question, graph)
+    if variant == 'callers':
+        return np.asarray(list(dict.fromkeys([*base[:8], *callers(graph, named), *base[8:]])), dtype=np.int64)
+    return def_hops(base, graph, named, hops=int(variant[-1]), seeds=8)[0]

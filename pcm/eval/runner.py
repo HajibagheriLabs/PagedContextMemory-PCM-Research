@@ -998,6 +998,15 @@ class PCMText(Retrieve):
             extra["graph"]["extractor"] = g.get("extractor", "default") if need_ent else None
             extra["graph"]["moved_in_top_seeds"] = int(np.sum(order[:seeds] != base[:seeds]))
         mode = self.config.get("selection", "pages")
+        if self.code and self.config.get('code_variant', 'none') != 'none':
+            from pcm.index import code_graph
+
+            start = time.perf_counter()
+            cg, built = code_graph.load_or_build(self.graph_cache, prepared['doc'], units, ex['context'])
+            timings['code_graph_s' if built else 'graph_load_s'] = time.perf_counter() - start
+            start = time.perf_counter()
+            order = code_graph.rerank(self.config['code_variant'], base, fused, cg, ex['question'], k_rrf)
+            timings['graph_s'] = time.perf_counter() - start
         pages = self.page_rank(order, units)
         if mode == "pages" and not self.code:  # Phase A: the budget's nominal number of pages (D-041)
             kept_pages = S.fill_pages(pages, self.page, self.budget)
@@ -1097,6 +1106,17 @@ class PCMCode(PCMText):
 
     def select(self, prepared) -> dict:
         out = super().select(prepared)
+        if 'code_variant' in self.config:
+            from pcm.index import select as S
+
+            evidence = prepared['example'].get('evidence') or []
+            units = prepared['units']
+            items = S.evidence_units(evidence, units.bounds)
+            out['extra']['pages'] = sorted(map(int, out['kept_pages']))
+            out['extra']['evidence_pages'] = sorted({int(units.page_of[u]) for item in items for u in item})
+            out['extra']['hops'] = [[int(e['hop']), int(metrics.evidence_item_recall([e], out['spans']))]
+                                    for e in evidence if 'hop' in e]
+            return out
         if self.config.get("build_code_graph", True):
             from pcm.index import code_graph
 
