@@ -1,0 +1,21 @@
+experiment: E25_demand
+page: 512
+budget: 16384
+max_lookups: 2
+pilot: 5
+train_per_task: 10
+test_per_task: 100
+train:
+  babilong:qa2: [128k, 0]
+  babilong:qa3: [64k, 0]
+  code:CR2@a2: [128k, 1000]
+test_lengths: [128k, 256k]
+seed: 0
+bootstrap: 10000
+min_valid: 0.50
+min_train_pp: 2
+min_test_pp: 5
+instructions:
+  direct: 'If the excerpts lack information needed to answer, reply with a single line LOOKUP: <words to search for> replacing the placeholder with your search terms. Otherwise answer as requested.'
+  bridge: 'Check each link needed to answer. If a link is missing, search for the specific missing name, object or function. Output only LOOKUP: followed by a space and the search words on one line. If the evidence is sufficient, answer as requested.'
+final: 'No searches remain. Answer the original question now using the available excerpts.'
