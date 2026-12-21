@@ -1,0 +1,25 @@
+{
+  "signature": "1c028d4076658c56a2dce6a9d795934d774b7788d8c79b03ef6b45c75d14a59f",
+  "manifest": "783525ff21640bbbc79ffc5f53be8c34acdf6ac081e1f70e461170a9f0a8e7a5",
+  "pages": "b792f6942ddb6e101b1fdcefcdc4fcfc9b9fab1b12b21d7b3655aadcd9125794",
+  "embedder": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "answers": {
+    "synth:S1": 64,
+    "synth:S2_multikey": 64,
+    "synth:S2_multivalue": 128,
+    "babilong:qa1": 20,
+    "babilong:qa2": 20,
+    "babilong:qa3": 20,
+    "babilong:qa4": 20,
+    "babilong:qa5": 20,
+    "code:CR1": 48,
+    "code:CR2@a2": 1024
+  },
+  "readers": {
+    "glm4_9b_0414_q6kv8": "d7c01e7e623392ed5644b4e01de7a3dded77bf34fbcbf4fc70b076d69768d6a4",
+    "qwen3_8b_q6kv8": "20dd95e04eefde3dd1d310abc1d764a2afd70292340d47f127867e8e1a65d585"
+  },
+  "cap_gpu_hours": 48,
+  "n": 40,
+  "pilot_per_cell": 5
+}

@@ -1,0 +1,114 @@
+"""Reconcile E29 immutable inputs, outputs and the measured projection."""
+import sys, json, statistics as st
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from collections import Counter,defaultdict
+from d6b_inputs import *
+from pcm.readers.readiness import sha,check
+from pcm.runlog import JsonlLog, atomic_write_json
+
+
+def read(p):return json.loads(p.read_bytes())
+
+
+def reference():
+    from d6a_controls import validate_saved
+    p=HOME/'manifest.json'
+    rows=read(p)['rows']
+    j=JsonlLog(HOME/'runs.jsonl')
+    a=list(j.rows())
+    check(not j.bad_lines,'reference journal')
+    for key in KEYS:
+        check(len(validate_saved(a,rows,key,sha(p),sha(ROOT/'configs/d6a_readiness.yaml'),True))==1200,'reference')
+    return [x for x in a if x.get('arm')=='native' and x['reader'] in KEYS]
+
+
+def freeze():
+    path=OUT/'manifest.json'
+    m=read(path)
+    check(m['config']==sha(F) and m['generator']==sha(ROOT/'scripts/d6b_inputs.py') and m['builder']==sha(ROOT/'scripts/d6b_build.py'),'builder drift')
+    check(m['reference']==sha(HOME/'runs.jsonl') and m['reference_panel']==sha(HOME/'manifest.json'),'E28 drift')
+    check(not m['gaps'] and len(reference())==800,'incomplete references')
+    for k in KEYS:check(m['artifacts'][k]==sha(HOME/(k+'.json')),'artifact drift')
+    pages=read(OUT/'pages.json')
+    check(set(pages)=={x['id'] for x in m['rows']},'page coverage')
+    for x in m['rows']:
+        check(pages[x['id']]['source']==x['source'],'page identity')
+        x['pages']=pages[x['id']]['pages']
+    rows=sorted(m['rows'],key=lambda x:(x['k'],x['ordinal'],TASKS.index(x['task'])))
+    check(len(rows)==len({x['id'] for x in rows})==2000,'IDs')
+    lengths=[]
+    for k in LENS:
+        for task in TASKS:
+            a=[x for x in rows if x['task']==task and x['k']==k]
+            check([x['ordinal'] for x in a]==list(range(40)),'stratum')
+            if not task.startswith('babilong'):
+                check(Counter(x['depth'] for x in a)=={i:4 for i in range(10)},'depth')
+                for x in a:
+                    n=min(x['readers'][reader]['tokens'] for reader in KEYS)
+                    check((1 if k==256 else .95)*k*1024<=n<=k*1024,'generated length')
+            for key in KEYS:
+                ns=[x['readers'][key]['tokens'] for x in a]
+                lengths.append(dict(k=k,task=task,key=key,low=min(ns),median=st.median(ns),high=max(ns),pilot_depth=[x['depth'] for x in a[:5]]))
+            if task=='code:CR1':
+                b=[x for x in rows if x['task']=='code:CR2@a2' and x['k']==k]
+                for x,y in zip(a,b):
+                    check(all(x[v]==y[v] for v in ['document','source','order','index']),'code pairing')
+    for x in rows:
+        check(x['pilot']==(x['ordinal']<5) and sorted(x['order'])==sorted(methods(x['k'])),'schedule')
+        if x['k']<=32:check(all(0<v['formatted_reserve']<32768 for v in x['readers'].values()),'fit')
+        check(sha(CACHE/(digest(x['id'])+'.json'))==x['file'],'input drift')
+    atomic_write_json(OUT/'lengths.json',lengths)
+    paths=['scripts/d6b_pages.py','scripts/d6b_adapter.py','scripts/run_d6b.py','scripts/d6b_check.py','scripts/d6a_inputs.py','configs/pcm_text_8b.yaml','configs/d6a_readiness.yaml','configs/d6b_transfer.yaml']
+    import subprocess
+    tree=subprocess.check_output(['git','ls-tree','HEAD','pcm'],text=True).strip()
+    sig=digest(sha(path)+sha(OUT/'pages.json')+tree+''.join(sha(ROOT/p) for p in paths))
+    return rows,sig
+
+
+def grid(rows):
+    return {key+'/'+arm+'/'+x['id']:(key,x,arm) for key in KEYS for x in rows for arm in x['order']}
+
+
+def reconcile(plan,sig,j):
+    ok={}
+    failed=set()
+    for r in j.rows():
+        uid=r['id']
+        check(uid in plan and r['signature']==sig and not r['git_dirty'],'unexpected or changed run '+uid)
+        key,x,arm=plan[uid]
+        check([r['reader'],r['example'],r['arm'],r['task'],r['k'],r['source'],r['pilot']]==[key,x['id'],arm,x['task'],x['k'],x['source'],x['pilot']],'pair drift')
+        check(r['document']==x['document'],'cluster drift')
+        check(uid not in ok,'duplicate success '+uid)
+        if r['status']=='ok':
+            check(r['prompt']==r['prefill'] and r['prompt']+x['reserve']<=32768 and r['new']<=x['reserve'],'token count')
+            check(0<=r['score']<=1 and r['ttft_s']>0 and r['wall']>0 and r['peak']>0 and len(r['hits'])==len(x['readers'][key]['spans']),'invalid measurements')
+            ok[uid]=r
+            failed.discard(uid)
+        else:failed.add(uid)
+    check(not j.bad_lines,'malformed journal line')
+    return ok,failed
+
+
+def forecast(plan,ok):
+    cells=defaultdict(list)
+    todo=Counter()
+    for uid,(key,x,arm) in plan.items():
+        c='/'.join([key,str(x['k']),x['task'],arm])
+        if x['pilot']:
+            check(uid in ok,'missing pilot '+uid)
+            cells[c].append(ok[uid])
+        if uid not in ok:todo[c]+=1
+    check(len(cells)==280 and all(len(v)==5 for v in cells.values()),'pilot coverage')
+    by={}
+    for c,a in cells.items():
+        v={f:st.mean(x[f] for x in a) for f in ('wall','index_s','cut_s','selection_s','prefill_s','decode_s','ttft_s','warm_s','prompt','new')}
+        v.update(peak=max(x['peak'] for x in a),empty=sum(not x['prediction'] for x in a),limit=sum(x['stop']=='limit' for x in a),warm_invalid=sum(not x['warm']['valid'] for x in a),depth=[x['depth'] for x in a],n=5,remaining=todo[c])
+        by[c]=v
+    h=sum(v['wall']*v['remaining'] for v in by.values())/3600
+    loads=list(JsonlLog(OUT/'loads.jsonl').rows())
+    load=sum(max([a['loading_s'] for a in loads if a['reader']==k],default=0) for k in KEYS)
+    report=dict(cells=by,remaining_hours=h,loading_s=load,forecast_hours=h+load/3600,peak=max(v['peak'] for v in by.values()))
+    if not (OUT/'pilot.json').exists():atomic_write_json(OUT/'pilot.json',report)
+    print('Forecast hours including reload',round(h+load/3600,2),'peak GiB',report['peak'])
+    return report

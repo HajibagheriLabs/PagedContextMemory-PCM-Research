@@ -1,0 +1,1502 @@
+[
+  {
+    "k": 16,
+    "task": "synth:S1",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 15573,
+    "median": 16301.5,
+    "high": 16348,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 16,
+    "task": "synth:S1",
+    "key": "qwen3_8b_q6kv8",
+    "low": 16351,
+    "median": 16352.0,
+    "high": 16352,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 16,
+    "task": "synth:S2_multikey",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 15708,
+    "median": 16293.0,
+    "high": 16340,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 16,
+    "task": "synth:S2_multikey",
+    "key": "qwen3_8b_q6kv8",
+    "low": 16350,
+    "median": 16352.0,
+    "high": 16352,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 16,
+    "task": "synth:S2_multivalue",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 15727,
+    "median": 16284.0,
+    "high": 16339,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 16,
+    "task": "synth:S2_multivalue",
+    "key": "qwen3_8b_q6kv8",
+    "low": 16350,
+    "median": 16352.0,
+    "high": 16352,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 16,
+    "task": "babilong:qa1",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 13903,
+    "median": 15291.0,
+    "high": 16082,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 16,
+    "task": "babilong:qa1",
+    "key": "qwen3_8b_q6kv8",
+    "low": 13909,
+    "median": 15325.0,
+    "high": 16452,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 16,
+    "task": "babilong:qa2",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 12170,
+    "median": 15402.0,
+    "high": 15688,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 16,
+    "task": "babilong:qa2",
+    "key": "qwen3_8b_q6kv8",
+    "low": 12173,
+    "median": 15474.0,
+    "high": 16792,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 16,
+    "task": "babilong:qa3",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 12922,
+    "median": 15474.0,
+    "high": 15601,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 16,
+    "task": "babilong:qa3",
+    "key": "qwen3_8b_q6kv8",
+    "low": 13134,
+    "median": 15492.5,
+    "high": 15717,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 16,
+    "task": "babilong:qa4",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 14278,
+    "median": 15425.0,
+    "high": 16112,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 16,
+    "task": "babilong:qa4",
+    "key": "qwen3_8b_q6kv8",
+    "low": 14456,
+    "median": 15476.5,
+    "high": 16442,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 16,
+    "task": "babilong:qa5",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 12565,
+    "median": 15325.5,
+    "high": 15588,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 16,
+    "task": "babilong:qa5",
+    "key": "qwen3_8b_q6kv8",
+    "low": 12808,
+    "median": 15422.0,
+    "high": 15781,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 16,
+    "task": "code:CR1",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 15877,
+    "median": 16171.5,
+    "high": 17150,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 16,
+    "task": "code:CR1",
+    "key": "qwen3_8b_q6kv8",
+    "low": 16221,
+    "median": 16286.5,
+    "high": 16342,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 16,
+    "task": "code:CR2@a2",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 15877,
+    "median": 16171.5,
+    "high": 17150,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 16,
+    "task": "code:CR2@a2",
+    "key": "qwen3_8b_q6kv8",
+    "low": 16221,
+    "median": 16286.5,
+    "high": 16342,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 32,
+    "task": "synth:S1",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 31240,
+    "median": 31928.5,
+    "high": 32047,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 32,
+    "task": "synth:S1",
+    "key": "qwen3_8b_q6kv8",
+    "low": 32061,
+    "median": 32062.5,
+    "high": 32063,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 32,
+    "task": "synth:S2_multikey",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 31285,
+    "median": 31971.0,
+    "high": 32037,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 32,
+    "task": "synth:S2_multikey",
+    "key": "qwen3_8b_q6kv8",
+    "low": 32060,
+    "median": 32063.0,
+    "high": 32063,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 32,
+    "task": "synth:S2_multivalue",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 31194,
+    "median": 31890.0,
+    "high": 32037,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 32,
+    "task": "synth:S2_multivalue",
+    "key": "qwen3_8b_q6kv8",
+    "low": 32062,
+    "median": 32063.0,
+    "high": 32063,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 32,
+    "task": "babilong:qa1",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 28109,
+    "median": 31072.0,
+    "high": 31550,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 32,
+    "task": "babilong:qa1",
+    "key": "qwen3_8b_q6kv8",
+    "low": 28260,
+    "median": 31126.0,
+    "high": 31917,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 32,
+    "task": "babilong:qa2",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 26979,
+    "median": 30865.5,
+    "high": 31781,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 32,
+    "task": "babilong:qa2",
+    "key": "qwen3_8b_q6kv8",
+    "low": 27151,
+    "median": 31064.5,
+    "high": 32233,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 32,
+    "task": "babilong:qa3",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 27791,
+    "median": 30959.5,
+    "high": 31425,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 32,
+    "task": "babilong:qa3",
+    "key": "qwen3_8b_q6kv8",
+    "low": 27801,
+    "median": 31147.5,
+    "high": 31905,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 32,
+    "task": "babilong:qa4",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 26800,
+    "median": 30853.0,
+    "high": 31395,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 32,
+    "task": "babilong:qa4",
+    "key": "qwen3_8b_q6kv8",
+    "low": 26815,
+    "median": 31169.0,
+    "high": 31738,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 32,
+    "task": "babilong:qa5",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 23647,
+    "median": 31012.0,
+    "high": 31454,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 32,
+    "task": "babilong:qa5",
+    "key": "qwen3_8b_q6kv8",
+    "low": 24866,
+    "median": 31176.0,
+    "high": 31714,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 32,
+    "task": "code:CR1",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 31130,
+    "median": 31239.0,
+    "high": 31448,
+    "pilot_depth": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "k": 32,
+    "task": "code:CR1",
+    "key": "qwen3_8b_q6kv8",
+    "low": 31346,
+    "median": 31438.5,
+    "high": 31518,
+    "pilot_depth": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "k": 32,
+    "task": "code:CR2@a2",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 31130,
+    "median": 31239.0,
+    "high": 31448,
+    "pilot_depth": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "k": 32,
+    "task": "code:CR2@a2",
+    "key": "qwen3_8b_q6kv8",
+    "low": 31346,
+    "median": 31438.5,
+    "high": 31518,
+    "pilot_depth": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "k": 64,
+    "task": "synth:S1",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 63397,
+    "median": 65062.0,
+    "high": 65378,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 64,
+    "task": "synth:S1",
+    "key": "qwen3_8b_q6kv8",
+    "low": 65402,
+    "median": 65404.0,
+    "high": 65405,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 64,
+    "task": "synth:S2_multikey",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 62822,
+    "median": 65011.5,
+    "high": 65369,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 64,
+    "task": "synth:S2_multikey",
+    "key": "qwen3_8b_q6kv8",
+    "low": 65402,
+    "median": 65404.0,
+    "high": 65405,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 64,
+    "task": "synth:S2_multivalue",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 64009,
+    "median": 65084.0,
+    "high": 65354,
+    "pilot_depth": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "k": 64,
+    "task": "synth:S2_multivalue",
+    "key": "qwen3_8b_q6kv8",
+    "low": 65401,
+    "median": 65404.0,
+    "high": 65405,
+    "pilot_depth": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "k": 64,
+    "task": "babilong:qa1",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 54768,
+    "median": 62084.5,
+    "high": 63338,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 64,
+    "task": "babilong:qa1",
+    "key": "qwen3_8b_q6kv8",
+    "low": 58653,
+    "median": 62587.0,
+    "high": 63650,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 64,
+    "task": "babilong:qa2",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 56341,
+    "median": 62322.0,
+    "high": 63440,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 64,
+    "task": "babilong:qa2",
+    "key": "qwen3_8b_q6kv8",
+    "low": 56423,
+    "median": 62567.5,
+    "high": 64236,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 64,
+    "task": "babilong:qa3",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 57594,
+    "median": 62032.0,
+    "high": 64056,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 64,
+    "task": "babilong:qa3",
+    "key": "qwen3_8b_q6kv8",
+    "low": 58072,
+    "median": 62389.5,
+    "high": 64923,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 64,
+    "task": "babilong:qa4",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 56130,
+    "median": 61891.5,
+    "high": 63306,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 64,
+    "task": "babilong:qa4",
+    "key": "qwen3_8b_q6kv8",
+    "low": 56824,
+    "median": 62532.5,
+    "high": 63647,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 64,
+    "task": "babilong:qa5",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 55612,
+    "median": 61644.5,
+    "high": 63183,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 64,
+    "task": "babilong:qa5",
+    "key": "qwen3_8b_q6kv8",
+    "low": 55877,
+    "median": 62148.0,
+    "high": 64141,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 64,
+    "task": "code:CR1",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 62865,
+    "median": 64500.5,
+    "high": 65500,
+    "pilot_depth": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "k": 64,
+    "task": "code:CR1",
+    "key": "qwen3_8b_q6kv8",
+    "low": 64911,
+    "median": 65134.5,
+    "high": 65364,
+    "pilot_depth": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "k": 64,
+    "task": "code:CR2@a2",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 62865,
+    "median": 64500.5,
+    "high": 65500,
+    "pilot_depth": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "k": 64,
+    "task": "code:CR2@a2",
+    "key": "qwen3_8b_q6kv8",
+    "low": 64911,
+    "median": 65134.5,
+    "high": 65364,
+    "pilot_depth": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "k": 128,
+    "task": "synth:S1",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 126470,
+    "median": 130164.5,
+    "high": 130706,
+    "pilot_depth": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "k": 128,
+    "task": "synth:S1",
+    "key": "qwen3_8b_q6kv8",
+    "low": 130805,
+    "median": 130808.0,
+    "high": 130810,
+    "pilot_depth": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "k": 128,
+    "task": "synth:S2_multikey",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 127476,
+    "median": 130207.5,
+    "high": 130718,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 128,
+    "task": "synth:S2_multikey",
+    "key": "qwen3_8b_q6kv8",
+    "low": 130805,
+    "median": 130808.0,
+    "high": 130810,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 128,
+    "task": "synth:S2_multivalue",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 126257,
+    "median": 130226.5,
+    "high": 130714,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 128,
+    "task": "synth:S2_multivalue",
+    "key": "qwen3_8b_q6kv8",
+    "low": 130805,
+    "median": 130808.0,
+    "high": 130810,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 128,
+    "task": "babilong:qa1",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 109384,
+    "median": 124673.5,
+    "high": 126344,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 128,
+    "task": "babilong:qa1",
+    "key": "qwen3_8b_q6kv8",
+    "low": 109748,
+    "median": 125185.0,
+    "high": 128345,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 128,
+    "task": "babilong:qa2",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 117772,
+    "median": 124271.5,
+    "high": 126445,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 128,
+    "task": "babilong:qa2",
+    "key": "qwen3_8b_q6kv8",
+    "low": 118015,
+    "median": 124919.5,
+    "high": 127887,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 128,
+    "task": "babilong:qa3",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 111920,
+    "median": 123771.5,
+    "high": 126350,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 128,
+    "task": "babilong:qa3",
+    "key": "qwen3_8b_q6kv8",
+    "low": 112166,
+    "median": 124822.5,
+    "high": 129531,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 128,
+    "task": "babilong:qa4",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 115986,
+    "median": 124430.5,
+    "high": 126507,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 128,
+    "task": "babilong:qa4",
+    "key": "qwen3_8b_q6kv8",
+    "low": 116448,
+    "median": 125107.0,
+    "high": 127920,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 128,
+    "task": "babilong:qa5",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 116620,
+    "median": 123939.5,
+    "high": 126369,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 128,
+    "task": "babilong:qa5",
+    "key": "qwen3_8b_q6kv8",
+    "low": 119594,
+    "median": 125112.0,
+    "high": 127030,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 128,
+    "task": "code:CR1",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 125691,
+    "median": 129173.0,
+    "high": 137812,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 128,
+    "task": "code:CR1",
+    "key": "qwen3_8b_q6kv8",
+    "low": 129786,
+    "median": 130433.0,
+    "high": 130713,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 128,
+    "task": "code:CR2@a2",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 125691,
+    "median": 129173.0,
+    "high": 137812,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 128,
+    "task": "code:CR2@a2",
+    "key": "qwen3_8b_q6kv8",
+    "low": 129786,
+    "median": 130433.0,
+    "high": 130713,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 256,
+    "task": "synth:S1",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 262144,
+    "median": 262144.0,
+    "high": 262144,
+    "pilot_depth": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "k": 256,
+    "task": "synth:S1",
+    "key": "qwen3_8b_q6kv8",
+    "low": 262384,
+    "median": 263926.0,
+    "high": 281366,
+    "pilot_depth": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "k": 256,
+    "task": "synth:S2_multikey",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 262144,
+    "median": 262144.0,
+    "high": 262144,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 256,
+    "task": "synth:S2_multikey",
+    "key": "qwen3_8b_q6kv8",
+    "low": 262447,
+    "median": 263678.0,
+    "high": 268369,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 256,
+    "task": "synth:S2_multivalue",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 262144,
+    "median": 262144.0,
+    "high": 262144,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 256,
+    "task": "synth:S2_multivalue",
+    "key": "qwen3_8b_q6kv8",
+    "low": 262718,
+    "median": 263762.5,
+    "high": 268545,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 256,
+    "task": "babilong:qa1",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 232446,
+    "median": 247792.5,
+    "high": 253991,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 256,
+    "task": "babilong:qa1",
+    "key": "qwen3_8b_q6kv8",
+    "low": 234974,
+    "median": 249819.5,
+    "high": 257017,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 256,
+    "task": "babilong:qa2",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 232872,
+    "median": 248702.5,
+    "high": 252664,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 256,
+    "task": "babilong:qa2",
+    "key": "qwen3_8b_q6kv8",
+    "low": 234103,
+    "median": 250448.0,
+    "high": 254249,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 256,
+    "task": "babilong:qa3",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 232562,
+    "median": 247848.5,
+    "high": 252756,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 256,
+    "task": "babilong:qa3",
+    "key": "qwen3_8b_q6kv8",
+    "low": 234977,
+    "median": 250153.0,
+    "high": 255904,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 256,
+    "task": "babilong:qa4",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 231472,
+    "median": 246386.0,
+    "high": 252844,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 256,
+    "task": "babilong:qa4",
+    "key": "qwen3_8b_q6kv8",
+    "low": 239232,
+    "median": 248166.0,
+    "high": 254496,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 256,
+    "task": "babilong:qa5",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 237981,
+    "median": 247904.5,
+    "high": 252426,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 256,
+    "task": "babilong:qa5",
+    "key": "qwen3_8b_q6kv8",
+    "low": 238332,
+    "median": 249932.0,
+    "high": 253350,
+    "pilot_depth": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "k": 256,
+    "task": "code:CR1",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 262144,
+    "median": 262144.0,
+    "high": 263068,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 256,
+    "task": "code:CR1",
+    "key": "qwen3_8b_q6kv8",
+    "low": 262144,
+    "median": 265642.5,
+    "high": 272835,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 256,
+    "task": "code:CR2@a2",
+    "key": "glm4_9b_0414_q6kv8",
+    "low": 262144,
+    "median": 262144.0,
+    "high": 263068,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "k": 256,
+    "task": "code:CR2@a2",
+    "key": "qwen3_8b_q6kv8",
+    "low": 262144,
+    "median": 265642.5,
+    "high": 272835,
+    "pilot_depth": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+]
