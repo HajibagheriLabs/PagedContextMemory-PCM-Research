@@ -1,0 +1,41 @@
+{
+  "glm4_9b_0414_q6kv8": {
+    "state": "controls incomplete",
+    "counts": {
+      "native": 50,
+      "empty": 50,
+      "oracle": 50
+    },
+    "tasks": {},
+    "families": {},
+    "risks": [],
+    "eligible": [],
+    "meets_four_including_code": null
+  },
+  "qwen3_8b_q6kv8": {
+    "state": "controls incomplete",
+    "counts": {
+      "native": 50,
+      "empty": 50,
+      "oracle": 50
+    },
+    "tasks": {},
+    "families": {},
+    "risks": [],
+    "eligible": [],
+    "meets_four_including_code": null
+  },
+  "gemma3_12b_it_q6kv8": {
+    "state": "controls incomplete",
+    "counts": {
+      "native": 50,
+      "empty": 50,
+      "oracle": 50
+    },
+    "tasks": {},
+    "families": {},
+    "risks": [],
+    "eligible": [],
+    "meets_four_including_code": null
+  }
+}

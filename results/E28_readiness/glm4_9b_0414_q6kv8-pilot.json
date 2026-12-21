@@ -1,0 +1,219 @@
+{
+  "cells": {
+    "synth:S1/native": {
+      "wall": 2.7439103399999794,
+      "prefill": 2.532288,
+      "decode": 0.0966586,
+      "peak": 9.2265625,
+      "throughput": 3240.33398468806
+    },
+    "synth:S1/empty": {
+      "wall": 0.5287165000000187,
+      "prefill": 0.036158,
+      "decode": 0.411305,
+      "peak": 9.2138671875,
+      "throughput": 1760.5633802816901
+    },
+    "synth:S1/oracle": {
+      "wall": 0.21310320000000046,
+      "prefill": 0.0430584,
+      "decode": 0.0856582,
+      "peak": 9.2255859375,
+      "throughput": 2104.4973888643513
+    },
+    "synth:S2_multikey/empty": {
+      "wall": 0.5031167800000048,
+      "prefill": 0.0370144,
+      "decode": 0.38829579999999997,
+      "peak": 9.21484375,
+      "throughput": 1824.817518248175
+    },
+    "synth:S2_multikey/oracle": {
+      "wall": 0.1974444799999901,
+      "prefill": 0.0384232,
+      "decode": 0.076986,
+      "peak": 9.21484375,
+      "throughput": 2259.9163571187364
+    },
+    "synth:S2_multikey/native": {
+      "wall": 2.7391553599999723,
+      "prefill": 2.5428242,
+      "decode": 0.091786,
+      "peak": 9.21484375,
+      "throughput": 3230.98273917946
+    },
+    "synth:S2_multivalue/native": {
+      "wall": 3.0820563599999558,
+      "prefill": 2.5517552,
+      "decode": 0.40999979999999997,
+      "peak": 9.2265625,
+      "throughput": 3211.707524037112
+    },
+    "synth:S2_multivalue/empty": {
+      "wall": 0.5531011599999829,
+      "prefill": 0.0361534,
+      "decode": 0.430416,
+      "peak": 9.21484375,
+      "throughput": 1952.1990127450708
+    },
+    "synth:S2_multivalue/oracle": {
+      "wall": 0.48453512000000953,
+      "prefill": 0.0580068,
+      "decode": 0.342746,
+      "peak": 9.2265625,
+      "throughput": 2795.1719756783737
+    },
+    "babilong:qa1/empty": {
+      "wall": 0.28733694000000015,
+      "prefill": 0.0640622,
+      "decode": 0.139821,
+      "peak": 9.2138671875,
+      "throughput": 2943.3750700803585
+    },
+    "babilong:qa1/oracle": {
+      "wall": 0.29566917999998166,
+      "prefill": 0.07373160000000001,
+      "decode": 0.1392456,
+      "peak": 9.21484375,
+      "throughput": 3232.084125231879
+    },
+    "babilong:qa1/native": {
+      "wall": 2.586761679999995,
+      "prefill": 2.3116912,
+      "decode": 0.16923480000000002,
+      "peak": 9.21484375,
+      "throughput": 3236.213153392618
+    },
+    "babilong:qa2/native": {
+      "wall": 2.64762867999998,
+      "prefill": 2.4008842,
+      "decode": 0.13070400000000001,
+      "peak": 9.2275390625,
+      "throughput": 3214.061737857989
+    },
+    "babilong:qa2/empty": {
+      "wall": 0.2567372000000205,
+      "prefill": 0.0696186,
+      "decode": 0.112828,
+      "peak": 9.2275390625,
+      "throughput": 3019.4698836364673
+    },
+    "babilong:qa2/oracle": {
+      "wall": 0.3189773800000012,
+      "prefill": 0.1174812,
+      "decode": 0.1141042,
+      "peak": 9.21484375,
+      "throughput": 3308.3207038036444
+    },
+    "babilong:qa3/native": {
+      "wall": 2.60109895999999,
+      "prefill": 2.3120704,
+      "decode": 0.1757718,
+      "peak": 9.236328125,
+      "throughput": 3255.0210804705753
+    },
+    "babilong:qa3/empty": {
+      "wall": 0.323859179999954,
+      "prefill": 0.086507,
+      "decode": 0.153467,
+      "peak": 9.2265625,
+      "throughput": 3203.134001613089
+    },
+    "babilong:qa3/oracle": {
+      "wall": 0.48700397999998585,
+      "prefill": 0.25318419999999997,
+      "decode": 0.1557268,
+      "peak": 9.236328125,
+      "throughput": 3488.0747252931537
+    },
+    "babilong:qa4/oracle": {
+      "wall": 0.20446639999998978,
+      "prefill": 0.063582,
+      "decode": 0.0481564,
+      "peak": 9.2802734375,
+      "throughput": 2657.3998364677022
+    },
+    "babilong:qa4/native": {
+      "wall": 2.515980460000003,
+      "prefill": 2.3546436,
+      "decode": 0.050278,
+      "peak": 9.2978515625,
+      "throughput": 3260.281056980441
+    },
+    "babilong:qa4/empty": {
+      "wall": 0.18203402000003735,
+      "prefill": 0.0576578,
+      "decode": 0.0375388,
+      "peak": 9.2890625,
+      "throughput": 2613.285945748184
+    },
+    "babilong:qa5/empty": {
+      "wall": 0.193343179999988,
+      "prefill": 0.0689112,
+      "decode": 0.0327912,
+      "peak": 9.296875,
+      "throughput": 3099.7147680307353
+    },
+    "babilong:qa5/oracle": {
+      "wall": 0.24603990000001658,
+      "prefill": 0.1303192,
+      "decode": 0.0376214,
+      "peak": 9.296875,
+      "throughput": 3304.888586151003
+    },
+    "babilong:qa5/native": {
+      "wall": 2.54611450000001,
+      "prefill": 2.3937901999999998,
+      "decode": 0.0406948,
+      "peak": 9.3056640625,
+      "throughput": 3240.656825102004
+    },
+    "code:CR1/native": {
+      "wall": 2.7290072399999987,
+      "prefill": 2.5331072,
+      "decode": 0.0846844,
+      "peak": 9.3056640625,
+      "throughput": 3247.611105512846
+    },
+    "code:CR1/empty": {
+      "wall": 0.6520400200000154,
+      "prefill": 0.0416868,
+      "decode": 0.5281494,
+      "peak": 9.2998046875,
+      "throughput": 2219.0387910451955
+    },
+    "code:CR1/oracle": {
+      "wall": 0.19600220000000945,
+      "prefill": 0.0432836,
+      "decode": 0.0711884,
+      "peak": 9.2998046875,
+      "throughput": 2584.1964829716158
+    },
+    "code:CR2@a2/native": {
+      "wall": 7.571641540000007,
+      "prefill": 2.5442566,
+      "decode": 4.9210432,
+      "peak": 9.330078125,
+      "throughput": 3241.4412346815284
+    },
+    "code:CR2@a2/empty": {
+      "wall": 1.0683724799999936,
+      "prefill": 0.0463334,
+      "decode": 0.9562733999999999,
+      "peak": 9.3056640625,
+      "throughput": 2287.3325345822896
+    },
+    "code:CR2@a2/oracle": {
+      "wall": 3.9532302200000005,
+      "prefill": 0.0570792,
+      "decode": 3.8263862,
+      "peak": 9.3056640625,
+      "throughput": 2723.748996054056
+    }
+  },
+  "remaining_hours": 0.4171658228888878,
+  "loading_s": 64.90492410000002,
+  "warmup_s": 0.13702979999999343,
+  "index_s": 0,
+  "prefix_reuse": false
+}

@@ -117,7 +117,8 @@ def build():
     doc=dict(rows=rows,excluded=excluded,counts=dict(seen),generator='6c853cd',
              selector=digest(json.dumps(C['selector'],sort_keys=True)))
     check(len({x['id'] for x in rows})==len(rows),'duplicate ID')
-    atomic_write_json(HOME/'candidates.json',doc)
+    if not all(seen[t]==C['n'] for t in C['tasks']):
+        atomic_write_json(CACHE/'candidates.json',doc)
     check(all(seen[t]==C['n'] for t in C['tasks']),str(seen))
     path=HOME/'manifest.json'
     if path.exists():

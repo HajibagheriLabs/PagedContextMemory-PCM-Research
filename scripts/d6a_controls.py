@@ -9,6 +9,33 @@ from pcm.runlog import atomic_write_json
 from d6a_inputs import CACHE, prompt
 
 
+def validate_saved(records, rows, key, panel, config, full):
+    expected={}
+    counts={t:0 for t in C['tasks']}
+    for x in rows:
+        t=x['task']
+        pilot=counts[t]<C['pilot']
+        counts[t]+=1
+        for arm in C['controls']:
+            expected[key+'/'+arm+'/'+x['id']]=(x,arm,pilot)
+    seen=set()
+    for y in records:
+        if y.get('reader')!=key or 'arm' not in y or y['status']!='ok':
+            continue
+        uid=y['id']
+        check(uid in expected and uid not in seen,'unknown or duplicate answer '+uid)
+        x,arm,pilot=expected[uid]
+        check(not y['git_dirty'] and y['config']==config and y['panel']==panel
+              and y['example_id']==x['id'] and y['document']==x['document']
+              and y['task']==x['task'] and y['arm']==arm and y['pilot']==pilot
+              and [y['prompt'],y['prompt_hash']]==x['readers'][key]['prompts'][arm]
+              and y['timings']['prompt_n']==y['prompt'],'incompatible saved answer '+uid)
+        seen.add(uid)
+    if full:
+        check(all(uid in seen for uid,(_,_,pilot) in expected.items() if pilot),'incomplete pilot '+key)
+    return seen
+
+
 def schedule(rows):
     arms=C['controls']
     rng=random.Random(C['order_seed'])
@@ -69,8 +96,12 @@ def evaluate(key,r,s,tok,save,prior,stage):
                               throughput=statistics.median(y['timings']['prompt_per_second'] for y in ys))
                        for k,ys in costs.items()}
             hours=sum(v['wall'] for v in estimates.values())*(C['n']-C['pilot'])/3600
-            atomic_write_json(HOME/(key+'-pilot.json'),dict(cells=estimates,remaining_hours=hours,
-                              loading_s=s.ready_s,warmup_s=warm['seconds'],index_s=0,prefix_reuse=False))
+            dest=HOME/(key+'-pilot.json')
+            if not dest.exists():
+                atomic_write_json(dest,dict(cells=estimates,remaining_hours=hours,
+                                  loading_s=s.ready_s,warmup_s=warm['seconds'],index_s=0,prefix_reuse=False))
+            else:
+                check(json.loads(dest.read_text())['cells']==estimates,'changed pilot estimates')
             print(key,'remaining row hours',round(hours,3),'peak GiB',max(v['peak'] for v in estimates.values()))
             if stage=='pilot':
                 return

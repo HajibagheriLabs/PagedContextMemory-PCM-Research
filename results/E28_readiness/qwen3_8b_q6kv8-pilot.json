@@ -1,0 +1,219 @@
+{
+  "cells": {
+    "synth:S1/native": {
+      "wall": 2.547081460000004,
+      "prefill": 2.3352198,
+      "decode": 0.0993246,
+      "peak": 9.6337890625,
+      "throughput": 3520.2868799121334
+    },
+    "synth:S1/empty": {
+      "wall": 0.2594757600000094,
+      "prefill": 0.0340532,
+      "decode": 0.1430484,
+      "peak": 9.6337890625,
+      "throughput": 2143.2021250905577
+    },
+    "synth:S1/oracle": {
+      "wall": 0.19174370000000635,
+      "prefill": 0.0362112,
+      "decode": 0.0810188,
+      "peak": 9.6337890625,
+      "throughput": 2593.0319163609283
+    },
+    "synth:S2_multikey/empty": {
+      "wall": 0.31968716000001224,
+      "prefill": 0.0325586,
+      "decode": 0.2028994,
+      "peak": 9.6337890625,
+      "throughput": 2310.749607172567
+    },
+    "synth:S2_multikey/oracle": {
+      "wall": 0.20264409999999772,
+      "prefill": 0.034964,
+      "decode": 0.0811716,
+      "peak": 9.58984375,
+      "throughput": 2768.3699013400087
+    },
+    "synth:S2_multikey/native": {
+      "wall": 2.5331356400000233,
+      "prefill": 2.3242216,
+      "decode": 0.10005399999999999,
+      "peak": 9.6337890625,
+      "throughput": 3567.2199632903153
+    },
+    "synth:S2_multivalue/native": {
+      "wall": 2.8557763800000204,
+      "prefill": 2.3153782,
+      "decode": 0.42005800000000004,
+      "peak": 9.62109375,
+      "throughput": 3571.6943546893685
+    },
+    "synth:S2_multivalue/empty": {
+      "wall": 0.23075900000001184,
+      "prefill": 0.0350886,
+      "decode": 0.12477560000000001,
+      "peak": 9.62109375,
+      "throughput": 2239.0880804908543
+    },
+    "synth:S2_multivalue/oracle": {
+      "wall": 0.48758197999998176,
+      "prefill": 0.0557486,
+      "decode": 0.3431354,
+      "peak": 9.62109375,
+      "throughput": 3159.7528684907325
+    },
+    "babilong:qa1/empty": {
+      "wall": 0.24691634000000703,
+      "prefill": 0.0620652,
+      "decode": 0.102923,
+      "peak": 9.541015625,
+      "throughput": 3171.2131508267803
+    },
+    "babilong:qa1/oracle": {
+      "wall": 0.2591220399999884,
+      "prefill": 0.0685988,
+      "decode": 0.1061696,
+      "peak": 9.541015625,
+      "throughput": 3461.054968736225
+    },
+    "babilong:qa1/native": {
+      "wall": 2.3183475199999974,
+      "prefill": 2.0871504,
+      "decode": 0.1226032,
+      "peak": 9.541015625,
+      "throughput": 3604.59589468044
+    },
+    "babilong:qa2/native": {
+      "wall": 2.413432220000027,
+      "prefill": 2.1934912000000004,
+      "decode": 0.09691620000000001,
+      "peak": 9.541015625,
+      "throughput": 3585.154382256295
+    },
+    "babilong:qa2/empty": {
+      "wall": 0.2336039000000028,
+      "prefill": 0.0684574,
+      "decode": 0.08306960000000001,
+      "peak": 9.541015625,
+      "throughput": 3386.5281128224156
+    },
+    "babilong:qa2/oracle": {
+      "wall": 0.2676963400000204,
+      "prefill": 0.10592700000000001,
+      "decode": 0.0816158,
+      "peak": 9.541015625,
+      "throughput": 3720.010599482256
+    },
+    "babilong:qa3/native": {
+      "wall": 2.3988234000000146,
+      "prefill": 2.154425,
+      "decode": 0.1370664,
+      "peak": 9.630859375,
+      "throughput": 3577.0680486381702
+    },
+    "babilong:qa3/empty": {
+      "wall": 0.2841321199999811,
+      "prefill": 0.0790572,
+      "decode": 0.1164402,
+      "peak": 9.630859375,
+      "throughput": 3580.2670753614816
+    },
+    "babilong:qa3/oracle": {
+      "wall": 0.43458943999999067,
+      "prefill": 0.2305592,
+      "decode": 0.1180858,
+      "peak": 9.630859375,
+      "throughput": 3823.7266664182725
+    },
+    "babilong:qa4/oracle": {
+      "wall": 0.17037439999999152,
+      "prefill": 0.055418999999999996,
+      "decode": 0.0295088,
+      "peak": 9.6259765625,
+      "throughput": 3187.8860330743178
+    },
+    "babilong:qa4/native": {
+      "wall": 2.317836699999975,
+      "prefill": 2.1613318,
+      "decode": 0.03306,
+      "peak": 9.6669921875,
+      "throughput": 3566.549780300933
+    },
+    "babilong:qa4/empty": {
+      "wall": 0.16028089999999792,
+      "prefill": 0.052195,
+      "decode": 0.0231362,
+      "peak": 9.6337890625,
+      "throughput": 3091.951080213483
+    },
+    "babilong:qa5/empty": {
+      "wall": 0.165623600000049,
+      "prefill": 0.0636092,
+      "decode": 0.0145388,
+      "peak": 9.5986328125,
+      "throughput": 3468.1899500957284
+    },
+    "babilong:qa5/oracle": {
+      "wall": 0.21358315999998467,
+      "prefill": 0.11982699999999999,
+      "decode": 0.0175698,
+      "peak": 9.5986328125,
+      "throughput": 3678.6231123581856
+    },
+    "babilong:qa5/native": {
+      "wall": 2.327390960000025,
+      "prefill": 2.1931004,
+      "decode": 0.0200674,
+      "peak": 9.6435546875,
+      "throughput": 3580.0418769536245
+    },
+    "code:CR1/native": {
+      "wall": 2.5201520200000234,
+      "prefill": 2.324673,
+      "decode": 0.083556,
+      "peak": 9.630859375,
+      "throughput": 3548.8753196597254
+    },
+    "code:CR1/empty": {
+      "wall": 0.28719037999999275,
+      "prefill": 0.037107,
+      "decode": 0.1718308,
+      "peak": 9.5986328125,
+      "throughput": 2526.8313014483692
+    },
+    "code:CR1/oracle": {
+      "wall": 0.19708333999997193,
+      "prefill": 0.0443018,
+      "decode": 0.0755672,
+      "peak": 9.6220703125,
+      "throughput": 2739.797515916919
+    },
+    "code:CR2@a2/native": {
+      "wall": 6.527255360000003,
+      "prefill": 2.3334916,
+      "decode": 4.0785354,
+      "peak": 9.6435546875,
+      "throughput": 3534.065512182414
+    },
+    "code:CR2@a2/empty": {
+      "wall": 0.6698015400000031,
+      "prefill": 0.0418042,
+      "decode": 0.5556101999999999,
+      "peak": 9.548828125,
+      "throughput": 2739.2808227128166
+    },
+    "code:CR2@a2/oracle": {
+      "wall": 2.0231992799999716,
+      "prefill": 0.0562034,
+      "decode": 1.8988822,
+      "peak": 9.548828125,
+      "throughput": 3066.371520847698
+    }
+  },
+  "remaining_hours": 0.3506253346944452,
+  "loading_s": 80.31734469999992,
+  "warmup_s": 0.15820259999998143,
+  "index_s": 0,
+  "prefix_reuse": false
+}

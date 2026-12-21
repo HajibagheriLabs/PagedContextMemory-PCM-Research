@@ -33,6 +33,17 @@ def main(args):
                       device=torch.cuda.get_device_name(),power=subprocess.check_output(['nvidia-smi',
                       '--query-gpu=driver_version,power.limit,memory.total','--format=csv'],text=True).strip()))
     journal=JsonlLog(HOME/'runs.jsonl')
+    if args.stage=='full':
+        from d6a_controls import validate_saved
+        path=HOME/'manifest.json'
+        records=list(journal.rows())
+        for key,r in C['readers'].items():
+            if args.reader and key!=args.reader:
+                continue
+            validate_saved(records,read(path)['rows'],key,sha(path),sha(ROOT/'configs/d6a_readiness.yaml'),True)
+            probes={x['id'] for x in records if x['status']=='ok' and x['reader']==key}
+            check(key+'/fixtures' in probes and all(key+'/capacity/'+str(n) in probes
+                  for n in C['capacity'] if n<=r['native']),'missing probe '+key)
     capfile=HOME/'clock.json'
     spent=read(capfile)['charged_s'] if capfile.exists() else 0
     start=time.monotonic()

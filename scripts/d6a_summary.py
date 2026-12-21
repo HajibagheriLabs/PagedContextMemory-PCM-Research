@@ -23,6 +23,9 @@ def summarize():
     expected=len(C['tasks'])*C['n']
     check(len(rows)==len({x['id'] for x in rows})==expected,'manifest size')
     log=list(JsonlLog(HOME/'runs.jsonl').rows())
+    from d6a_controls import validate_saved
+    for key in C['readers']:
+        validate_saved(log,rows,key,sha(HOME/'manifest.json'),sha(ROOT/'configs/d6a_readiness.yaml'),False)
     good={r['id']:r for r in log if r['status']=='ok'}
     tc,cc=load_task_config(),Q.load_code_config()
     panel=sha(HOME/'manifest.json')
@@ -31,7 +34,7 @@ def summarize():
     lines=['# D6a · Reader readiness','',
            'E28 checks technical compatibility and controls. No transfer or native-window effect is estimated here.', '',
            f"D-078 fixes {expected} questions and {len(m['excluded'])} excluded candidates. Each reader has "
-           f"{expected*3} planned answers across three arms. Active time charged is {clock['charged_s']/3600:.3f} of 12 hours.", '',
+           f"{expected*3} planned answers across three arms. Time charged including the 300-second interruption reserve is {clock['charged_s']/3600:.3f} of 12 hours.", '',
            'Synthetic and injected documents use seed 3 and four examples per depth decile per task. '
            'All 200 BABILong questions were exposed previously. The 8K label denotes the source grid. '
            'Formatted input and answer room must fit the reader. The tight control keeps the annotated spans '
@@ -43,6 +46,11 @@ def summarize():
            '## Input and capacity checks','',
            'Prompt plus reserve is tested at each step. Evidence survival checks serialization. Recall on the fixture '
            'is recorded separately. Each layout file stores the native template, token IDs, offload and cache allocation.', '']
+    if sum('arm' in x for x in log)<expected*3*len(C['readers']):
+        lines[0]+=' (interim)'
+        lines[2:2]=['The control panel is incomplete. No reader has final clearance from this report.', '']
+    blanks=Counter((x['reader'],x['arm']) for x in log if 'arm' in x and not x['prediction'])
+    lines.extend([f"Recorded {sum(blanks.values())} empty predictions. These count as observed responses.", ''])
     valid=set()
     contrasts=[]
     for key,r in C['readers'].items():
@@ -62,6 +70,31 @@ def summarize():
                       '|---|---:|---:|---:|---:|---:|---|'])
         for z in measured:
             lines.append(f"| {z['capacity']} | {z['prompt']} | {z['new']} | {z['seconds']:.2f} | {z['timings']['prompt_per_second']:.1f} | {z['memory']['peak_device_used_gib']} | {z['recalled']} |")
+        lines.extend(['','| 8K source grid | Source tokens, min / median / max | Formatted native + answer, min / median / max | UTF-8 bytes, min / median / max |',
+                      '|---|---:|---:|---:|'])
+        def spread(v):
+            return f'{min(v)} / {median(v):g} / {max(v)}'
+        for task in C['tasks']:
+            part=[x for x in rows if x['task']==task]
+            a=spread([x['readers'][key]['tokens'] for x in part])
+            b=spread([x['readers'][key]['prompts']['native'][0]+x['reserve'] for x in part])
+            c=spread([x['bytes'] for x in part])
+            lines.append(f'| {task} | {a} | {b} | {c} |')
+        pilot_path=HOME/(key+'-pilot.json')
+        if pilot_path.exists():
+            proj=load(pilot_path)
+            cells=proj['cells']
+            rates=[v['throughput'] for name,v in cells.items() if name.endswith('/native')]
+            lines.extend(['',f"Pilot projection for 35 additional IDs per cell across {len(cells)} cells "
+                f"was {proj['remaining_hours']:.3f} hours excluding reload and summary. "
+                f"Pilot peak {max(v['peak'] for v in cells.values()):.2f} GiB. "
+                f"Median native cell prefill {median(rates):.0f} tokens/s."])
+        layout=HOME/(key+'-layout.json')
+        if layout.exists():
+            lines.extend(['','Observed server configuration',''])
+            for line in load(layout)['log']:
+                if 'K (' in line or 'offloaded ' in line:
+                    lines.append('- `'+line.split(' I ')[-1]+'`')
         lines.extend(['','| Task | N per arm | Native | Empty | Tight | Floor | Diagnostic |',
                       '|---|---|---:|---:|---:|---:|---|'])
         for task in C['tasks']:
@@ -105,11 +138,16 @@ def summarize():
             lines.extend(['','D-027 family means and reach reference eligibility',''])
             for f,v in families.items():
                 lines.append(f"- {f} {v['accuracy']:.1%} against {v['threshold']:.1%}. G6 family pass {v['g6']}. Reference eligible {v['reference']}.")
+        eligible=sorted(f for f,v in families.items() if v['g6'])
+        gate=(len(eligible)>=4 and {'CR1','CR2'}<=set(eligible)) if complete else None
+        if complete:
+            lines.extend(['',f"At least four families including CR1 and CR2 pass: {gate}. "
+                          f"Eligible families {', '.join(eligible) or 'none'}. All fixed cells retained."])
         risks=[t for t,z in taskstats.items() if any(f!='below floor' for f in z['flags'])]
         state='probe incomplete' if not usable else 'controls incomplete' if not complete else 'control review' if risks else 'checked'
-        result[key]=dict(state=state,counts=dict(counts),tasks=taskstats,families=families,risks=risks)
+        result[key]=dict(state=state,counts=dict(counts),tasks=taskstats,families=families,risks=risks,eligible=eligible,meets_four_including_code=gate)
         contrasts.append(f"| {short} | {state} | {sum(counts.values())}/1200 | " +
-                         ('E30 within-reader full and P-T only' if short=='gemma3' else 'E29 within-reader P-T and tail only')+' |')
+                         ('E30 within-reader full and P-T only' if short=='gemma3' else 'E29 within-reader native, P-T, tail and evidence diagnostics')+' |')
         lines.append('')
     check(sum('arm' in x for x in log)==len(valid),'duplicate or unexpected scores')
     lines.extend(['## Permitted contrasts','', '| Reader | Status | Rows | Scope after clearance |','|---|---|---:|---|',*contrasts,'',
@@ -117,7 +155,7 @@ def summarize():
         'A failed family floor excludes it from G6-eligible summaries. An ineligible S1 or S2 reference prevents the corresponding H15 reach condition. '
         'All nine Gemma tasks remain mandatory regardless of floor. D-079 and D-080 specify distinct future comparisons. No cross-reader accuracy contrast is authorized here.', '',
         '## Reproduction', '', 'From the repository root in the project environment, run the following in order. '
-        'The pilot is included in the full panel. The full run requires a reviewed time projection.', '', '~~~powershell',
+        'The pilot counts toward the full panel. The forecast for the remaining 3,150 answers is 1.31 hours of row time. Allow 1.5 to 2 hours with loading, validation and variation in answer lengths.', '', '~~~powershell',
         'python -m pytest tests/test_d6a.py --no-gpu', 'python scripts/d6a_inputs.py',
         'python scripts/run_d6a.py --stage probe','python scripts/run_d6a.py --stage pilot',
         'python scripts/run_d6a.py --stage full','python scripts/d6a_summary.py','~~~'])
@@ -125,6 +163,20 @@ def summarize():
     lines.extend(['','## Audit','',f'{len(incidents)} incident records retained in runs.jsonl. No incident counts as an answer.'])
     for x in incidents:
         lines.append(f"- {x['reader']} at {x['git_commit'][:7]} — {x['error'][:90]}")
+    lines.extend(['', 'D-081 corrected the parser for the served sequence length. D-082 repeated the GLM fixture '
+        'and left one decode position unused in the GLM and Qwen maximum probes. Both retained 32 reserved positions. '
+        'Qwen accepts NFC-equivalent text on the normalization test and requires NFC on scored inputs.', '',
+        'The Gemma warm outputs matched cold outputs, but changed requests showed no reuse. Only the exact repeat '
+        'reused tokens. All reported scores use a cold prompt. The distant word probe tests serialization and '
+        'reports retrieval separately. A wrong word does not imply truncation.'])
+    lines.extend(['','The Windows host restarted after 100 GLM pilot answers and 150 Gemma answers. '
+                  'The journal retained each completed answer. The clock carried its five-minute reserve forward. '
+                  'The GLM fixture was repeated once following the boundary incident. Only scored answers enter the controls.', '',
+                  'At the 8K probe, Qwen prefilled 3,554 tokens/s versus approximately 4,290 in the earlier '
+                  'setup benchmark. The weight and KV formats and inputs differ. GLM and Gemma have no matching '
+                  'historical baseline. These numbers are equipment checks only. Pilot cell files split cold prefill '
+                  'and decoding, with zero indexing and no warm reuse in controls. Wall time comes from non-streaming '
+                  'responses. First-token latency was not measured independently.'])
     atomic_write_json(HOME/'summary.json',result)
     atomic_write_text(ROOT/'reports/D6a_readiness.md','\n'.join(lines)+'\n')
     for k,v in result.items(): print(k,v['state'],v['counts'])
