@@ -134,7 +134,14 @@ def completion(s,tok,r,ids,limit,reuse=False):
     check(final['tokens_evaluated']==len(ids) and (reuse or m['prompt_n']==len(ids)),'input loss or cold cache hit')
     check(final['tokens_predicted']==len(generated)<=limit,'token stream count')
     boundary=bool(final['truncated'])
-    check(not boundary or (len(ids)+len(generated)==r['native'] and len(generated)==limit and final['stop_type']=='limit'),'unexpected truncation')
+    if boundary:
+        # b11681 checks capacity before it reports a final EOS (D-087).
+        at_end=len(ids)+len(generated)==r['native'] and len(generated)==limit
+        eos=(final['stop_type']=='eos' and generated[-1] in r['stops']
+             and not any(v in r['stops'] for v in generated[:-1]))
+        check(at_end and (final['stop_type']=='limit' or eos),
+              f"unexpected truncation prompt={len(ids)} generated={len(generated)}/{limit} "
+              f"stop={final['stop_type']} last={generated[-1]} reuse={reuse}")
     end=next((i for i,v in enumerate(generated) if v in r['stops']),len(generated))
     return dict(prediction=tok.decode(generated[:end],skip_special_tokens=True).strip(),new=len(generated),stop=final['stop_type'],
                 boundary=boundary,prompt=len(ids),prefill=m['prompt_n'],cache_hit=len(ids)-m['prompt_n'],ttft_s=first,

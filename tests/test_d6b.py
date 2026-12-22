@@ -115,18 +115,18 @@ def test_e29_oversized_gold(key):
     print(key,v['source_tokens'],v['margin'],len(ids))
 
 
-def test_d086_prefix(tmp_path,monkeypatch):
+def test_d086_d087_prefix(tmp_path,monkeypatch):
     import d6b_check as B
     plan=B.grid(json.loads((OUT/'manifest.json').read_bytes())['rows'])
     sig=json.loads((OUT/'freeze.json').read_bytes())['signature']
     with (OUT/'runs.jsonl').open('rb') as f:
-        block=b''.join(f.readline() for _ in range(643))
+        block=b''.join(f.readline() for _ in range(3970))
     monkeypatch.setattr(B,'OUT',tmp_path)
     (tmp_path/'freeze.json').write_text(json.dumps(dict(signature=sig)))
     p=tmp_path/'runs.jsonl'
     p.write_bytes(block)
     log=B.JsonlLog(p)
-    assert len(B.reconcile(plan,sig,log)[0])==642
+    assert len(B.reconcile(plan,sig,log)[0])==3968
     last=json.loads(block.splitlines()[-1])
     log.append(last)
     with pytest.raises(ValueError,match='changed run'):B.reconcile(plan,sig,log)
@@ -135,3 +135,27 @@ def test_d086_prefix(tmp_path,monkeypatch):
     assert B.reconcile(plan,sig,log)[1]=={last['id']}
     p.write_bytes(b' '+block)
     with pytest.raises(ValueError,match='prefix drift'):B.reconcile(plan,sig,log)
+
+
+@pytest.mark.parametrize('stop,tokens,n,seen,count,valid',[
+    ('eos',[4,9],6,6,2,True), ('limit',[4,5],6,6,2,True),
+    ('eos',[4,5],6,6,2,False), ('eos',[9,9],6,6,2,False),
+    ('eos',[9],6,6,1,False), ('eos',[4,9],5,5,2,False),
+    ('eos',[4,9],6,5,2,False), ('eos',[4,9],6,6,1,False),
+    ('word',[4,9],6,6,2,False), ('limit',[4],6,6,1,False)])
+def test_d087_boundary(monkeypatch,stop,tokens,n,seen,count,valid):
+    import io
+    from types import SimpleNamespace
+    final=dict(tokens=tokens,stop=True,stop_type=stop,truncated=True,
+               tokens_evaluated=seen,tokens_predicted=count,
+               timings=dict(prompt_n=n,prompt_ms=1,predicted_ms=1))
+    monkeypatch.setattr(A.urllib.request,'urlopen',lambda *a,**kw:io.BytesIO(b'data: '+json.dumps(final).encode()))
+    s=SimpleNamespace(url=lambda p:'http://localhost'+p,request_timeout=1)
+    tok=SimpleNamespace(decode=lambda ids,**kw:str(ids))
+    def run():return A.completion(s,tok,dict(native=8,stops=[9]),[1]*n,2)
+    if valid:
+        result=run()
+        assert result['boundary'] and result['stop']==stop
+        if stop=='eos':assert result['prediction']=='[4]'
+    else:
+        with pytest.raises(ValueError):run()
