@@ -115,18 +115,18 @@ def test_e29_oversized_gold(key):
     print(key,v['source_tokens'],v['margin'],len(ids))
 
 
-def test_d086_d087_prefix(tmp_path,monkeypatch):
+def test_d086_d087_d088_prefix(tmp_path,monkeypatch):
     import d6b_check as B
     plan=B.grid(json.loads((OUT/'manifest.json').read_bytes())['rows'])
     sig=json.loads((OUT/'freeze.json').read_bytes())['signature']
     with (OUT/'runs.jsonl').open('rb') as f:
-        block=b''.join(f.readline() for _ in range(3970))
+        block=b''.join(f.readline() for _ in range(9501))
     monkeypatch.setattr(B,'OUT',tmp_path)
     (tmp_path/'freeze.json').write_text(json.dumps(dict(signature=sig)))
     p=tmp_path/'runs.jsonl'
     p.write_bytes(block)
     log=B.JsonlLog(p)
-    assert len(B.reconcile(plan,sig,log)[0])==3968
+    assert len(B.reconcile(plan,sig,log)[0])==9498
     last=json.loads(block.splitlines()[-1])
     log.append(last)
     with pytest.raises(ValueError,match='changed run'):B.reconcile(plan,sig,log)
@@ -159,3 +159,28 @@ def test_d087_boundary(monkeypatch,stop,tokens,n,seen,count,valid):
         if stop=='eos':assert result['prediction']=='[4]'
     else:
         with pytest.raises(ValueError):run()
+
+
+@pytest.mark.parametrize('reuse,changed,discard',[
+    (True,{},True),(False,{},False),(True,{'truncated':True},False),
+    (True,{'tokens_evaluated':5},False),(True,{'tokens_predicted':5},False),
+    (True,{'tokens':[2,4]},False),(True,{'stop_type':'limit'},False),
+    (True,{'tokens':[9,9]},False),(True,{'cache_n':4},False),
+    (True,{'predicted_n':2},False)])
+def test_d088_short_stream(monkeypatch,reuse,changed,discard):
+    import io
+    from types import SimpleNamespace
+    timing=dict(predicted_n=3,prompt_n=1 if reuse else 6,cache_n=5 if reuse else 0)
+    event=dict(tokens=[4,9],stop=True,stop_type='eos',truncated=False,
+               tokens_evaluated=6,tokens_predicted=3,timings=timing)
+    for key,value in changed.items():
+        (timing if key in timing else event)[key]=value
+    monkeypatch.setattr(A.urllib.request,'urlopen',lambda *a,**kw:io.BytesIO(b'data: '+json.dumps(event).encode()))
+    server=SimpleNamespace(url=lambda p:'http://localhost'+p,request_timeout=1)
+    with pytest.raises(ValueError) as err:
+        A.completion(server,None,dict(native=16,stops=[9]),[1]*6,4,reuse)
+    assert isinstance(err.value,A.ShortWarmStream)==discard
+    if discard:
+        rec=err.value.args[0]
+        assert not rec['valid'] and rec['received']==2 and rec['predicted']==3
+        assert 'prediction' not in rec and 'output_hash' not in rec

@@ -76,6 +76,7 @@ def reconcile(plan,sig,j):
     # D-086: preserve provenance of the closed pre-amendment prefix only.
     prior='1c028d4076658c56a2dce6a9d795934d774b7788d8c79b03ef6b45c75d14a59f'
     prior86='6554670336cc4a249d0f8ba273e14005d75d38529bd561256574caf0776f9e78'
+    prior87='c6d2182cbaf6db7427f79c04d06f447f4b00b7610f8b3e8cf1fbdc1b49d1e28b'
     prefix=0
     if j.path==OUT/'runs.jsonl':
         import hashlib
@@ -83,12 +84,14 @@ def reconcile(plan,sig,j):
         with j.path.open('rb') as stream:
             block=b''.join(stream.readline() for _ in range(643))
             checkpoint=block+b''.join(stream.readline() for _ in range(3970-643))
+            before88=checkpoint+b''.join(stream.readline() for _ in range(9501-3970))
         check(hashlib.sha256(block).hexdigest()=='4db827afa0c0fceec9e772ca74b380c2d8b9b1776928a2dafec74115715c4c9f','E29 prefix drift')
         check(hashlib.sha256(checkpoint).hexdigest()=='13974100e5e38c29a6abfaa1f218fc062e47059d931764748f88df2746f3cc8f','E29 prefix drift')
-        prefix=3970
+        check(hashlib.sha256(before88).hexdigest()=='d7520ee85fc223c6f1ebfaed0959cce22344d8d6f654fdfac45760816ddeadb3','E29 prefix drift')
+        prefix=9501
     for index,r in enumerate(j.rows()):
         uid=r['id']
-        expected=sig if index>=prefix else (prior if index<643 else prior86)
+        expected=sig if index>=prefix else (prior if index<643 else prior86 if index<3970 else prior87)
         check(uid in plan and r['signature']==expected and not r['git_dirty'],'unexpected or changed run '+uid)
         key,x,arm=plan[uid]
         check([r['reader'],r['example'],r['arm'],r['task'],r['k'],r['source'],r['pilot']]==[key,x['id'],arm,x['task'],x['k'],x['source'],x['pilot']],'pair drift')

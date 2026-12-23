@@ -107,6 +107,10 @@ def prepare(x,row,key,arm,tok,obj,warm=None):
     return ids,stats,idx
 
 
+class ShortWarmStream(ValueError):
+    """An unscored repeat ended normally but lacked some generated IDs."""
+
+
 def completion(s,tok,r,ids,limit,reuse=False):
     check(len(ids)+limit<=r['native'],'answer room')
     data=dict(prompt=ids,temperature=0,top_k=1,seed=0,cache_prompt=reuse,return_tokens=True,
@@ -132,7 +136,17 @@ def completion(s,tok,r,ids,limit,reuse=False):
     check(final is not None and first is not None,'incomplete event stream')
     m=final['timings']
     check(final['tokens_evaluated']==len(ids) and (reuse or m['prompt_n']==len(ids)),'input loss or cold cache hit')
-    check(final['tokens_predicted']==len(generated)<=limit,'token stream count')
+    predicted=final['tokens_predicted']
+    # D-088. Only the diagnostic repeat can be discarded. Never score partial IDs.
+    if (reuse and 0<len(generated)<predicted<=limit and m.get('predicted_n')==predicted
+            and 0<m['prompt_n']<len(ids) and m.get('cache_n')==len(ids)-m['prompt_n']
+            and final['truncated'] is False and final['stop_type']=='eos'
+            and generated[-1] in r['stops'] and not any(v in r['stops'] for v in generated[:-1])):
+        raise ShortWarmStream(dict(valid=False,reason='short_token_stream',prompt=len(ids),
+                                   prefill=m['prompt_n'],cache_hit=m['cache_n'],predicted=predicted,
+                                   received=len(generated),stop='eos',last_id=generated[-1],seconds=dt))
+    check(predicted==len(generated)<=limit,
+          f'token stream count predicted={predicted} received={len(generated)} limit={limit} reuse={reuse}')
     boundary=bool(final['truncated'])
     if boundary:
         # b11681 checks capacity before it reports a final EOS (D-087).

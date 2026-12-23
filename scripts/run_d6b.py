@@ -8,7 +8,7 @@ from d6b_inputs import C,D,ROOT,OUT,KEYS,CACHE,HOME,JsonlLog,sha,check,digest,at
 from pcm.health import preflight,classify_failure,EXIT_GPU_LOST
 from pcm.readers.readiness import inventory,layout,server,answer
 from pcm.eval import metrics
-from d6b_adapter import selector,prepare,completion,psutil,torch
+from d6b_adapter import ShortWarmStream,selector,prepare,completion,psutil,torch
 
 
 def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT,text=True).strip()
@@ -64,8 +64,14 @@ def measure(s,tok,r,x,row,key,arm,obj,reuse):
     if reuse:
         second,_,_=prepare(x,row,key,arm,tok,obj,idx)
         check(second==ids,'warm selector drift')
-        warm=completion(s,tok,r,second,row['reserve'],True)
-        warm.update(wall=time.perf_counter()-ws,valid=warm['output_hash']==y['output_hash'] and warm['cache_hit']>0)
+        try:
+            warm=completion(s,tok,r,second,row['reserve'],True)
+        except ShortWarmStream as exc:
+            warm=exc.args[0]
+            print('Invalid warm repeat',row['id'],warm,flush=True)
+        else:
+            warm['valid']=warm['output_hash']==y['output_hash'] and warm['cache_hit']>0
+        warm['wall']=time.perf_counter()-ws
     y.update(meta,wall=time.perf_counter()-start,cold_s=elapsed,peak=peak,host=host,warm=warm,warm_s=time.perf_counter()-ws,
              score=metrics.score(y['prediction'],x),prompt_hash=digest(str(ids)))
     return y
