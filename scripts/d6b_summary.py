@@ -159,6 +159,24 @@ def plot(results):
     plt.close(fig)
 
 
+def diagnostics(curves):
+    import matplotlib.pyplot as plt
+    fig,axes=plt.subplots(1,2,figsize=(11,5.4),sharey=True,layout='constrained')
+    y=np.arange(len(TASKS))
+    for ax,key,name in zip(axes,KEYS,['GLM-4-9B-0414','Qwen3-8B']):
+        values={(r['task'],r['arm']):r['accuracy'] for r in curves if r['reader']==key and r['k']==256}
+        for arm,label,offset,color,marker in [('pt','P-T',-.18,'#007868','o'),('forced','Forced',0,'#ba5000','s'),('evidence','Evidence only',.18,'#34476b','^')]:
+            ax.scatter([100*values[t,arm] for t in TASKS],y+offset,label=label,color=color,marker=marker,s=34)
+        ax.set(title=name,xlim=(-4,104),xlabel='Accuracy at 256K (%)',ylim=(9.6,-.6))
+        ax.set_yticks(y,['S1','S2 multi-key','S2 multi-value','qa1','qa2','qa3','qa4','qa5','CR1','CR2'])
+        ax.set_axisbelow(True)
+        ax.grid(alpha=.2)
+    fig.suptitle('Retrieval diagnostics  /  40 matched questions per task')
+    axes[1].legend(loc='upper left',bbox_to_anchor=(1,1),frameon=False)
+    fig.savefig(OUT/'diagnostics.png',dpi=180)
+    plt.close(fig)
+
+
 def report(results,verdict,comp,curves,records=None):
     lines=['# D6b · Transfer to GLM','','H15 requires all four reach tests and four positive paired lower bounds at 256K. '
            f"Joint result {verdict['lower_positive']}. Two-claim sensitivity {verdict['sensitivity_positive']}.",'',
@@ -168,6 +186,9 @@ def report(results,verdict,comp,curves,records=None):
            'Intervals use 10,000 paired document draws with seed 0 and fixed task weights. Code pairs share repository-stratified draws. '
            'First-failure frequencies in summary.json recompute the reference threshold on each draw. Intervals condition on this sample design. '
            'The H7 breadth readings apply to the five frozen families. Treat BABILong breadth descriptively because of E28 no-context flags.']
+    # The written interpretation applies only to this audited journal.
+    if records and sha(OUT/'runs.jsonl')=='2c1e05ce5b1d0facc7ea263c11a6592796f705dbaa116e0f7d583eec34928636':
+        lines[2:2]=[(OUT/'interpretation.md').read_text('utf8').strip(),'']
     for key in KEYS:
         z=results[key]
         lines.extend(['',f'## {key}', '',f"H7 weak {z['weak']}. H7 strong {z['strong']}.",'',
@@ -221,6 +242,7 @@ def main():
                 check(metrics.score(r['prediction'],ex)==r['score'],'score mismatch')
     results,verdict,comp,curves=evaluate(rows,ok)
     plot(results)
+    diagnostics(curves)
     report(results,verdict,comp,curves,ok)
     print(verdict)
 

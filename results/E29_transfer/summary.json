@@ -1,0 +1,330 @@
+{
+  "readers": {
+    "glm4_9b_0414_q6kv8": {
+      "families": {
+        "S1": {
+          "floor": 0.3,
+          "threshold": 0.9,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "native": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "first_miss": null,
+          "achieved": 256,
+          "first_miss_probability": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0,
+            "64": 0.0,
+            "128": 0.0,
+            "256": 0.0,
+            "none": 1.0
+          },
+          "reach": true,
+          "lower_positive": true,
+          "sensitivity_positive": true
+        },
+        "S2": {
+          "floor": 0.3,
+          "threshold": 0.855,
+          "values": [
+            0.95,
+            0.625,
+            0.6,
+            0.7125,
+            0.6625,
+            0.6125
+          ],
+          "native": [
+            0.95,
+            0.6375,
+            0.4625
+          ],
+          "first_miss": 16,
+          "achieved": 8,
+          "first_miss_probability": {
+            "8": 0.0,
+            "16": 1.0,
+            "32": 0.0,
+            "64": 0.0,
+            "128": 0.0,
+            "256": 0.0,
+            "none": 0.0
+          },
+          "reach": false,
+          "lower_positive": true,
+          "sensitivity_positive": true
+        },
+        "BABILong": {
+          "floor": 0.32388,
+          "threshold": 0.54,
+          "values": [
+            0.6,
+            0.46499999999999997,
+            0.47000000000000003,
+            0.43499999999999994,
+            0.4,
+            0.375
+          ],
+          "native": [
+            0.6,
+            0.46499999999999997,
+            0.39
+          ],
+          "first_miss": 16,
+          "achieved": 8,
+          "first_miss_probability": {
+            "8": 0.0,
+            "16": 0.9556,
+            "32": 0.0339,
+            "64": 0.009,
+            "128": 0.0015,
+            "256": 0.0,
+            "none": 0.0
+          },
+          "reach": false,
+          "lower_positive": true,
+          "sensitivity_positive": true
+        },
+        "CR1": {
+          "floor": 0.3,
+          "threshold": 0.9,
+          "values": [
+            1.0,
+            0.925,
+            0.95,
+            0.925,
+            0.925,
+            0.85
+          ],
+          "native": [
+            1.0,
+            0.95,
+            0.725
+          ],
+          "first_miss": 256,
+          "achieved": 128,
+          "first_miss_probability": {
+            "8": 0.0,
+            "16": 0.1506,
+            "32": 0.0067,
+            "64": 0.1244,
+            "128": 0.1042,
+            "256": 0.482,
+            "none": 0.1321
+          },
+          "reach": false,
+          "lower_positive": true,
+          "sensitivity_positive": true
+        },
+        "CR2": {
+          "floor": 0.3,
+          "threshold": 0.7200000000000001,
+          "values": [
+            0.8,
+            0.1,
+            0.125,
+            0.05,
+            0.0,
+            0.0
+          ],
+          "native": [
+            0.8,
+            0.125,
+            0.025
+          ],
+          "first_miss": 16,
+          "achieved": 8,
+          "first_miss_probability": {
+            "8": 0.0,
+            "16": 1.0,
+            "32": 0.0,
+            "64": 0.0,
+            "128": 0.0,
+            "256": 0.0,
+            "none": 0.0
+          },
+          "reach": false,
+          "lower_positive": false,
+          "sensitivity_positive": false
+        }
+      },
+      "weak": false,
+      "strong": false
+    },
+    "qwen3_8b_q6kv8": {
+      "families": {
+        "S1": {
+          "floor": 0.3,
+          "threshold": 0.9,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "native": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "first_miss": null,
+          "achieved": 256,
+          "first_miss_probability": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0,
+            "64": 0.0,
+            "128": 0.0,
+            "256": 0.0,
+            "none": 1.0
+          },
+          "reach": true,
+          "lower_positive": true,
+          "sensitivity_positive": true
+        },
+        "S2": {
+          "floor": 0.3,
+          "threshold": 0.8775,
+          "values": [
+            0.975,
+            0.975,
+            0.95,
+            0.9375,
+            1.0,
+            0.975
+          ],
+          "native": [
+            0.975,
+            0.9875,
+            0.9625
+          ],
+          "first_miss": null,
+          "achieved": 256,
+          "first_miss_probability": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0076,
+            "64": 0.0334,
+            "128": 0.0,
+            "256": 0.0,
+            "none": 0.959
+          },
+          "reach": true,
+          "lower_positive": true,
+          "sensitivity_positive": true
+        },
+        "BABILong": {
+          "floor": 0.32388,
+          "threshold": 0.5579999999999999,
+          "values": [
+            0.6199999999999999,
+            0.6199999999999999,
+            0.585,
+            0.575,
+            0.5349999999999999,
+            0.475
+          ],
+          "native": [
+            0.6199999999999999,
+            0.6199999999999999,
+            0.5349999999999999
+          ],
+          "first_miss": 128,
+          "achieved": 64,
+          "first_miss_probability": {
+            "8": 0.0,
+            "16": 0.073,
+            "32": 0.2209,
+            "64": 0.1696,
+            "128": 0.3012,
+            "256": 0.2211,
+            "none": 0.0142
+          },
+          "reach": false,
+          "lower_positive": true,
+          "sensitivity_positive": true
+        },
+        "CR1": {
+          "floor": 0.3,
+          "threshold": 0.855,
+          "values": [
+            0.95,
+            0.925,
+            0.85,
+            0.9,
+            0.825,
+            0.8
+          ],
+          "native": [
+            0.95,
+            0.925,
+            0.775
+          ],
+          "first_miss": 32,
+          "achieved": 16,
+          "first_miss_probability": {
+            "8": 0.0,
+            "16": 0.0578,
+            "32": 0.5309,
+            "64": 0.0457,
+            "128": 0.2303,
+            "256": 0.0926,
+            "none": 0.0427
+          },
+          "reach": false,
+          "lower_positive": true,
+          "sensitivity_positive": true
+        },
+        "CR2": {
+          "floor": 0.3,
+          "threshold": 0.9,
+          "values": [
+            1.0,
+            0.975,
+            0.8,
+            0.375,
+            0.25,
+            0.15
+          ],
+          "native": [
+            1.0,
+            0.975,
+            0.95
+          ],
+          "first_miss": 32,
+          "achieved": 16,
+          "first_miss_probability": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.9433,
+            "64": 0.0567,
+            "128": 0.0,
+            "256": 0.0,
+            "none": 0.0
+          },
+          "reach": false,
+          "lower_positive": true,
+          "sensitivity_positive": true
+        }
+      },
+      "weak": false,
+      "strong": false
+    }
+  },
+  "h15": {
+    "lower_positive": false,
+    "sensitivity_positive": false
+  }
+}
