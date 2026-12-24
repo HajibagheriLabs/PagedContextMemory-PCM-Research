@@ -1,0 +1,15 @@
+{
+  "signature": "65e8335c998bcbaccfea1c78210b89675d418a0fc8dc56bb182753b6a5326ef8",
+  "counts": {
+    "runs.jsonl": 180,
+    "attempts.jsonl": 180,
+    "loads.jsonl": 2
+  },
+  "sha256": {
+    "runs.jsonl": "6182e3c577582518fdefcf110c3100b6fe9f6cec5e76ff91646ee47e06bb1a2c",
+    "attempts.jsonl": "3f3aad18a150b41ac59a1261f80ed377dfad533bd15650480e7b753f3f9ca534",
+    "loads.jsonl": "6f1aa57a1b510ba5ab4854f51cdb1d417c31782600cf94ade50303c536ba392b",
+    "pilot.json": "e500c81f441f66b07b94cb03f5d25f26cbb64bd06d2a92a7f975ff26d9715b70"
+  },
+  "charged_s": 5558.219000000001
+}
