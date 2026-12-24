@@ -1,0 +1,49 @@
+{
+  "method": "Linear interpolation of E28 Gemma capacity request seconds at frozen native prompt sizes and 16384 for P-T. E29 P-T mean cut, ingest and selection per length. Four E28 native mean decode costs per task pair. Includes probe startup. Scenarios add zero or one complete extra prefill for repeats. Excludes variable host overhead. Planning only.",
+  "signature": "65e8335c998bcbaccfea1c78210b89675d418a0fc8dc56bb182753b6a5326ef8",
+  "questions": 90,
+  "capacity": [
+    [
+      8160,
+      3.352179299999989
+    ],
+    [
+      16352,
+      6.636770999999953
+    ],
+    [
+      32736,
+      13.701381699999729
+    ],
+    [
+      65504,
+      29.7330364999998
+    ],
+    [
+      131040,
+      70.49191800000017
+    ]
+  ],
+  "ingest_by_length": {
+    "64": 2.306172323499953,
+    "128": 4.404351206874485
+  },
+  "decode_by_task": {
+    "babilong:qa2": 0.129615775,
+    "synth:S2_multikey": 0.1334426,
+    "babilong:qa4": 0.02536555,
+    "babilong:qa5": 0.021754175,
+    "code:CR1": 0.11398595,
+    "code:CR2@a2": 3.12404975,
+    "synth:S2_multivalue": 0.57373905,
+    "babilong:qa1": 0.183001825,
+    "babilong:qa3": 0.182096925
+  },
+  "native_s": 4271.099253736353,
+  "paged_s": 598.5512160996051,
+  "index_s": 301.9735588668497,
+  "decode_s": 179.48206399999987,
+  "startup_s": 92.625,
+  "reuse_hours": 1.51214752575078,
+  "no_reuse_hours": 2.8648282118163237
+}
