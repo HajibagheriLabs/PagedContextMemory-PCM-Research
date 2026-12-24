@@ -1,0 +1,23 @@
+experiment: E30_native
+reference: E28_readiness
+readers: [gemma3_12b_it_q6kv8]
+lengths_k: [64, 128]
+n: 40
+pilot: 5
+candidate_limit: 1200
+seed: 3
+order_seed: 0
+budget: 16384
+page: 512
+unit: 128
+snap: 32
+ranker: hybrid
+cap_gpu_hours: 24
+bootstrap: {seed: 0, draws: 10000, levels: [0.95, 0.975]}
+controls: [native, pt]
+code_room: 1400
+code_tolerance: 0.025
+min_fraction: 0.95
+embedder: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+regimes: [cold, exact_repeat]
+answers: {synth:S2_multikey: 64, synth:S2_multivalue: 128, babilong:qa1: 20, babilong:qa2: 20, babilong:qa3: 20, babilong:qa4: 20, babilong:qa5: 20, code:CR1: 48, code:CR2@a2: 1024}

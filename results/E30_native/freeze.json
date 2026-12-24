@@ -1,0 +1,204 @@
+{
+  "pages": "161894a5d6e7bec6a32a2dfd4cedd6e11de781f440108ae8e3f502160c3eed15",
+  "manifest": "9e596569602d27b40cb8f8ccccef5a4da7158d4861277d13a7caa9dac1fd83b0",
+  "files": {
+    "configs/d6a_readiness.yaml": "df42628b701fe407be0b05a95ec022bef4e594c4f917e416b672d7681f5eb72f",
+    "configs/pcm_text_8b.yaml": "fa185fc9dbd0b0adc07c26904330fafcf80e3d28d14808319ec32315abd64581",
+    "configs/d6b_transfer.yaml": "390bc9ebccbb54e66a8170ea82a747af8aa6d32e30a44d92bc5b438570ab3f73",
+    "scripts/d6a_inputs.py": "f79df188574628021dd061cbd89c01092a88ddf0fbdc566e48b622b6fd7ad21d",
+    "scripts/d6b_inputs.py": "085104d3351e1ef3369b28ecf69da8a9346e268d0ce9b7adeeba6ea1d392df67",
+    "scripts/d6b_adapter.py": "753213dbea308e54f74fded88480d50de47e76c22b5e8a92c5440b869d693fff",
+    "scripts/run_d6b.py": "926a3d6c09b231344434931c073732765cad5ef5bc12edb85478df5f3772e974",
+    "scripts/d6c_check.py": "cd1b7fe001482a091085b307466fa8a370bc941041080c59b7b532bc7b6821e7",
+    "scripts/run_d6c.py": "e796958d36fbb1f885587ea955702b903c6f0909118ca5b86ee3cc2d916ee673",
+    "scripts/d6c_adapter.py": "9aa1219ac7a56d2add3c56f618757ab574744d36e0847fcebb599b681f61d31f",
+    "scripts/d6b_pages.py": "8cd97f3efc432a4e8ffc44eaebd4593bdcadcc187c60214250c0ab4f7e04f67f",
+    "scripts/d6c_pages.py": "365f5592746abf435d4eb6dbf77560b3d6270e9a0a3d75caee9120ed23026565",
+    "scripts/d6a_controls.py": "583c2c3f01e69b6cb0f845a4d4b00c5ba5c8c8068cc082784aaabd2e209e1e5f",
+    "scripts/d6b_check.py": "3a783e4111c62b2d8e39abd99f12a00e1a851d22e4a1b54af6b292c09cac2986",
+    "pcm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pcm/chunking.py": "7f97b26c8a34dd863f4bc8e5999e3ef5e51d9e5a449373e35418ee6d2eae654a",
+    "pcm/cost.py": "d974b767b5a4f739909c48fbd220e9423554bfc580a4a89226b84514082cf4ca",
+    "pcm/demand.py": "6618b9b08059d2f1fec45a7cd6ad5de4f234234e87447def530e8a77972dbcb7",
+    "pcm/env.py": "c2eb3f14975eec2d695df3cc16bf020863f91f79d2f6f7f718a7ff3ce7aad364",
+    "pcm/eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pcm/eval/kv_fidelity.py": "fe50c56b254ea9887ff9a0376b257c6c3444a98963a38ca66680e922d0e21dc0",
+    "pcm/eval/metrics.py": "d6947c10762c4dff5693600371f9a93a8d0801f41c78057232cb0d1bf50ff1fe",
+    "pcm/eval/runner.py": "21873d7a9c2a9703ffe6749ba33b7c95c797fa9fc9a56e94e56af8822b8f033a",
+    "pcm/expand.py": "98f0bf6ac27b82768dee504fc3f02ae538d40fcc3776a67ab5c5cb7559222417",
+    "pcm/health.py": "67956d587cdacc8367f7551dc8e5a9008cd901b2db6a0b915bae8015d69dc92b",
+    "pcm/hub.py": "879ba348185981b14d4d8a550f8ae4d06da414f24bef7ffec2e1386733136629",
+    "pcm/index/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pcm/index/bm25.py": "f91a721ccc9050705fe84cf6838af5564744ca8e6d2a3cdb764e899c900c7094",
+    "pcm/index/code_graph.py": "b58f651d32adf4ab77482af2034b24b93e165b7c6f3c5714069a9f273e2f34d5",
+    "pcm/index/code_units.py": "d3473df103b497a9231eb3264f7b10e665586d0388d215cdd29bc88b353c0a9e",
+    "pcm/index/embed.py": "c5407b7e8cfaf69dbbd8d711704295fb8ec357a69a917656b9863592f801d546",
+    "pcm/index/graph.py": "423a2d87dbfcc5973e06e1ae7d62ca2dca84cfa68043ba7ba19927348ca1eafd",
+    "pcm/index/ingest.py": "4edb04f0bde307dce86e736b117fd584b6c0e645f7a98a2fc38c9506fc171e32",
+    "pcm/index/rerank.py": "dda0b19afc0999a9f4466cec77dc3742f6b16cb938e1b4009fb4067b9bb386ac",
+    "pcm/index/select.py": "baa621f4b107f47358fdf4090a01bab61f1f09078d3c5dd6e224f86c553f3737",
+    "pcm/memory.py": "3fad620a78be8ac636fe7d20cd112d516a0279844be8f337e3d7a752a1594513",
+    "pcm/models.py": "c04cae5673ec508962cea539223efd1b41906680e18b20adab4e1781b7d95170",
+    "pcm/prefill.py": "0507d2fba8a82024bed5b66de6efcbe6ce2fee2727c5dc312ff02b7ca81a227c",
+    "pcm/readers/__init__.py": "60340e3320feff7b0cb3d83c77a5c8ef1a19b843752b3a2f67c289bf0d478f9c",
+    "pcm/readers/base.py": "fb66e3d1f0e4a8e5f81bcf583a0e9903ea6e3d79ab1d614544260529725c7b48",
+    "pcm/readers/hf.py": "696a5f5110a2a8852ccbe4a954711dc233a0720653423f47b5f932c56bf19435",
+    "pcm/readers/llamacpp.py": "00a3e5eb51c22e5f690f72719715fd0a3f62594d473241671fc1c20b0e7010a2",
+    "pcm/readers/readiness.py": "6fafb33ec6a401a0fdab77f882bee6f5909ea71b1fba4e5bd42b5bc9bac53065",
+    "pcm/readers/server.py": "e130652a12e1031e16c7034d028912a6c66fe4ce4bbba5cb3a0bc4d28f0aebf7",
+    "pcm/runlog.py": "2314ff0dc336a3cc894326756711db4a4ab04c9ef135e66a11ec8443900a2ca8",
+    "pcm/store/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pcm/store/codecs.py": "d07a84890eeb7b318d3bb649b3c0717d7271253ff4e37345fef4a5cec1ae1144",
+    "pcm/store/kv.py": "ad7f6530d1382c65c1109b3d86c6e532def2b3bbefa27e9ff1fcad814f82f6ed",
+    "pcm/store/pages.py": "1a340ef65dade0b680aeacadc9095a85ac2a3f2a36dec843960fb236f1f0f379",
+    "pcm/tasks/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pcm/tasks/babilong.py": "341b57af77c85691e71e2cad939ca57fe6fa2b1251d1e7606697a6b5100834e0",
+    "pcm/tasks/code/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pcm/tasks/code/build.py": "f4a0aed97abbf9b6b786b94f67829b007165c073902b8a6022e8be4bb27c231e",
+    "pcm/tasks/code/infbench_code.py": "521066cb6e0fc71e78dadb5a35882b7cbb8bb25965703c1dceb9a6ed1f8ab7be",
+    "pcm/tasks/code/inject.py": "51e63fe7028f82c3dbb61cb397da4815e07f25a8a73984f50893f977e391a7e8",
+    "pcm/tasks/code/lcb.py": "74aa2fc44ff3e3310f3e0e8fdb03762dd5022291b2f766d787492f35485473fd",
+    "pcm/tasks/code/questions.py": "3b6c975295bc22e938a394559fba1682b60b7f1badd47b5f08521e65e6dba30a",
+    "pcm/tasks/code/repos.py": "7663f1ed003defa1a067491f8e2db85c21f7d915e12a4ab096c88197dd13dcf3",
+    "pcm/tasks/common.py": "787eecb3483fec945ab7e04d0a1964f4cfb47d19be272f187e7fc96013c6528d",
+    "pcm/tasks/infbench.py": "629c6d2dde30770c1543b02ec75c88c40bc697582ae3ebc11f540ef5d3c44e2a",
+    "pcm/tasks/official.py": "23b9b661f9fae855b5fad968229bf47e4a26331ed0f595f256ca149a4fbfcf67",
+    "pcm/tasks/pg19.py": "088b142882aa5cefe1f6a8320b6716c77b87554aca614b450411d21cdb611e9e",
+    "pcm/tasks/synth.py": "69ce1a955950f843c501db8e78aee4b7df8a39180c3cafd88a1ffa7f4326f500",
+    "pcm/train/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "embedder": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "sizes": {
+    "64/synth:S2_multikey": [
+      62672,
+      64897.0,
+      65531
+    ],
+    "64/synth:S2_multivalue": [
+      64250,
+      65147.5,
+      65515
+    ],
+    "64/babilong:qa1": [
+      58699,
+      61520.5,
+      63276
+    ],
+    "64/babilong:qa2": [
+      57259,
+      61852.0,
+      63660
+    ],
+    "64/babilong:qa3": [
+      57957,
+      61509.5,
+      63921
+    ],
+    "64/babilong:qa4": [
+      57993,
+      61469.0,
+      63987
+    ],
+    "64/babilong:qa5": [
+      56927,
+      61268.0,
+      63159
+    ],
+    "64/code:CR1": [
+      62708,
+      63259.0,
+      63778
+    ],
+    "64/code:CR2@a2": [
+      63703,
+      64257.0,
+      64770
+    ],
+    "128/synth:S2_multikey": [
+      126017,
+      129533.5,
+      131044
+    ],
+    "128/synth:S2_multivalue": [
+      126412,
+      129686.5,
+      131067
+    ],
+    "128/babilong:qa1": [
+      109967,
+      123026.5,
+      126285
+    ],
+    "128/babilong:qa2": [
+      117374,
+      122550.0,
+      125786
+    ],
+    "128/babilong:qa3": [
+      112672,
+      122634.5,
+      126667
+    ],
+    "128/babilong:qa4": [
+      115573,
+      122539.0,
+      126399
+    ],
+    "128/babilong:qa5": [
+      118173,
+      122606.5,
+      125461
+    ],
+    "128/code:CR1": [
+      126576,
+      127880.5,
+      128944
+    ],
+    "128/code:CR2@a2": [
+      127569,
+      128873.0,
+      129935
+    ]
+  },
+  "reader": {
+    "publisher": "google/gemma-3-12b-it",
+    "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+    "tokenizer_source": "grimjim/gemma-3-12b-it",
+    "tokenizer_revision": "edaaac55d952182c1473702fba0c1aa03890490d",
+    "tokenizer": "gemma-3-12b-it",
+    "conversion": "bartowski/google_gemma-3-12b-it-GGUF",
+    "commit": "648e3a36a77c8a9f12d86e741f9dcb9089c769c4",
+    "file": "google_gemma-3-12b-it-Q6_K.gguf",
+    "sha256": "a1385c0fd73b8fcb560bf55f9e1870346292a096476a2b9372aa04bd0aeae1d0",
+    "arch": "gemma3",
+    "geometry": [
+      48,
+      8,
+      256
+    ],
+    "native": 131072,
+    "sliding": 1024,
+    "global_every": 6,
+    "stops": [
+      1,
+      106
+    ],
+    "controls": [
+      2,
+      105,
+      106,
+      105
+    ]
+  },
+  "server": {
+    "cache_type_k": "q8_0",
+    "cache_type_v": "q8_0",
+    "load_mode": "none",
+    "n_gpu_layers": "all",
+    "fit": "off",
+    "flash_attn": "on",
+    "parallel": 1,
+    "seed": 0
+  },
+  "signature": "65e8335c998bcbaccfea1c78210b89675d418a0fc8dc56bb182753b6a5326ef8"
+}
