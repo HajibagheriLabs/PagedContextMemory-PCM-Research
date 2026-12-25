@@ -1,0 +1,11 @@
+exp: E26_seeds
+seeds: [1, 2]
+counts: {128k: 100, 256k: 300}
+pilot: 5
+tasks: [synth:S1, synth:S2_multikey, synth:S2_multivalue, code:CR1, code:CR2@a2, code:CR3]
+methods: [pt, pa, m0, oracle]
+page: 512
+budget: 16384
+theta: -4.0
+dense: {length: 128k, count: 30, kv: q8_0}
+bootstrap: {seed: 0, draws: 10000}

@@ -1,0 +1,801 @@
+{
+  "pilot_hours": 1.8394641522796413,
+  "total_hours": 41.226444255278125,
+  "cells": [
+    {
+      "cell": [
+        "pt",
+        "synth:S1",
+        "128k"
+      ],
+      "reference": [
+        "pt",
+        "synth:S1",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 4.752128447999912,
+      "target": 100
+    },
+    {
+      "cell": [
+        "pt",
+        "synth:S2_multikey",
+        "128k"
+      ],
+      "reference": [
+        "pt",
+        "synth:S2_multikey",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 4.765612534000302,
+      "target": 100
+    },
+    {
+      "cell": [
+        "pt",
+        "synth:S2_multivalue",
+        "128k"
+      ],
+      "reference": [
+        "pt",
+        "synth:S2_multivalue",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 5.1090997689999496,
+      "target": 100
+    },
+    {
+      "cell": [
+        "pt",
+        "code:CR1",
+        "128k"
+      ],
+      "reference": [
+        "pt",
+        "code:CR1",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 4.673076085999728,
+      "target": 100
+    },
+    {
+      "cell": [
+        "pt",
+        "code:CR2@a2",
+        "128k"
+      ],
+      "reference": [
+        "pt",
+        "code:CR2@a2",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 11.336321330000064,
+      "target": 100
+    },
+    {
+      "cell": [
+        "pt",
+        "code:CR3",
+        "128k"
+      ],
+      "reference": [
+        "pt",
+        "code:CR2@a2",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 11.336321330000064,
+      "target": 100
+    },
+    {
+      "cell": [
+        "pt",
+        "synth:S1",
+        "256k"
+      ],
+      "reference": [
+        "pt",
+        "synth:S1",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 4.759988090666714,
+      "target": 300
+    },
+    {
+      "cell": [
+        "pt",
+        "synth:S2_multikey",
+        "256k"
+      ],
+      "reference": [
+        "pt",
+        "synth:S2_multikey",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 4.760651593000245,
+      "target": 300
+    },
+    {
+      "cell": [
+        "pt",
+        "synth:S2_multivalue",
+        "256k"
+      ],
+      "reference": [
+        "pt",
+        "synth:S2_multivalue",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 5.112027075666762,
+      "target": 300
+    },
+    {
+      "cell": [
+        "pt",
+        "code:CR1",
+        "256k"
+      ],
+      "reference": [
+        "pt",
+        "code:CR1",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 13.016972868666805,
+      "target": 300
+    },
+    {
+      "cell": [
+        "pt",
+        "code:CR2@a2",
+        "256k"
+      ],
+      "reference": [
+        "pt",
+        "code:CR2@a2",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 11.302616559333268,
+      "target": 300
+    },
+    {
+      "cell": [
+        "pt",
+        "code:CR3",
+        "256k"
+      ],
+      "reference": [
+        "pt",
+        "code:CR1",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 13.016972868666805,
+      "target": 300
+    },
+    {
+      "cell": [
+        "pa",
+        "synth:S1",
+        "128k"
+      ],
+      "reference": [
+        "pa",
+        "synth:S1",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 1.2551050560001205,
+      "target": 100
+    },
+    {
+      "cell": [
+        "pa",
+        "synth:S2_multikey",
+        "128k"
+      ],
+      "reference": [
+        "pa",
+        "synth:S2_multikey",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 1.2005389110004763,
+      "target": 100
+    },
+    {
+      "cell": [
+        "pa",
+        "synth:S2_multivalue",
+        "128k"
+      ],
+      "reference": [
+        "pa",
+        "synth:S2_multivalue",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 1.5770032969998646,
+      "target": 100
+    },
+    {
+      "cell": [
+        "pa",
+        "code:CR1",
+        "128k"
+      ],
+      "reference": [
+        "pa",
+        "code:CR1",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 3.3912539119999927,
+      "target": 100
+    },
+    {
+      "cell": [
+        "pa",
+        "code:CR2@a2",
+        "128k"
+      ],
+      "reference": [
+        "pa",
+        "code:CR2@a2",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 8.400490874000898,
+      "target": 100
+    },
+    {
+      "cell": [
+        "pa",
+        "code:CR3",
+        "128k"
+      ],
+      "reference": [
+        "pa",
+        "code:CR2@a2",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 8.400490874000898,
+      "target": 100
+    },
+    {
+      "cell": [
+        "pa",
+        "synth:S1",
+        "256k"
+      ],
+      "reference": [
+        "pa",
+        "synth:S1",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 1.3445575123332674,
+      "target": 300
+    },
+    {
+      "cell": [
+        "pa",
+        "synth:S2_multikey",
+        "256k"
+      ],
+      "reference": [
+        "pa",
+        "synth:S2_multikey",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 1.377980499333389,
+      "target": 300
+    },
+    {
+      "cell": [
+        "pa",
+        "synth:S2_multivalue",
+        "256k"
+      ],
+      "reference": [
+        "pa",
+        "synth:S2_multivalue",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 1.610505757666712,
+      "target": 300
+    },
+    {
+      "cell": [
+        "pa",
+        "code:CR1",
+        "256k"
+      ],
+      "reference": [
+        "pa",
+        "code:CR1",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 3.4551696133333705,
+      "target": 300
+    },
+    {
+      "cell": [
+        "pa",
+        "code:CR2@a2",
+        "256k"
+      ],
+      "reference": [
+        "pa",
+        "code:CR2@a2",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 8.215451589666603,
+      "target": 300
+    },
+    {
+      "cell": [
+        "pa",
+        "code:CR3",
+        "256k"
+      ],
+      "reference": [
+        "pa",
+        "code:CR2@a2",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 8.215451589666603,
+      "target": 300
+    },
+    {
+      "cell": [
+        "m0",
+        "synth:S1",
+        "128k"
+      ],
+      "reference": [
+        "m0",
+        "synth:S1",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 11.581364027999953,
+      "target": 100
+    },
+    {
+      "cell": [
+        "m0",
+        "synth:S2_multikey",
+        "128k"
+      ],
+      "reference": [
+        "m0",
+        "synth:S2_multikey",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 11.567278387000151,
+      "target": 100
+    },
+    {
+      "cell": [
+        "m0",
+        "synth:S2_multivalue",
+        "128k"
+      ],
+      "reference": [
+        "m0",
+        "synth:S2_multivalue",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 11.708059129000176,
+      "target": 100
+    },
+    {
+      "cell": [
+        "m0",
+        "code:CR1",
+        "128k"
+      ],
+      "reference": [
+        "m0",
+        "code:CR1",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 11.961073778999635,
+      "target": 100
+    },
+    {
+      "cell": [
+        "m0",
+        "code:CR2@a2",
+        "128k"
+      ],
+      "reference": [
+        "m0",
+        "code:CR2@a2",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 13.723051976000715,
+      "target": 100
+    },
+    {
+      "cell": [
+        "m0",
+        "code:CR3",
+        "128k"
+      ],
+      "reference": [
+        "m0",
+        "code:CR2@a2",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 13.723051976000715,
+      "target": 100
+    },
+    {
+      "cell": [
+        "m0",
+        "synth:S1",
+        "256k"
+      ],
+      "reference": [
+        "m0",
+        "synth:S1",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 11.576416361666997,
+      "target": 300
+    },
+    {
+      "cell": [
+        "m0",
+        "synth:S2_multikey",
+        "256k"
+      ],
+      "reference": [
+        "m0",
+        "synth:S2_multikey",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 11.586443866333454,
+      "target": 300
+    },
+    {
+      "cell": [
+        "m0",
+        "synth:S2_multivalue",
+        "256k"
+      ],
+      "reference": [
+        "m0",
+        "synth:S2_multivalue",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 11.772506292666561,
+      "target": 300
+    },
+    {
+      "cell": [
+        "m0",
+        "code:CR1",
+        "256k"
+      ],
+      "reference": [
+        "m0",
+        "code:CR1",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 12.002931411000002,
+      "target": 300
+    },
+    {
+      "cell": [
+        "m0",
+        "code:CR2@a2",
+        "256k"
+      ],
+      "reference": [
+        "m0",
+        "code:CR2@a2",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 12.578061276333537,
+      "target": 300
+    },
+    {
+      "cell": [
+        "m0",
+        "code:CR3",
+        "256k"
+      ],
+      "reference": [
+        "m0",
+        "code:CR2@a2",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 12.578061276333537,
+      "target": 300
+    },
+    {
+      "cell": [
+        "oracle",
+        "synth:S1",
+        "128k"
+      ],
+      "reference": [
+        "oracle",
+        "synth:S1",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 0.5136493420000625,
+      "target": 100
+    },
+    {
+      "cell": [
+        "oracle",
+        "synth:S2_multikey",
+        "128k"
+      ],
+      "reference": [
+        "oracle",
+        "synth:S2_multikey",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 0.49264774200000827,
+      "target": 100
+    },
+    {
+      "cell": [
+        "oracle",
+        "synth:S2_multivalue",
+        "128k"
+      ],
+      "reference": [
+        "oracle",
+        "synth:S2_multivalue",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 0.7356920830001036,
+      "target": 100
+    },
+    {
+      "cell": [
+        "oracle",
+        "code:CR1",
+        "128k"
+      ],
+      "reference": [
+        "oracle",
+        "code:CR1",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 0.5065333540002029,
+      "target": 100
+    },
+    {
+      "cell": [
+        "oracle",
+        "code:CR2@a2",
+        "128k"
+      ],
+      "reference": [
+        "oracle",
+        "code:CR2@a2",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 5.073433923000011,
+      "target": 100
+    },
+    {
+      "cell": [
+        "oracle",
+        "code:CR3",
+        "128k"
+      ],
+      "reference": [
+        "oracle",
+        "code:CR3",
+        "128k"
+      ],
+      "n": 100,
+      "seconds": 0.6900193189998753,
+      "target": 100
+    },
+    {
+      "cell": [
+        "oracle",
+        "synth:S1",
+        "256k"
+      ],
+      "reference": [
+        "oracle",
+        "synth:S1",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 1.0183905429999018,
+      "target": 300
+    },
+    {
+      "cell": [
+        "oracle",
+        "synth:S2_multikey",
+        "256k"
+      ],
+      "reference": [
+        "oracle",
+        "synth:S2_multikey",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 1.0265500776666037,
+      "target": 300
+    },
+    {
+      "cell": [
+        "oracle",
+        "synth:S2_multivalue",
+        "256k"
+      ],
+      "reference": [
+        "oracle",
+        "synth:S2_multivalue",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 1.0527435316668077,
+      "target": 300
+    },
+    {
+      "cell": [
+        "oracle",
+        "code:CR1",
+        "256k"
+      ],
+      "reference": [
+        "oracle",
+        "code:CR1",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 1.051576030999883,
+      "target": 300
+    },
+    {
+      "cell": [
+        "oracle",
+        "code:CR2@a2",
+        "256k"
+      ],
+      "reference": [
+        "oracle",
+        "code:CR2@a2",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 5.169646102999892,
+      "target": 300
+    },
+    {
+      "cell": [
+        "oracle",
+        "code:CR3",
+        "256k"
+      ],
+      "reference": [
+        "oracle",
+        "code:CR2@a2",
+        "256k"
+      ],
+      "n": 300,
+      "seconds": 5.169646102999892,
+      "target": 300
+    },
+    {
+      "cell": [
+        "m1",
+        "synth:S2_multikey",
+        "128k"
+      ],
+      "reference": [
+        "m1",
+        "synth:S2_multikey",
+        "128k"
+      ],
+      "n": 40,
+      "seconds": 108.96934859749967,
+      "target": 30
+    },
+    {
+      "cell": [
+        "m1",
+        "synth:S2_multivalue",
+        "128k"
+      ],
+      "reference": [
+        "m1",
+        "synth:S2_multivalue",
+        "128k"
+      ],
+      "n": 40,
+      "seconds": 110.4638471050001,
+      "target": 30
+    },
+    {
+      "cell": [
+        "m1",
+        "code:CR1",
+        "128k"
+      ],
+      "reference": [
+        "m1",
+        "code:CR1",
+        "128k"
+      ],
+      "n": 40,
+      "seconds": 110.21326076499969,
+      "target": 30
+    },
+    {
+      "cell": [
+        "m1",
+        "code:CR2@a2",
+        "128k"
+      ],
+      "reference": [
+        "m1",
+        "code:CR2@a2",
+        "128k"
+      ],
+      "n": 40,
+      "seconds": 16.548250287500178,
+      "target": 30
+    },
+    {
+      "cell": [
+        "m1",
+        "code:CR3",
+        "128k"
+      ],
+      "reference": [
+        "m1",
+        "code:CR3",
+        "128k"
+      ],
+      "n": 40,
+      "seconds": 4.767772114999599,
+      "target": 30
+    }
+  ]
+}
