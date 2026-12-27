@@ -54,3 +54,12 @@ def test_pilot_speed_contract():
         assert speed['reference']>0
         if kind=='m1':
             assert speed['kv']==d.D['kv']
+
+
+def test_integrated_intervals():
+    import d9_summary as summary
+    assert summary.interval([1,1,1])==[1,1,1]
+    assert summary.interval([-1,0,1])==[0,-1,1]
+    grid={'a':{'pt':{'1M':dict(accuracy=.5,prompt_tokens=900)}},'b':{}}
+    assert summary.curve(grid,['a','b'],'pt')=={}
+    assert summary.curve(grid,['a'],'pt')=={'1M':[.5,900.]}

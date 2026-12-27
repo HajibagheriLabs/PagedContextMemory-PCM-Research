@@ -6,6 +6,49 @@ PCM stores a document outside the model. It retrieves pages for each question an
 
 [8B extension study](reports/D4_extension_8b.md) · [Dense comparison](reports/D5_dense_8b.md) · [1.7B study](reports/A8_local.md) · [Hypothesis reassessment](reports/context_reassessment.md) · [Decision log](DEVIATIONS.md)
 
+**Local decision · G8 failed under both rules.** The original rule needed broad reach and a tenfold prompt reduction with noninferior accuracy. The revised rule drops the token requirement. Broad reach failed either way, so no rental is recommended. The 256K dense baselines remain untested.
+
+[Integrated report](reports/D9_local.md) · [Seed estimates and costs](results/D9_local/tables.md) · [Machine-readable evidence](results/D9_local/summary.json)
+
+![Nine-task 8B means with logical prompt tokens](results/D9_local/figures/headline.png)
+
+The markers show measured seed-zero means on S2 key and value, BABILong qa1–5, CR1 and CR2. Fixed paging (P-T) and adaptive paging (P-A) select pages. N0 reads native input, M0 truncates and M1 uses dense YaRN. Forced recall (FR) and the tight oracle (M3t) use annotated evidence for diagnosis. Only matched-ID comparisons support the tests below.
+
+## Where selection helped and where it broke down
+
+**Gemma inside its native window.** At 128K the same reader answered 202/360 correctly with paging and 119/360 with full input. The gain was 23.06 points [17.50, 28.61]. The mean prompt shrank from 125,110 to 16,535 tokens, and cold latency including indexing fell from 66.54 to 11.46 seconds. The warm saving was only 0.18 seconds on 317 matched repeats. Across lengths, 103 repeats changed output. [Native comparison](reports/D6c_native.md)
+
+**Transfer across architectures.** At 256K, GLM beat truncation by 57.5 points on S2, yet its accuracy had fallen from 95% at 8K to 62.5% at 16K. The matched Qwen run retained S2 through 256K. Both retained S1. Shorter prompts saved cold time on GLM and cost extra time on Qwen. Three failed attempts were recovered. [Readiness](reports/D6a_readiness.md) · [Transfer](reports/D6b_transfer.md)
+
+**Following code links.** One definition hop improved CR2 by 36 points [29.5, 42.5] on 200 pairs with a 1.5-point change on CR1. The gain did not carry over to Code.Run. Demand paging stopped in training. The selected instruction gained 3.33 points but elicited zero valid searches in seven attempts. The alternative produced nine valid searches in twelve attempts with zero gain. [Graph experiment](reports/D7_code_graph.md) · [Demand paging](reports/D8_demand_paging.md)
+
+## Does a larger reader solve the problem?
+
+On 720 paired questions the 4B base reader with paging scored 65.83%, the 2507 reader with paging 65.14% and dense 2507 65.28%. Both pooled comparisons cleared the five-point noninferiority margin. Neither cleared it at 64K alone. At 1M the 2507 reader retained S2 and CR1, while CR2 fell to 4%. Differences in post-training limit the comparison.
+
+![4B readers against native dense](results/D9_local/figures/pair.png)
+
+The effective budget increased or plateaued across the ladder. The predicted distraction effect failed on 4B. At 14B the paired lower bound of −5.49 points missed the margin. Each size used the dense lengths that fit locally. [Reader study](reports/D6_readers.md)
+
+![Effective budgets and dense gaps](results/D9_local/figures/ladder.png)
+
+## What replicated
+
+[E26](results/E26_seeds/full_plan.json) matched all 19,500 planned answers across 106 cells to the [journal](results/E26_seeds/runs.jsonl). All succeeded on the first recorded attempt, including 530 pilot rows. The [usage log](results/E26_seeds/usage.jsonl) covers 42.72 hours of batches and a 20.30 GiB device peak. The pilot and extension share commit 91b4b62. No held-out answers were used to adjust the selector.
+
+|256K P-T accuracy|Seed 1|Seed 2|
+|---|---:|---:|
+|S1|100%|100%|
+|S2 key|93.33%|94.33%|
+|S2 value|98.33%|99.33%|
+|CR1|81.67%|78.33%|
+|CR2|16.33%|19.00%|
+|CR3|0.67%|0.00%|
+
+Each entry uses 300 questions. At 128K the non-dense arms use 100. See [all 82 contrasts](results/D9_local/tables.md) for both seeds, adaptive selection, truncation, tight oracle and dense, with individual and paired 95% intervals. Within a task each question represents a distinct document. We keep tasks separate and never count the three questions on a shared code document as independent replications.
+
+Against dense M1 on the first 30 questions per task at 128K, the CR1 advantage was +43.33 [26.67, 60.00] and +46.67 [26.67, 66.67] points. CR2 moved in the other direction, −26.67 [−50.00, −3.33] and −3.33 [−26.67, 20.00]. The second estimate is inconclusive. Both methods scored zero on CR3 in both small panels. A zero-width empirical interval at the floor cannot establish equivalence. Code required 4.1× YaRN, beyond the vendor range. Both S2 tasks used 4.0×. Dense code reused prefixes in question order. See [preflight](reports/D9_preflight.md).
+
 ## How far did accuracy hold up?
 
 **ECL90** is the last consecutive tested length at which a task family retains at least 90% of its own native 8K accuracy and meets an absolute floor of max(30%, twice chance). A missing point interrupts the series. The 1M entries reached the end of the measured grid.
@@ -103,6 +146,8 @@ Runs used one RTX 3090 with 24 GB VRAM on Windows 10, greedy decoding and thinki
 
 ## Reproducing the published decisions
 
+For the integrated Phase D analysis use the project environment at the repository root. Run `python scripts/d9_summary.py` to audit the full manifest and rebuild the [tables](results/D9_local/tables.md), figures and summary from saved journals, stage summaries and the D9 endpoint register. No inference is required. Use `python -m pytest tests/test_d9.py` for the replication checks. The earlier reassessment below is a historical decision snapshot through D5.
+
 The saved summaries and Python 3.11 suffice to check the revised decisions from the repository root. This command reads the results without loading models or modifying experiment files.
 
 ```powershell
@@ -117,5 +162,5 @@ The [Phase A setup](reports/A0_setup.md), [engine checks](reports/A1_engine.md),
 | [configs/](configs/) | Reader and experiment settings and repository pins |
 | [scripts/](scripts/) · [tests/](tests/) | Data generation, resumable runners, summaries, audits and tests |
 | [results/](results/) | Answer journals, environment records, summaries, tables and figures |
-| [reports/](reports/) | Experimental methods, outcomes and limitations through D5 |
+| [reports/](reports/) | Experimental methods, outcomes and limitations through D9 |
 | [DEVIATIONS.md](DEVIATIONS.md) | Dated decisions, original hypotheses and amendments |
