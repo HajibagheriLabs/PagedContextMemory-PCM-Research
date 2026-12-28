@@ -1,0 +1,24 @@
+experiment: E31_h16_oracle
+reference: E30_native
+protocol: paper/protocols/h16_oracle_diagnostic_v1.md
+deviation: D-091
+reader: gemma3_12b_it_q6kv8
+k: 128
+n: 40
+pilot_n: 2
+budget: 16384
+page: 512
+unit: 128
+snap: 32
+ranker: hybrid
+rrf_k: 60
+bm25: {k1: 1.5, b: 0.75, epsilon: 0.25}
+embedder: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+embed_batch: 128
+distractor_seed: 31
+order_seed: 31
+cap_gpu_hours: 12
+bootstrap: {seed: 0, draws: 10000, levels: [0.95, 0.975]}
+conditions: [oracle_only, oracle_random_16k, oracle_similar_16k]
+saved_conditions: [native, pt]
+gap_marker_text: "\n[...]\n"
