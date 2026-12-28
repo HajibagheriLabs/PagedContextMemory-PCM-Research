@@ -1,0 +1,16 @@
+Mon Dec 28 16:45:19 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.88                 KMD Version: 610.88        CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3090      WDDM  |   00000000:01:00.0  On |                  N/A |
+|  0%   34C    P8             28W /  296W |     702MiB /  24576MiB |      6%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
+# GPU query (process list omitted to exclude unrelated desktop applications)
+name, driver_version, compute_cap, memory.total [MiB], memory.used [MiB], memory.free [MiB], power.limit [W], pstate, pci.bus_id
+NVIDIA GeForce RTX 3090, 610.88, 8.6, 24576 MiB, 702 MiB, 23624 MiB, 296.00 W, P8, 00000000:01:00.0
