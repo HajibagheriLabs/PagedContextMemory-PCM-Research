@@ -1,0 +1,49 @@
+{
+  "pilot_total_outputs": 54,
+  "remaining_outputs": 1026,
+  "load_s": 87.32799999999952,
+  "peak_vram_gib": 15.7333984375,
+  "mean_host_gib": 9.403157693368417,
+  "charged_s": 457.40700000000015,
+  "projected_remaining_s": 5917.758331699839,
+  "projected_remaining_min": 98.62930552833065,
+  "projected_remaining_hours": 1.6438217588055108,
+  "per_condition": {
+    "oracle_only": {
+      "pilot_n": 18,
+      "remaining_n": 342,
+      "mean_selected_tokens": 131.33333333333334,
+      "mean_formatted_tokens": 298.44444444444446,
+      "mean_prefill_s": 0.2318147222222222,
+      "mean_decode_s": 0.5446325,
+      "mean_wall_s": 0.944166327777566,
+      "median_wall_s": 0.6647511499995744,
+      "max_wall_s": 4.374574299999949,
+      "peak_vram_gib": 15.6728515625
+    },
+    "oracle_random_16k": {
+      "pilot_n": 18,
+      "remaining_n": 342,
+      "mean_selected_tokens": 16075.777777777777,
+      "mean_formatted_tokens": 16242.888888888889,
+      "mean_prefill_s": 6.761917111111111,
+      "mean_decode_s": 0.6484936666666667,
+      "mean_wall_s": 7.59744502222212,
+      "median_wall_s": 7.079559899999822,
+      "max_wall_s": 11.693882999999914,
+      "peak_vram_gib": 15.7294921875
+    },
+    "oracle_similar_16k": {
+      "pilot_n": 18,
+      "remaining_n": 342,
+      "mean_selected_tokens": 16021.444444444445,
+      "mean_formatted_tokens": 16188.555555555555,
+      "mean_prefill_s": 6.777546888888889,
+      "mean_decode_s": 1.4709737222222221,
+      "mean_wall_s": 8.5064305555554,
+      "median_wall_s": 7.158482299999832,
+      "max_wall_s": 29.047197199999573,
+      "peak_vram_gib": 15.7333984375
+    }
+  }
+}
